@@ -1,0 +1,10 @@
+# mohammad.dev — محمدرضا ایزدی (Mohammadreza Izadi)
+
+> Personal portfolio of Mohammadreza Izadi (محمدرضا ایزدی, also known as mohammad.dev), a UI/UX designer and web developer. He designs and builds corporate websites, online shops, landing pages and WordPress sites, with SEO and security built in.
+
+## Main page
+- [Portfolio home](https://the-mohammad-dev.github.io/): services, projects, timeline (experience), toolkit and contact
+
+## Contact
+- Email: izadi8284@gmail.com
+- GitHub: https://github.com/the-mohammad-dev
