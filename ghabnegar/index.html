@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قاب‌نگار | پوستر دیواری و طراحی پوستر</title>
+<style>
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Regular.ttf);font-weight:400}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-SemiBold.ttf);font-weight:600}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Bold.ttf);font-weight:700}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Black.ttf);font-weight:900}
+:root{--paper:#efeae1;--wall:#d9d2c4;--ink:#1f2a24;--green:#2f4a3a;--coral:#e4572e;--sand:#e9c46a;--sky:#9db4c0;--mut:#6f6b63;--ln:#1f2a2426;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:V,Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.w{width:min(1280px,calc(100% - 40px));margin-inline:auto}
+.ib{display:flex;align-items:center;justify-content:center;padding:0;line-height:0}.ib svg{display:block}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fa{font-feature-settings:"ss01"}
+/* header: thin editorial bar */
+header{position:sticky;top:0;z-index:40;background:rgba(239,234,225,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px}
+.links{display:flex;gap:26px;font-size:.9rem}
+.links a{position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;right:0;bottom:0;height:1.5px;width:0;background:var(--coral);transition:width .35s var(--e)}
+.links a:hover::after{width:100%}
+.logo{font-weight:900;font-size:1.35rem;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:28px;border:2.5px solid var(--ink);position:relative}
+.logo i::after{content:"";position:absolute;inset:4px;background:var(--coral)}
+.tools{display:flex;gap:6px;justify-self:end}
+.tb{width:44px;height:44px;border-radius:50%;position:relative;transition:background .3s}
+.tb:hover{background:#1f2a240d}
+.tb em{position:absolute;top:4px;left:4px;min-width:17px;height:17px;border-radius:9px;background:var(--coral);color:#fff;font-style:normal;font-size:.65rem;font-weight:700;line-height:17px;text-align:center;padding:0 3px}
+.burger{display:none;width:44px;height:44px;flex-direction:column;gap:5px}
+.burger i{display:block;width:22px;height:2px;background:var(--ink);transition:transform .35s var(--e),opacity .2s,width .3s}
+.burger i:nth-child(2){width:14px;transform:translateX(4px)}
+.mo .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}.mo .burger i:nth-child(2){opacity:0}.mo .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{position:fixed;inset:70px 0 0;z-index:39;background:var(--green);color:var(--paper);padding:28px 24px;display:flex;flex-direction:column;transform:translateY(-102%);transition:transform .6s var(--e)}
+.mo .mnav{transform:none}
+.mnav a{font-size:2rem;font-weight:900;padding:6px 0;display:flex;align-items:baseline;gap:12px;opacity:0;transform:translateX(30px);transition:.6s var(--e)}
+.mnav a small{font-size:.85rem;font-weight:600;color:var(--sand)}
+.mo .mnav a{opacity:1;transform:none}
+.mnav p{margin-top:auto;opacity:.7;font-size:.9rem}
+/* HERO: gallery wall */
+.hero{position:relative;padding:56px 0 0;overflow:hidden}
+.hl{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+h1{font-size:clamp(2.6rem,7.4vw,6.6rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px}
+h1 em{font-style:normal;color:var(--coral);position:relative;white-space:nowrap}
+h1 em svg{position:absolute;right:0;bottom:-6px;width:100%;height:18px}
+.hl aside{max-width:390px;padding-bottom:12px}
+.hl aside p{color:var(--mut)}
+.hl .cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:10px;font-weight:700;border:1.5px solid var(--ink);transition:background .3s,color .3s,transform .3s var(--e)}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
+.btn.f{background:var(--ink);color:var(--paper)}
+.btn.f:hover{background:var(--coral);border-color:var(--coral);box-shadow:3px 3px 0 var(--ink)}
+.wall{margin-top:44px;background:var(--wall);position:relative;height:520px;border-radius:4px;overflow:hidden}
+.wall::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(#c9c0ae,#bdb39f);box-shadow:0 -1px 0 #a99f8b}
+.rail{position:absolute;top:22px;inset-inline:0;height:6px;background:#8a7f6d;box-shadow:0 2px 4px #0002}
+.fr{position:absolute;top:28px;transform-origin:50% -20px;animation:sw 7s ease-in-out infinite;transition:filter .3s}
+.fr::before,.fr::after{content:"";position:absolute;top:-28px;width:1px;height:46px;background:#5e5546;transform-origin:top}
+.fr::before{right:22%;transform:rotate(-14deg)}.fr::after{left:22%;transform:rotate(14deg)}
+.fr .fm{background:#1b1b1b;padding:10px;box-shadow:0 22px 30px -12px #0006,0 2px 4px #0003;margin-top:18px;cursor:pointer;transition:transform .5s var(--e)}
+.fr .fm.wd{background:linear-gradient(135deg,#a77a4c,#7a5232)}
+.fr .fm.wh{background:#f6f3ee}
+.fr .fm>div{background:#fff;padding:8%}
+.fr .fm svg{display:block;width:100%;height:auto}
+.fr:hover .fm{transform:scale(1.04)}
+.fr .lb{position:absolute;bottom:-34px;right:50%;transform:translateX(50%);white-space:nowrap;font-size:.75rem;background:var(--paper);padding:2px 10px;opacity:0;transition:.3s}
+.fr:hover .lb{opacity:1;bottom:-30px}
+@keyframes sw{0%,100%{rotate:-.8deg}50%{rotate:.8deg}}
+.plant{position:absolute;bottom:40px;left:4%;width:130px;z-index:2}
+.lamp{position:absolute;bottom:40px;right:3%;width:120px;z-index:2}
+.wall .sticker{position:absolute;bottom:90px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--sand);padding:6px 16px;font-weight:700;font-size:.85rem;z-index:2;box-shadow:2px 3px 0 var(--ink)}
+/* marquee */
+.mq{overflow:hidden;border-block:1.5px solid var(--ink);margin-top:72px;padding:14px 0;background:var(--paper)}
+.mq div{display:flex;gap:40px;width:max-content;animation:mq 38s linear infinite;font-size:clamp(1.4rem,3vw,2.3rem);font-weight:900;white-space:nowrap}
+.mq span:nth-child(odd){color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.mq b{color:var(--coral)}
+@keyframes mq{to{transform:translateX(50%)}}
+/* try-on studio */
+section{padding-top:104px}
+.st-h{display:grid;grid-template-columns:auto 1fr;gap:18px 40px;align-items:end;margin-bottom:38px}
+.num{font-size:clamp(3.4rem,7vw,5.6rem);font-weight:900;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+h2{font-size:clamp(1.6rem,3.2vw,2.6rem);font-weight:900;line-height:1.3}
+.st-h p{color:var(--mut);grid-column:2;max-width:520px}
+.studio{display:grid;grid-template-columns:1.5fr 1fr;border:1.5px solid var(--ink);background:#fbf8f3}
+.room{position:relative;min-height:520px;background:var(--rw,#cfd8d3);transition:background .6s var(--e);overflow:hidden}
+.room .floor{position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(#b99a77,#a5845f)}
+.room .floor::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 120px,#0000001a 120px 122px)}
+.room .base{position:absolute;bottom:22%;inset-inline:0;height:10px;background:#f4efe6}
+.sofa{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:62%}
+.onwall{position:absolute;left:50%;bottom:50%;transform:translateX(-50%);transition:width .6s var(--e),height .6s var(--e)}
+.onwall .fm{height:100%;padding:var(--fp,8px);background:var(--fc,#1b1b1b);box-shadow:0 22px 34px -14px #0007;transition:background .4s,padding .4s}
+.onwall .fm>div{background:#fff;height:100%;padding:6%;transition:padding .4s}
+.onwall svg{width:100%;height:100%;display:block}
+.dim{position:absolute;top:-26px;inset-inline:0;text-align:center;font-size:.75rem;color:var(--ink);opacity:.7}
+.dim::before{content:"";position:absolute;top:50%;inset-inline:0;height:1px;background:currentColor;z-index:-1}
+.dim span{background:var(--rw,#cfd8d3);padding:0 8px;transition:background .6s}
+.ctl{padding:30px;display:flex;flex-direction:column;gap:22px;border-inline-start:1.5px solid var(--ink)}
+.ctl h4{font-size:.82rem;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between}
+.ctl h4 small{color:var(--mut);font-weight:400}
+.pk{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pk button{aspect-ratio:3/4;border:1.5px solid transparent;padding:3px;background:#fff;transition:border-color .3s,transform .3s var(--e)}
+.pk button:hover{transform:translateY(-3px)}
+.pk button.on{border-color:var(--ink)}
+.pk svg{width:100%;height:100%;display:block}
+.sw{display:flex;gap:10px}
+.sw button{width:36px;height:36px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0002;position:relative;transition:transform .3s var(--e)}
+.sw button:hover{transform:scale(1.1)}
+.sw button.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{height:40px;padding:0 16px;border:1.5px solid var(--ln);font-size:.85rem;font-weight:600;transition:border-color .3s,background .3s,color .3s}
+.chips button:hover{border-color:var(--ink)}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.total{margin-top:auto;border-top:1.5px dashed var(--ln);padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.total b{font-size:1.5rem;font-weight:900;display:block;line-height:1.2}
+.total small{color:var(--mut);font-size:.8rem}
+/* collection: editorial staggered */
+.filt{display:flex;gap:6px;flex-wrap:wrap}
+.filt button{padding:6px 16px;border-radius:99px;font-size:.88rem;font-weight:600;color:var(--mut);transition:.3s}
+.filt button.on,.filt button:hover{color:var(--ink);background:#1f2a240f}
+.col{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px;margin-top:26px}
+.it{transition:opacity .4s,transform .5s var(--e)}
+.it:nth-child(4n+2),.it:nth-child(4n+4){margin-top:56px}
+.it.hide{display:none}
+.it .pv{background:#fbf8f3;padding:9%;position:relative;transition:background .4s;overflow:hidden}
+.it:hover .pv{background:#fff}
+.it .pv .pp{box-shadow:0 18px 26px -14px #0005;transition:transform .6s var(--e)}
+.it:hover .pv .pp{transform:translateY(-6px) rotate(-1.5deg)}
+.it .pv svg{display:block;width:100%;height:auto}
+.it .qa{position:absolute;inset:auto 12px 12px;height:44px;background:var(--ink);color:var(--paper);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:8px;transform:translateY(calc(100% + 24px));transition:transform .45s var(--e),background .3s}
+.it:hover .qa,.it .qa:focus{transform:none}
+.it .qa:hover{background:var(--coral)}
+.it .qa.ok{background:var(--green)}
+.it .tg{position:absolute;top:12px;right:12px;background:var(--sand);font-size:.72rem;font-weight:700;padding:2px 10px;transform:rotate(3deg)}
+.it h3{font-size:.98rem;font-weight:700;margin-top:12px;display:flex;justify-content:space-between;gap:10px}
+.it h3 span{font-weight:400;color:var(--mut);font-size:.85rem;white-space:nowrap}
+.it p{font-size:.8rem;color:var(--mut)}
+/* custom design: big split */
+.cus{display:grid;grid-template-columns:1fr 1fr;background:var(--green);color:var(--paper)}
+.cus .l{padding:56px 48px}
+.cus .l p{opacity:.8;margin:14px 0 30px;max-width:440px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:4px 14px;padding:18px 0;border-top:1px solid #ffffff26;cursor:default;transition:padding .4s var(--e)}
+.steps li:hover{padding-inline-start:10px}
+.steps li::before{content:"۰" counter(s,persian);grid-row:span 2;font-size:1.8rem;font-weight:900;color:var(--sand);line-height:1.1}
+.steps b{font-size:1.05rem}.steps span{opacity:.7;font-size:.88rem}
+.cus .btn{border-color:var(--paper);color:var(--paper);margin-top:26px}
+.cus .btn:hover{box-shadow:3px 3px 0 var(--sand)}
+.cus .r{position:relative;background:#26402f;overflow:hidden;min-height:520px}
+.sketch{position:absolute;inset:12% 18%;background:#fbf8f3;box-shadow:0 30px 50px -20px #000a;transform:rotate(-4deg)}
+.sketch svg{width:100%;height:100%;display:block}
+.sketch2{position:absolute;width:42%;aspect-ratio:3/4;left:6%;bottom:8%;background:#fff;transform:rotate(7deg);box-shadow:0 20px 40px -20px #000a;padding:4%}
+.sketch2 svg{width:100%;height:100%}
+.tape{position:absolute;width:90px;height:26px;background:#e9c46acc;top:-12px;left:50%;transform:translateX(-50%) rotate(-4deg)}
+.pencil{position:absolute;right:8%;bottom:14%;width:150px;transform:rotate(-30deg);animation:pen 3.5s ease-in-out infinite}
+@keyframes pen{50%{transform:rotate(-26deg) translate(-12px,6px)}}
+/* reviews: polaroids */
+.pol{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.pl{background:#fff;width:270px;padding:14px 14px 20px;box-shadow:0 18px 30px -16px #0005;transition:transform .5s var(--e)}
+.pl:nth-child(1){transform:rotate(-3deg)}.pl:nth-child(2){transform:rotate(2deg) translateY(16px)}.pl:nth-child(3){transform:rotate(-1.5deg)}
+.pl:hover{transform:rotate(0) translateY(-6px);z-index:2}
+.pl .ph{aspect-ratio:1;background:var(--c);display:grid;place-items:center;position:relative;overflow:hidden}
+.pl .ph .mini{width:38%;box-shadow:0 10px 16px -8px #0006;border:5px solid #1b1b1b}
+.pl .ph .mini svg{display:block;width:100%}
+.pl .ph::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:#0000001a}
+.pl p{font-size:.88rem;margin-top:12px;line-height:1.9}
+.pl b{display:block;margin-top:8px;font-size:.82rem;color:var(--mut)}
+/* footer */
+footer{margin-top:110px;border-top:1.5px solid var(--ink)}
+.fbig{font-size:clamp(4rem,17vw,15rem);font-weight:900;line-height:.85;letter-spacing:-4px;text-align:center;padding:40px 0 0;color:var(--ink);overflow:hidden;white-space:nowrap}
+.fbig span{color:var(--coral)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:46px 0 26px;border-top:1.5px solid var(--ink);margin-top:20px}
+.fgrid h4{font-size:.85rem;margin-bottom:10px}
+.fgrid ul{list-style:none;display:grid;gap:6px;font-size:.9rem;color:var(--mut)}
+.fgrid a:hover{color:var(--coral)}
+.nl{display:flex;border:1.5px solid var(--ink);margin-top:14px}
+.nl input{flex:1;min-width:0;border:0;background:none;padding:0 14px;font:inherit;outline:0}
+.nl button{height:48px;padding:0 18px;background:var(--ink);color:var(--paper);font-weight:700;transition:background .3s}
+.nl button:hover{background:var(--coral)}
+.cp{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mut);padding:18px 0 28px;border-top:1px solid var(--ln)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--e),transform .9s var(--e)}.rv.in{opacity:1;transform:none}
+/* responsive */
+@media (max-width:1050px){
+ .studio{grid-template-columns:1fr}.ctl{border-inline-start:0;border-top:1.5px solid var(--ink)}
+ .col{grid-template-columns:repeat(3,1fr)}.it:nth-child(n){margin-top:0}.it:nth-child(3n+2){margin-top:40px}
+ .cus{grid-template-columns:1fr}.cus .r{min-height:420px}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+ .links{display:none}.burger{display:flex}.hd{grid-template-columns:1fr auto 1fr}.burger{justify-self:start}
+ .wall{height:420px}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ .hero{padding-top:36px}h1{letter-spacing:-.5px}.hl .cta .btn{padding:0 16px;height:48px;font-size:.9rem}
+ .wall{height:380px;margin-top:30px}.plant{width:80px}.lamp{width:74px}.wall .sticker{bottom:80px;font-size:.75rem}
+ .mq{margin-top:48px}section{padding-top:72px}
+ .st-h{grid-template-columns:1fr;gap:6px}.st-h p{grid-column:1}.num{font-size:3rem}
+ .room{min-height:380px}.ctl{padding:22px 18px}.pk{gap:6px}
+ .col{grid-template-columns:1fr 1fr;gap:22px 14px}.it:nth-child(n){margin-top:0}.it:nth-child(even){margin-top:34px}
+ .it .qa{transform:none;height:38px;font-size:.78rem;inset:auto 8px 8px}.it h3{flex-direction:column;gap:0;font-size:.9rem}
+ .cus .l{padding:40px 22px}.cus .r{min-height:360px}
+ .pl{width:min(270px,82%)}.pl:nth-child(2){transform:rotate(2deg)}
+ .fgrid{grid-template-columns:1fr 1fr;gap:26px}.fgrid>div:first-child{grid-column:1/-1}
+ footer{margin-top:80px}.fbig{letter-spacing:-2px}
+ .tools .hs{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="mnav" id="mn">
+ <a href="#studio"><small>۰۱</small>اتاق امتحان</a><a href="#shop"><small>۰۲</small>مجموعه‌ها</a><a href="#custom"><small>۰۳</small>سفارش طراحی</a><a href="#love"><small>۰۴</small>دیوار مشتری‌ها</a>
+ <p>ارسال رایگان بالای ۲ میلیون تومان · چاپ گیکلی روی کاغذ آرشیوی</p>
+</nav>
+<header><div class="w hd">
+ <button class="burger ib" id="bg" aria-label="منو" aria-expanded="false"><i></i><i></i><i></i></button>
+ <nav class="links"><a href="#studio">اتاق امتحان</a><a href="#shop">مجموعه‌ها</a><a href="#custom">سفارش طراحی</a><a href="#love">مشتری‌ها</a></nav>
+ <a href="#" class="logo"><i></i>قاب‌نگار</a>
+ <div class="tools">
+  <button class="tb ib hs" aria-label="جستجو"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <button class="tb ib hs" aria-label="حساب کاربری"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+  <button class="tb ib" aria-label="سبد خرید"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14l-1.5 13h-11z M9 7a3 3 0 0 1 6 0"/></svg><em id="cc">۰</em></button>
+ </div>
+</div></header>
+
+<main>
+<div class="hero w">
+ <div class="hl">
+  <h1 class="rv">دیوارِ خالی،<br><em>قصه می‌خواهد<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M4 12C60 2 120 16 180 8s90 2 116-2" fill="none" stroke="#e4572e" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+  <aside class="rv"><p>پوسترهای اورجینال از طراحان ایرانی، چاپ‌شده روی کاغذ آرشیوی با قاب دست‌ساز؛ یا پوستری که فقط مال شماست.</p>
+   <div class="cta"><a href="#shop" class="btn f">دیدن مجموعه‌ها <svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a href="#custom" class="btn">سفارش طراحی</a></div></aside>
+ </div>
+ <div class="wall rv" id="wall"><div class="rail"></div>
+  <svg class="plant" viewBox="0 0 120 200"><path d="M40 150h40l-6 46H46z" fill="#c4683a"/><path d="M60 150C58 110 40 90 20 70M60 150c2-50 10-80 30-110M60 150c-2-30-22-40-40-38M60 150c4-26 30-40 50-36" stroke="#2f4a3a" stroke-width="3" fill="none"/><ellipse cx="20" cy="66" rx="16" ry="8" fill="#3f6b52" transform="rotate(-40 20 66)"/><ellipse cx="90" cy="36" rx="18" ry="8" fill="#3f6b52" transform="rotate(-60 90 36)"/><ellipse cx="22" cy="110" rx="16" ry="7" fill="#527f63" transform="rotate(20 22 110)"/><ellipse cx="106" cy="112" rx="16" ry="7" fill="#527f63" transform="rotate(-20 106 112)"/><ellipse cx="48" cy="80" rx="14" ry="6" fill="#2f4a3a" transform="rotate(50 48 80)"/></svg>
+  <svg class="lamp" viewBox="0 0 120 220"><path d="M30 20h60l14 50H16z" fill="#e9c46a"/><rect x="57" y="70" width="6" height="140" fill="#1f2a24"/><ellipse cx="60" cy="212" rx="34" ry="7" fill="#1f2a24"/></svg>
+  <span class="sticker">روی هر قاب بزن ↑</span>
+ </div>
+</div>
+
+<div class="mq" aria-hidden="true"><div id="mqt"></div></div>
+
+<section id="studio" class="w">
+ <div class="st-h rv"><span class="num">۰۱</span><h2>قبل از خرید، روی دیوار خودت ببین</h2><p>رنگ دیوار، اندازه و قاب رو انتخاب کن؛ پوستر همون‌جا جلوی چشمت عوض می‌شه.</p></div>
+ <div class="studio rv">
+  <div class="room" id="room">
+   <div class="base"></div><div class="floor"></div>
+   <div class="onwall" id="ow"><div class="dim"><span id="dimT">۵۰×۷۰ سانتی‌متر</span></div><div class="fm"><div id="owArt"></div></div></div>
+   <svg class="sofa" viewBox="0 0 400 140"><rect x="20" y="30" width="360" height="70" rx="22" fill="#e7dfd1"/><rect x="0" y="50" width="56" height="70" rx="20" fill="#ddd3c2"/><rect x="344" y="50" width="56" height="70" rx="20" fill="#ddd3c2"/><rect x="40" y="76" width="320" height="44" rx="14" fill="#efe8dc"/><path d="M200 78v40" stroke="#d9cfbf" stroke-width="2"/><rect x="60" y="40" width="60" height="44" rx="12" fill="#e4572e" transform="rotate(-8 90 62)"/><rect x="270" y="42" width="56" height="42" rx="12" fill="#2f4a3a" transform="rotate(6 298 63)"/><rect x="40" y="118" width="10" height="20" fill="#5e5546"/><rect x="350" y="118" width="10" height="20" fill="#5e5546"/></svg>
+  </div>
+  <div class="ctl">
+   <div><h4>پوستر <small id="pName"></small></h4><div class="pk" id="pk"></div></div>
+   <div><h4>رنگ دیوار</h4><div class="sw" id="sw"></div></div>
+   <div><h4>اندازه</h4><div class="chips" id="sz"></div></div>
+   <div><h4>قاب</h4><div class="chips" id="fr"></div></div>
+   <div class="total"><div><small>قیمت با قاب</small><b id="price"></b></div><button class="btn f" id="addS">افزودن به سبد</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="shop" class="w">
+ <div class="st-h rv"><span class="num">۰۲</span><h2>مجموعه‌های این فصل</h2><div class="filt" id="filt" style="grid-column:2"><button class="on" data-f="all">همه</button><button data-f="min">مینیمال</button><button data-f="nat">طبیعت</button><button data-f="typ">تایپوگرافی</button><button data-f="abs">انتزاعی</button></div></div>
+ <div class="col" id="col"></div>
+</section>
+
+<section id="custom" class="w">
+ <div class="cus rv">
+  <div class="l">
+   <span class="num" style="-webkit-text-stroke-color:var(--sand)">۰۳</span>
+   <h2 style="margin-top:10px">پوستری که فقط مال توئه</h2>
+   <p>عکس، جمله یا خاطره‌ای که دوستش داری رو بفرست؛ طراح‌های ما ازش یه پوستر یکتا می‌سازن.</p>
+   <ol class="steps"><li><b>ایده‌ات رو بفرست</b><span>متن، عکس یا حتی یه حس؛ از طریق فرم یا دایرکت.</span></li><li><b>دو طرح اولیه</b><span>ظرف ۷۲ ساعت دو اتود متفاوت تحویل می‌گیری.</span></li><li><b>اصلاح و تأیید</b><span>تا دو دور اصلاح رایگان، تا دقیقاً همونی بشه که می‌خوای.</span></li><li><b>چاپ و قاب</b><span>چاپ گیکلی و ارسال قاب‌شده درِ خونه.</span></li></ol>
+   <a href="#" class="btn">شروع سفارش طراحی <svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+  </div>
+  <div class="r">
+   <div class="sketch2"><div class="tape"></div><svg viewBox="0 0 120 160"><rect width="120" height="160" fill="#fbf8f3"/><circle cx="60" cy="60" r="30" fill="none" stroke="#1f2a24" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M14 130h92M14 140h60" stroke="#1f2a24" stroke-width="1.2"/></svg></div>
+   <div class="sketch"><div class="tape"></div><svg viewBox="0 0 300 400" preserveAspectRatio="none" id="skArt"></svg></div>
+   <svg class="pencil" viewBox="0 0 200 30"><rect x="20" y="6" width="150" height="18" fill="#e9c46a"/><rect x="150" y="6" width="22" height="18" fill="#e4572e"/><rect x="146" y="6" width="6" height="18" fill="#bbb"/><path d="M20 6 0 15l20 9z" fill="#f1d7a8"/><path d="M6 12.5 0 15l6 2.5z" fill="#1f2a24"/></svg>
+  </div>
+ </div>
+</section>
+
+<section id="love" class="w">
+ <div class="st-h rv"><span class="num">۰۴</span><h2>دیوارِ مشتری‌ها</h2><p>عکس‌هایی که خودتون از دیوارهاتون برامون فرستادید.</p></div>
+ <div class="pol rv" id="pol"></div>
+</section>
+</main>
+
+<footer>
+ <div class="w">
+  <div class="fbig">قاب<span>.</span>نگار</div>
+  <div class="fgrid">
+   <div><h4>خبرنامه</h4><p style="color:var(--mut);font-size:.9rem">هر ماه یه کالکشن تازه و یه کد تخفیف.</p><form class="nl" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓'"><input type="email" placeholder="ایمیل شما" aria-label="ایمیل"><button>عضویت</button></form></div>
+   <div><h4>فروشگاه</h4><ul><li><a href="#shop">همه پوسترها</a></li><li><a href="#">قاب‌ها</a></li><li><a href="#">ست‌های سه‌تایی</a></li><li><a href="#">کارت هدیه</a></li></ul></div>
+   <div><h4>راهنما</h4><ul><li><a href="#">راهنمای اندازه</a></li><li><a href="#">ارسال و مرجوعی</a></li><li><a href="#">نصب قاب</a></li><li><a href="#">سوالات متداول</a></li></ul></div>
+   <div><h4>ما را ببینید</h4><ul><li><a href="#">اینستاگرام</a></li><li><a href="#">پینترست</a></li><li><a href="#">تلگرام</a></li><li>تهران، کریم‌خان</li></ul></div>
+  </div>
+  <div class="cp"><span>© ۱۴۰۵ قاب‌نگار · طرح نمایشی</span><span>چاپ با جوهر پیگمنت · ضمانت ۵۰ سال ماندگاری رنگ</span></div>
+ </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],H=document.documentElement;
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const tm=n=>fa(n.toLocaleString('en-US').replace(/,/g,'٬'));
+/* poster artworks (original vector art) */
+const ART=[
+ {n:'غروب کویر',c:'nat',p:890,s:`<rect width="300" height="400" fill="#f3e3c3"/><circle cx="150" cy="170" r="74" fill="#e4572e"/><path d="M0 260q75-50 150-10t150-20v170H0z" fill="#e9c46a"/><path d="M0 300q90-40 170-6t130-14v120H0z" fill="#c4683a"/><path d="M0 340q100-30 200 0t100-8v68H0z" fill="#2f4a3a"/>`},
+ {n:'باوهاوس ۰۳',c:'abs',p:760,s:`<rect width="300" height="400" fill="#efe7da"/><rect x="40" y="50" width="110" height="160" fill="#2f4a3a"/><circle cx="190" cy="140" r="70" fill="#e4572e"/><path d="M40 330a110 110 0 0 1 220 0z" fill="#e9c46a"/><rect x="150" y="210" width="110" height="14" fill="#1f2a24"/>`},
+ {n:'آرامش',c:'typ',p:690,s:`<rect width="300" height="400" fill="#1f2a24"/><text x="150" y="215" text-anchor="middle" font-family="V,Tahoma" font-weight="900" font-size="76" fill="#efe7da">آرامش</text><path d="M80 250h140" stroke="#e9c46a" stroke-width="3"/><text x="150" y="285" text-anchor="middle" font-family="V,Tahoma" font-size="15" fill="#efe7da" opacity=".7">نفس بکش، همه‌چیز درست می‌شه</text>`},
+ {n:'برگ مونسترا',c:'nat',p:820,s:`<rect width="300" height="400" fill="#dfe6df"/><path d="M150 360C150 260 150 200 150 120" stroke="#2f4a3a" stroke-width="4"/><path d="M150 110c-90 10-110 110-60 170 20-40 30-60 60-80-20 30-30 60-28 90 40-10 70-60 60-110 20 40 10 80-10 100 60-20 80-110 40-150-20-20-40-24-62-20z" fill="#3f6b52"/><path d="M150 140l-40 40M150 180l-50 30M150 160l44 30M150 200l40 34" stroke="#dfe6df" stroke-width="7" stroke-linecap="round"/>`},
+ {n:'خط افق',c:'min',p:590,s:`<rect width="300" height="400" fill="#f6f1e8"/><path d="M40 250h220" stroke="#1f2a24" stroke-width="2"/><circle cx="150" cy="250" r="44" fill="none" stroke="#e4572e" stroke-width="2"/><path d="M106 250a44 44 0 0 1 88 0z" fill="#e4572e"/>`},
+ {n:'موج‌ها',c:'abs',p:740,s:`<rect width="300" height="400" fill="#9db4c0"/>${[0,1,2,3,4,5].map(i=>`<path d="M-10 ${120+i*45}q40-30 80 0t80 0 80 0 80 0" fill="none" stroke="${['#efe7da','#2f4a3a','#e9c46a'][i%3]}" stroke-width="12" stroke-linecap="round"/>`).join('')}`},
+ {n:'کوه‌های سبز',c:'nat',p:860,s:`<rect width="300" height="400" fill="#efe7da"/><circle cx="210" cy="120" r="34" fill="#e9c46a"/><path d="M0 300 90 150l60 80 50-70 100 140v100H0z" fill="#527f63"/><path d="M0 330l70-70 60 60 70-50 100 80v80H0z" fill="#2f4a3a"/><path d="M90 150l20 34-20-6-18 10z" fill="#efe7da"/>`},
+ {n:'هر روز، یه شروع',c:'typ',p:650,s:`<rect width="300" height="400" fill="#e4572e"/><text x="150" y="170" text-anchor="middle" font-family="V,Tahoma" font-weight="900" font-size="46" fill="#1f2a24">هر روز،</text><text x="150" y="232" text-anchor="middle" font-family="V,Tahoma" font-weight="900" font-size="46" fill="#efe7da">یه شروع</text><circle cx="150" cy="300" r="10" fill="#1f2a24"/>`},
+ {n:'دایره‌ها',c:'min',p:560,s:`<rect width="300" height="400" fill="#efe7da"/><circle cx="120" cy="180" r="70" fill="#2f4a3a" opacity=".9"/><circle cx="180" cy="220" r="70" fill="#e4572e" style="mix-blend-mode:multiply"/>`},
+ {n:'گنبد',c:'abs',p:920,s:`<rect width="300" height="400" fill="#f3e3c3"/><path d="M70 330V200a80 80 0 0 1 160 0v130z" fill="#2f4a3a"/><path d="M100 330V215a50 50 0 0 1 100 0v115z" fill="#9db4c0"/><circle cx="150" cy="110" r="8" fill="#e4572e"/><path d="M150 118v12" stroke="#e4572e" stroke-width="3"/><rect x="40" y="330" width="220" height="12" fill="#c4683a"/>`},
+ {n:'ماه نو',c:'min',p:610,s:`<rect width="300" height="400" fill="#1f2a24"/><circle cx="150" cy="180" r="60" fill="#e9c46a"/><circle cx="174" cy="166" r="56" fill="#1f2a24"/>${[[60,80],[240,110],[90,300],[230,320],[200,60]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#efe7da"/>`).join('')}`},
+ {n:'باغ ایرانی',c:'nat',p:980,s:`<rect width="300" height="400" fill="#efe7da"/><rect x="40" y="60" width="220" height="280" fill="none" stroke="#2f4a3a" stroke-width="3"/><path d="M150 60v280M40 200h220" stroke="#9db4c0" stroke-width="10"/>${[[95,130],[205,130],[95,270],[205,270]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="34" fill="#527f63"/><circle cx="${p[0]}" cy="${p[1]}" r="14" fill="#2f4a3a"/>`).join('')}<circle cx="150" cy="200" r="16" fill="#e4572e"/>`}
+];
+const sv=(a,r='')=>`<svg viewBox="0 0 300 400" ${r}>${a.s}</svg>`;
+/* hero wall */
+const WALL=[[0,'8%',120,''],[2,'24%',150,'wh'],[1,'45%',175,'wd'],[6,'66%',140,''],[3,'82%',112,'wd']];
+$('#wall').insertAdjacentHTML('beforeend',WALL.map(([i,x,w,f],k)=>`<div class="fr" style="right:${x};width:${w}px;animation-delay:${-k*1.3}s" data-i="${i}"><div class="fm ${f}"><div>${sv(ART[i])}</div></div><span class="lb">${ART[i].n} — مشاهده در اتاق</span></div>`).join(''));
+function fitWall(){const w=$('#wall').clientWidth,k=Math.min(1,w/1000),sm=w<560,MP={1:'5%',2:'36.5%',3:'68%'};$$('.fr').forEach((e,j)=>{const b=WALL[j][2];e.style.width=(sm?w*.27*(j==2?1.08:1):b*Math.max(.62,k))+'px';e.style.right=sm&&MP[j]?MP[j]:WALL[j][1];e.style.display=(w<560&&(j==0||j==4))?'none':''})}
+fitWall();addEventListener('resize',fitWall);
+/* marquee */
+const mqT=['پوستر مینیمال','✦','طبیعت','✦','تایپوگرافی فارسی','✦','قاب چوبی دست‌ساز','✦','چاپ آرشیوی','✦','سفارش طراحی','✦'].map((t,i)=>t=='✦'?`<b>✦</b>`:`<span>${t}</span>`).join('');
+$('#mqt').innerHTML=mqT+mqT;
+/* studio */
+const WALLS=['#cfd8d3','#e9dcc7','#f4f1ea','#c9cfd9','#3a4a43'];
+const SIZES=[['A4','۲۱×۳۰',90,0],['A3','۳۰×۴۲',120,250],['۵۰×۷۰','۵۰×۷۰',170,690],['۷۰×۱۰۰','۷۰×۱۰۰',220,1290]];
+const FR=[['مشکی','#1b1b1b',8,450],['چوب گردو','linear-gradient(135deg,#a77a4c,#7a5232)',9,620],['سفید','#f6f3ee',8,450],['بدون قاب','transparent',0,0]];
+const S={a:0,w:0,s:2,f:0};
+$('#pk').innerHTML=ART.slice(0,10).map((a,i)=>`<button aria-label="${a.n}" class="${i?'':'on'}">${sv(a,'preserveAspectRatio="xMidYMid slice"')}</button>`).join('');
+$('#sw').innerHTML=WALLS.map((c,i)=>`<button style="--c:${c}" class="${i?'':'on'}" aria-label="رنگ دیوار ${i+1}"></button>`).join('');
+$('#sz').innerHTML=SIZES.map((s,i)=>`<button class="${i==2?'on':''}">${s[0]}</button>`).join('');
+$('#fr').innerHTML=FR.map((f,i)=>`<button class="${i?'':'on'}">${f[0]}</button>`).join('');
+function studio(){const a=ART[S.a],sz=SIZES[S.s],f=FR[S.f],room=$('#room'),scale=Math.min(1,room.clientWidth/720);
+ $('#owArt').innerHTML=sv(a,'preserveAspectRatio="xMidYMid slice"');$('#pName').textContent=a.n;
+ room.style.setProperty('--rw',WALLS[S.w]);const ow=$('#ow');const w=sz[2]*scale*1.25;ow.style.width=w+'px';ow.style.height=w*4/3+'px';
+ ow.style.setProperty('--fc',f[1]);ow.style.setProperty('--fp',f[2]+'px');ow.querySelector('.fm>div').style.padding=f[2]?'6%':'0';
+ $('#dimT').textContent=sz[1]+' سانتی‌متر';$('#dimT').style.color=S.w==4?'#efe7da':'';
+ $('#price').textContent=tm((a.p+sz[3]+(S.s<1?f[3]*.6:f[3])|0)*1000)+' تومان'}
+const grp=(id,key)=>$$('#'+id+' button').forEach((b,i)=>b.onclick=()=>{S[key]=i;$$('#'+id+' button').forEach(x=>x.classList.toggle('on',x==b));studio()});
+grp('pk','a');grp('sw','w');grp('sz','s');grp('fr','f');studio();addEventListener('resize',studio);
+$$('.fr').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;S.a=i;$$('#pk button').forEach((x,k)=>x.classList.toggle('on',k==i));studio();$('#studio').scrollIntoView({behavior:'smooth'})});
+let cart=0;const add=()=>{cart++;$('#cc').textContent=fa(cart);$('#cc').animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400})};
+$('#addS').onclick=e=>{add();const b=e.currentTarget;b.textContent='اضافه شد ✓';setTimeout(()=>b.textContent='افزودن به سبد',1400)};
+/* collection */
+const TAG={0:'پرفروش',2:'جدید',7:'جدید',11:'محدود'};
+$('#col').innerHTML=ART.map((a,i)=>`<article class="it rv" data-c="${a.c}"><div class="pv">${TAG[i]?`<span class="tg">${TAG[i]}</span>`:''}<div class="pp">${sv(a)}</div><button class="qa">افزودن سریع <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><h3>${a.n}<span>از ${tm(a.p*1000)} ت</span></h3><p>${({min:'مینیمال',nat:'طبیعت',typ:'تایپوگرافی',abs:'انتزاعی'})[a.c]} · چاپ گیکلی</p></article>`).join('');
+$$('.qa').forEach(b=>b.onclick=()=>{add();b.classList.add('ok');b.textContent='به سبد اضافه شد ✓';setTimeout(()=>{b.classList.remove('ok');b.innerHTML='افزودن سریع <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'},1400)});
+$$('#filt button').forEach(b=>b.onclick=()=>{$$('#filt button').forEach(x=>x.classList.toggle('on',x==b));const f=b.dataset.f;$$('.it').forEach(it=>it.classList.toggle('hide',f!='all'&&it.dataset.c!=f))});
+/* custom sketch */
+$('#skArt').innerHTML=ART[9].s;
+/* polaroids */
+const PL=[['#cfd8d3',11,'«باغ ایرانی» رو برای اتاق نشیمن گرفتم؛ قابش از عکس هم قشنگ‌تره.','— مریم، تهران'],['#e9dcc7',2,'پوستر «آرامش» رو هدیه دادم، اولین چیزیه که مهمونا می‌بینن.','— آرش، کرج'],['#c9cfd9',6,'سفارش طراحی دادم با عکس سفرمون؛ دقیقاً همون حسی بود که می‌خواستم.','— نیلوفر، رشت']];
+$('#pol').innerHTML=PL.map(p=>`<div class="pl"><div class="ph" style="--c:${p[0]}"><div class="mini">${sv(ART[p[1]])}</div></div><p>${p[2]}</p><b>${p[3]}</b></div>`).join('');
+/* menu */
+const tog=o=>{H.classList.toggle('mo',o);$('#bg').setAttribute('aria-expanded',o)};
+$('#bg').onclick=()=>tog(!H.classList.contains('mo'));
+$$('#mn a').forEach((a,i)=>{a.style.transitionDelay=(.2+i*.06)+'s';a.onclick=()=>tog(false)});
+addEventListener('keydown',e=>e.key=='Escape'&&tog(false));addEventListener('resize',()=>innerWidth>860&&tog(false));
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+$$('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>

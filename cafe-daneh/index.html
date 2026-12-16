@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کافه دانه | قهوه‌ی تازه‌برشته</title>
+<style>
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Regular.ttf);font-weight:400}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-SemiBold.ttf);font-weight:600}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Bold.ttf);font-weight:700}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Black.ttf);font-weight:900}
+:root{--es:#2a1b14;--es2:#3b281e;--lat:#c79a6b;--cr:#f5ecdd;--cr2:#ead9bf;--pi:#9aa75c;--pi2:#dfe4c2;--rd:#c4532f;--mut:#8a7464;--ln:#2a1b1422;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:V,Tahoma,sans-serif;background:var(--cr);color:var(--es);line-height:1.85;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+.w{width:min(1200px,calc(100% - 36px));margin-inline:auto}
+.ib{display:flex;align-items:center;justify-content:center;padding:0;line-height:0}.ib svg{display:block}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.arch{border-radius:999px 999px 18px 18px;overflow:hidden}
+/* buttons: pill with bean */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border-radius:99px;font-weight:700;transition:background .3s,color .3s,transform .3s var(--e);white-space:nowrap}
+.bt:active{transform:scale(.97)}
+.bt.d{background:var(--es);color:var(--cr)}.bt.d:hover{background:var(--rd)}
+.bt.o{box-shadow:inset 0 0 0 1.5px var(--es)}.bt.o:hover{background:var(--es);color:var(--cr)}
+.bt.l{background:var(--cr);color:var(--es)}.bt.l:hover{background:var(--pi2)}
+.bt.full{width:100%}
+/* header */
+.ann{background:var(--es);color:var(--cr2);text-align:center;font-size:.8rem;padding:7px 12px}
+.ann b{color:var(--lat)}
+header{position:sticky;top:0;z-index:40;background:rgba(245,236,221,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.hd{height:72px;display:flex;align-items:center;gap:30px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{padding:8px 14px;border-radius:99px;font-size:.92rem;font-weight:600;transition:background .3s}
+.nav a:hover{background:var(--cr2)}.nav a.on{background:var(--es);color:var(--cr)}
+.tl{display:flex;gap:6px;align-items:center}
+.ic{width:44px;height:44px;border-radius:50%;position:relative;transition:background .3s}
+.ic:hover{background:var(--cr2)}
+.ic em{position:absolute;top:2px;left:2px;min-width:18px;height:18px;border-radius:9px;background:var(--rd);color:#fff;font-style:normal;font-size:.65rem;font-weight:700;line-height:18px;text-align:center;padding:0 4px;transition:transform .3s}
+.ic em:empty{transform:scale(0)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;background:var(--es);flex-direction:column;gap:4px}
+.burger i{display:block;width:16px;height:1.6px;background:var(--cr);border-radius:2px;transition:transform .35s var(--e),opacity .2s}
+.mo .burger i:nth-child(1){transform:translateY(5.6px) rotate(45deg)}.mo .burger i:nth-child(2){opacity:0}.mo .burger i:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:39;background:var(--es);color:var(--cr);padding:120px 26px 30px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.mo .mnav{opacity:1;visibility:visible}
+.mnav a{font-size:1.6rem;font-weight:900;display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff1a;transform:translateX(24px);opacity:0;transition:.5s var(--e)}
+.mnav a small{font-size:.8rem;color:var(--lat);font-weight:600}
+.mo .mnav a{transform:none;opacity:1}
+.mo header{background:var(--es);color:var(--cr);border-color:#ffffff1a}.mo .logo .lb{fill:var(--cr)}
+/* search overlay */
+.so{position:fixed;inset:0;z-index:60;background:#2a1b14cc;backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding-top:14vh;opacity:0;visibility:hidden;transition:.35s}
+.so.on{opacity:1;visibility:visible}
+.so form{width:min(640px,calc(100% - 32px));background:var(--cr);border-radius:99px;display:flex;align-items:center;padding:8px 8px 8px 8px;gap:8px;transform:translateY(-16px);transition:transform .45s var(--e)}
+.so.on form{transform:none}
+.so input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:1.1rem;padding:0 16px}
+.so .sug{position:absolute;top:calc(14vh + 80px);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(640px,calc(100% - 32px))}
+.so .sug a{background:#f5ecdd22;color:var(--cr);padding:4px 14px;border-radius:99px;font-size:.85rem;transition:background .3s}
+.so .sug a:hover{background:#f5ecdd44}
+/* page transitions */
+main{min-height:60vh}
+.pg{animation:pin .6s var(--e)}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}}
+.crumb{font-size:.82rem;color:var(--mut);padding:26px 0 8px;display:flex;gap:8px}
+.crumb a:hover{color:var(--rd)}
+.ph{padding:10px 0 34px}
+.ph h1{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;line-height:1.3}
+.ph p{color:var(--mut);max-width:560px;margin-top:8px}
+.eyb{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--rd)}
+.eyb::before{content:"";width:18px;height:2px;background:currentColor}
+h2{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:900;line-height:1.35}
+section{padding-top:96px}
+/* HOME hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:44px 0 0}
+.hero h1{font-size:clamp(2.4rem,6vw,4.8rem);font-weight:900;line-height:1.15;letter-spacing:-1px;margin:14px 0}
+.hero h1 span{color:var(--lat);display:inline-block}
+.hero p{color:var(--mut);max-width:470px;font-size:1.05rem}
+.hero .cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.open{display:flex;align-items:center;gap:10px;margin-top:34px;font-size:.88rem;color:var(--mut)}
+.open i{width:10px;height:10px;border-radius:50%;background:var(--pi);box-shadow:0 0 0 0 #9aa75c88;animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px #9aa75c00}100%{box-shadow:0 0 0 0 #9aa75c00}}
+.stage{position:relative;height:540px}
+.window{position:absolute;inset:0 6% 0 6%;background:linear-gradient(180deg,#e8c9a2,#d7ad80);display:grid;place-items:end center}
+.window::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 30%,#fff6e4aa,transparent 70%)}
+.window .shelf{position:absolute;bottom:22%;inset-inline:8%;height:10px;background:var(--es2);border-radius:4px}
+.cupbig{position:relative;width:62%;margin-bottom:10%;z-index:2}
+.steam{position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:44%;z-index:1}
+.steam path{stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round;opacity:0;animation:st 3.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.1s}.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes st{0%{opacity:0;transform:translateY(20px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-30px)}}
+.badge{position:absolute;top:30px;left:0;width:118px;height:118px;z-index:3;animation:rot 16s linear infinite}
+@keyframes rot{to{transform:rotate(-360deg)}}
+.badge text{font-size:11.5px;font-weight:700;fill:var(--es);letter-spacing:2px}
+.chip{position:absolute;z-index:3;background:var(--cr);border-radius:18px;padding:10px 14px;box-shadow:0 14px 30px -14px #2a1b1466;display:flex;gap:10px;align-items:center;font-size:.82rem;line-height:1.5}
+.chip b{display:block;font-size:.95rem}
+.chip.c1{right:0;top:44%}.chip.c2{left:2%;bottom:8%}
+.chip .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.1rem}
+/* bean marquee */
+.beans{margin-top:80px;background:var(--es);color:var(--cr);overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin-inline:-20px}
+.beans div{display:flex;gap:36px;width:max-content;animation:mq 30s linear infinite;font-weight:900;font-size:1.4rem;white-space:nowrap;align-items:center}
+.beans svg{width:22px;height:22px}
+@keyframes mq{to{transform:translateX(50%)}}
+/* build your drink */
+.bar{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;background:var(--cr2);border-radius:40px;padding:50px}
+.glass{position:relative;width:min(280px,70%);aspect-ratio:3/4;margin:auto}
+.glass .g{position:absolute;inset:0;border:5px solid #2a1b14;border-top:0;border-radius:0 0 46px 46px;overflow:hidden;background:#ffffff55}
+.layers{position:absolute;inset:auto 0 0;display:flex;flex-direction:column-reverse}
+.layers i{display:block;transition:height .7s var(--e),background .5s;height:0}
+.glass .ice{position:absolute;inset:0;pointer-events:none}
+.glass .ice span{position:absolute;width:42px;height:42px;border-radius:10px;background:#ffffff88;border:2px solid #ffffffcc;transition:opacity .5s,transform .6s var(--e)}
+.glass .str{position:absolute;top:-18%;left:58%;width:12px;height:80%;background:var(--pi);border-radius:6px;transform:rotate(12deg);transition:opacity .4s}
+.glass .hdl{position:absolute;top:22%;right:-46px;width:52px;height:42%;border:5px solid #2a1b14;border-left:0;border-radius:0 30px 30px 0;transition:opacity .4s}
+.opts h4{font-size:.85rem;margin:18px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:8px 16px;border-radius:99px;background:var(--cr);font-size:.88rem;font-weight:600;transition:background .3s,color .3s}
+.seg button:hover{background:#fff}
+.seg button.on{background:var(--es);color:var(--cr)}
+.bres{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:20px;border-top:1.5px dashed var(--ln);gap:12px;flex-wrap:wrap}
+.bres b{font-size:1.4rem;font-weight:900;display:block;line-height:1.3}.bres small{color:var(--mut)}
+/* menu cards (arch) */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{padding:8px 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--ln);font-weight:600;font-size:.9rem;transition:.3s}
+.tabs button:hover{box-shadow:inset 0 0 0 1.5px var(--es)}
+.tabs button.on{background:var(--es);color:var(--cr);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px}
+.card{display:flex;flex-direction:column}
+.card .im{aspect-ratio:4/5;background:var(--bg,#e8c9a2);display:grid;place-items:center;position:relative;transition:transform .5s var(--e)}
+.card:hover .im{transform:translateY(-6px)}
+.card .im svg{width:62%;transition:transform .6s var(--e)}
+.card:hover .im svg{transform:scale(1.06) rotate(-4deg)}
+.card .tag{position:absolute;top:24%;right:-4px;background:var(--rd);color:#fff;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:6px 0 0 6px}
+.card h3{font-size:1rem;font-weight:800;margin-top:14px;line-height:1.6}
+.card p{font-size:.82rem;color:var(--mut);line-height:1.7;min-height:2.8em}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.card .row b{font-weight:900}
+.add{width:42px;height:42px;border-radius:50%;background:var(--es);color:var(--cr);transition:background .3s,transform .3s var(--e)}
+.add:hover{background:var(--rd);transform:rotate(90deg)}
+.add.ok{background:var(--pi)}
+/* story split */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.story .pics{position:relative;height:460px}
+.story .pics .a1{position:absolute;right:0;top:0;width:62%;height:86%;background:linear-gradient(#8c5a3c,#5e3a26)}
+.story .pics .a2{position:absolute;left:0;bottom:0;width:48%;height:60%;background:var(--pi2);border:8px solid var(--cr)}
+.story .pics svg{position:absolute;inset:0;margin:auto;width:60%;height:60%}
+.story ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.story li{background:var(--cr2);border-radius:20px;padding:16px}
+.story li b{font-size:1.5rem;font-weight:900;display:block;line-height:1.2}
+.story li span{font-size:.82rem;color:var(--mut)}
+/* visit band */
+.visit{background:var(--es);color:var(--cr);border-radius:40px;padding:50px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;position:relative;overflow:hidden}
+.visit h2{color:var(--cr)}
+.hours{display:grid;gap:6px;margin-top:18px}
+.hours div{display:flex;justify-content:space-between;border-bottom:1px dashed #ffffff26;padding:6px 0;font-size:.92rem}
+.hours div.now{color:var(--lat);font-weight:700}
+.map{border-radius:999px 999px 24px 24px;background:#3b281e;position:relative;min-height:300px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-112%)}}
+/* product page */
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding-bottom:20px}
+.pd .im{aspect-ratio:4/5;display:grid;place-items:center;background:var(--bg)}
+.pd .im svg{width:58%}
+.pd h1{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:900;line-height:1.35}
+.pd .pr{font-size:1.6rem;font-weight:900;margin:8px 0 14px}
+.pd .ds{color:var(--mut)}
+.nut{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+.nut span{background:var(--cr2);border-radius:14px;padding:8px 14px;font-size:.8rem;color:var(--mut)}
+.nut span b{display:block;color:var(--es);font-size:.95rem}
+.qty{display:flex;align-items:center;gap:6px;background:var(--cr2);border-radius:99px;padding:4px}
+.qty button{width:40px;height:40px;border-radius:50%;background:var(--cr);transition:background .3s}
+.qty button:hover{background:#fff}
+.qty span{min-width:30px;text-align:center;font-weight:800}
+.buy{display:flex;gap:12px;margin-top:26px;align-items:center;flex-wrap:wrap}
+/* receipt (cart + checkout summary) */
+.cartg{display:grid;grid-template-columns:1.5fr 1fr;gap:34px;align-items:start;padding-bottom:20px}
+.line{display:grid;grid-template-columns:80px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ln)}
+.line .th{width:80px;height:80px;border-radius:40px 40px 12px 12px;display:grid;place-items:center;background:var(--bg)}
+.line .th svg{width:62%}
+.line h3{font-size:.98rem;font-weight:800}
+.line small{color:var(--mut);font-size:.8rem;display:block}
+.line .rm{font-size:.78rem;color:var(--mut);text-decoration:underline;margin-top:4px}
+.line .rm:hover{color:var(--rd)}
+.line .rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.line .qty{padding:2px}.line .qty button{width:32px;height:32px}
+.rcpt{background:#fffaf2;padding:28px 26px 34px;position:sticky;top:100px;font-size:.92rem;
+ --z:radial-gradient(circle at 10px 0,#0000 9px,#000 9.5px) 0 0/20px 100% repeat-x;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 10px 100%,#0000 0,#000 0) bottom/20px 10px repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 51% repeat-x,linear-gradient(#000 0 0) top/100% 50% no-repeat;filter:drop-shadow(0 10px 20px #2a1b141a)}
+.rcpt h3{text-align:center;font-weight:900;letter-spacing:2px;font-size:1rem}
+.rcpt .st{text-align:center;color:var(--mut);font-size:.78rem;border-bottom:1.5px dashed var(--ln);padding-bottom:12px;margin-bottom:12px}
+.rcpt .r{display:flex;justify-content:space-between;padding:5px 0}
+.rcpt .r.t{border-top:1.5px dashed var(--ln);margin-top:10px;padding-top:12px;font-weight:900;font-size:1.1rem}
+.rcpt .code{display:flex;gap:6px;margin:14px 0}
+.rcpt .code input{flex:1;min-width:0;border:1.5px dashed var(--ln);background:none;border-radius:99px;padding:0 14px;outline:0}
+.rcpt .bt{margin-top:14px}
+.rcpt .bar2{height:34px;margin-top:18px;background:repeating-linear-gradient(90deg,var(--es) 0 2px,transparent 2px 4px,var(--es) 4px 7px,transparent 7px 9px,var(--es) 9px 10px,transparent 10px 13px)}
+.empty{text-align:center;padding:60px 20px 40px}
+.empty svg{width:140px;margin:0 auto 10px;display:block}
+.empty h2{font-size:1.5rem}.empty p{color:var(--mut);margin:6px 0 20px}
+/* forms */
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fm .f{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:600}
+.fm .f.s2{grid-column:span 2}
+.fm input,.fm textarea,.fm select{height:52px;border-radius:16px;border:1.5px solid var(--ln);background:#fffaf2;padding:0 16px;outline:0;transition:border-color .3s,box-shadow .3s;font-weight:400}
+.fm textarea{height:120px;padding:14px 16px;resize:vertical}
+.fm input:focus,.fm textarea:focus,.fm select:focus{border-color:var(--es);box-shadow:0 0 0 4px #c79a6b33}
+.fm .f.err input{border-color:var(--rd)}
+.fm .msg{font-size:.75rem;color:var(--rd);font-weight:400;min-height:1em}
+.steps3{display:flex;gap:8px;margin-bottom:24px;font-size:.85rem;font-weight:700}
+.steps3 span{flex:1;padding:10px;border-radius:14px;background:var(--cr2);color:var(--mut);text-align:center}
+.steps3 span.on{background:var(--es);color:var(--cr)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-column:span 2}
+.pick label{border:1.5px solid var(--ln);border-radius:18px;padding:14px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:border-color .3s,background .3s;font-weight:600}
+.pick input{accent-color:var(--es);width:18px;height:18px}
+.pick label:has(input:checked){border-color:var(--es);background:#fffaf2}
+.pick small{display:block;color:var(--mut);font-weight:400}
+.done{text-align:center;padding:60px 0}
+.done .ck{width:96px;height:96px;border-radius:50%;background:var(--pi);margin:0 auto 18px;display:grid;place-items:center;color:#fff;animation:pop .6s var(--e)}
+@keyframes pop{from{transform:scale(0)}}
+/* reservation */
+.resv{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;grid-column:span 2}
+.days button{border-radius:16px;background:#fffaf2;padding:8px 0;font-size:.8rem;line-height:1.5;box-shadow:inset 0 0 0 1.5px var(--ln);transition:.3s}
+.days button b{display:block;font-size:1.15rem}
+.days button:hover{box-shadow:inset 0 0 0 1.5px var(--es)}
+.days button.on{background:var(--es);color:var(--cr);box-shadow:none}
+.times{display:flex;flex-wrap:wrap;gap:8px;grid-column:span 2}
+.times button{padding:8px 14px;border-radius:99px;background:#fffaf2;box-shadow:inset 0 0 0 1.5px var(--ln);font-size:.85rem;transition:.3s}
+.times button.on{background:var(--es);color:var(--cr);box-shadow:none}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.tables{background:var(--cr2);border-radius:30px;padding:24px}
+.tables svg{width:100%;display:block}
+.tables .tb{cursor:pointer;transition:fill .3s}
+.tables .tb:hover{fill:var(--lat)}
+.tables .tb.on{fill:var(--es)}
+.tables .tb.busy{fill:#d8c8b3;cursor:not-allowed}
+.leg{display:flex;gap:16px;font-size:.78rem;color:var(--mut);margin-top:10px;justify-content:center}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:middle;margin-left:4px}
+/* about / contact / search / auth / 404 */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.tl2{border-inline-start:2px dashed var(--ln);padding-inline-start:24px;display:grid;gap:22px;margin-top:20px}
+.tl2 div{position:relative}
+.tl2 div::before{content:"";position:absolute;right:-32px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--lat);box-shadow:0 0 0 4px var(--cr)}
+.tl2 b{color:var(--rd)}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mem{text-align:center}
+.mem .av{aspect-ratio:1;display:grid;place-items:center;font-size:2.4rem;font-weight:900;color:var(--cr)}
+.mem b{display:block;margin-top:10px}.mem span{font-size:.82rem;color:var(--mut)}
+.cts{display:grid;grid-template-columns:1fr 1.3fr;gap:40px}
+.cinfo{display:grid;gap:12px}
+.cinfo div{background:var(--cr2);border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center}
+.cinfo .ib{width:46px;height:46px;border-radius:50%;background:var(--es);color:var(--cr);flex:none}
+.cinfo small{display:block;color:var(--mut);font-size:.8rem}
+.sbar{display:flex;gap:8px;background:#fffaf2;border-radius:99px;padding:6px;box-shadow:inset 0 0 0 1.5px var(--ln);max-width:620px;margin-bottom:26px}
+.sbar input{flex:1;min-width:0;border:0;background:none;outline:0;padding:0 16px;font-size:1.05rem}
+mark{background:var(--pi2);color:inherit;border-radius:4px;padding:0 2px}
+.auth{display:grid;grid-template-columns:1fr 1fr;border-radius:40px;overflow:hidden;background:#fffaf2;box-shadow:0 30px 60px -40px #2a1b1466;margin:10px 0 20px}
+.auth .side{background:var(--es);color:var(--cr);padding:44px;display:flex;flex-direction:column;justify-content:space-between;min-height:480px;position:relative;overflow:hidden}
+.auth .side svg{width:180px;align-self:center}
+.auth .frm{padding:44px}
+.auth .sw2{display:flex;background:var(--cr2);border-radius:99px;padding:4px;margin-bottom:22px}
+.auth .sw2 button{flex:1;height:42px;border-radius:99px;font-weight:700;transition:.3s;color:var(--mut)}
+.auth .sw2 button.on{background:var(--es);color:var(--cr)}
+.otp{display:flex;gap:8px;direction:ltr;justify-content:center}
+.otp input{width:52px;height:60px;text-align:center;font-size:1.4rem;font-weight:800;border-radius:16px;border:1.5px solid var(--ln);background:var(--cr);outline:0}
+.otp input:focus{border-color:var(--es)}
+.nf{text-align:center;padding:50px 0 30px}
+.nf .big{font-size:clamp(6rem,18vw,12rem);font-weight:900;line-height:1;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--es)}
+.nf .big svg{width:.9em;height:.9em}
+/* footer */
+footer{margin-top:100px;background:var(--es);color:var(--cr2);border-radius:40px 40px 0 0;padding:56px 0 24px;position:relative}
+footer::before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:120px;height:20px;background:var(--cr);border-radius:0 0 60px 60px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:34px}
+.fg .logo{color:var(--cr)}.fg .logo .lb{fill:var(--cr)}
+.fg p{font-size:.88rem;opacity:.7;margin-top:12px;max-width:300px}
+.fg h4{color:var(--cr);font-size:.92rem;margin-bottom:12px}
+.fg ul{list-style:none;display:grid;gap:8px;font-size:.88rem}
+.fg ul a{opacity:.75;transition:opacity .25s,color .25s}.fg ul a:hover{opacity:1;color:var(--lat)}
+.soc{display:flex;gap:8px;margin-top:18px}
+.soc a{width:42px;height:42px;border-radius:50%;background:#ffffff12;transition:background .3s}.soc a:hover{background:var(--rd)}
+.cp{border-top:1px solid #ffffff1a;margin-top:40px;padding-top:20px;font-size:.8rem;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--es);color:var(--cr);padding:12px 20px;border-radius:99px;font-size:.9rem;z-index:70;display:flex;gap:10px;align-items:center;transition:transform .5s var(--e);box-shadow:0 14px 30px -10px #0006}
+.toast.on{transform:translate(-50%,0)}
+.toast a{color:var(--lat);font-weight:700;white-space:nowrap}
+.toast{width:max-content;max-width:calc(100% - 32px);font-size:.85rem}
+@media (max-width:640px){.ann{font-size:.72rem}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--e),transform .8s var(--e)}.rv.in{opacity:1;transform:none}
+/* fixes */
+.badge2{position:absolute;top:30px;left:0;width:118px;height:118px;z-index:3;display:grid;place-items:center}
+.badge2 svg{position:absolute;inset:0;width:100%;height:100%}
+.badge2 svg circle:last-child{transform-origin:center;animation:rot 20s linear infinite}
+.badge2 span{position:relative;text-align:center;font-size:.78rem;font-weight:700;line-height:1.5;color:var(--es)}
+.badge2 b{display:block;font-size:1rem;font-weight:900}
+@media (max-width:640px){.badge2{width:92px;height:92px;top:16px}.badge2 span{font-size:.66rem}.badge2 b{font-size:.85rem}}
+.layers{inset:0!important;justify-content:flex-start}
+.window .shelf{bottom:calc(10% - 14px)}
+.card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.4em}
+.card .tag{right:0}
+.pd{grid-template-columns:.9fr 1.1fr;align-items:start}.pd .im{aspect-ratio:1/1.05;max-height:560px}
+/* paper menu book */
+.bk-ov{position:fixed;inset:0;z-index:80;background:#1a100be6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;--pw:min(400px,44vw);--ph:min(560px,calc(100vh - 200px));padding-top:40px}
+.bk-ov.on{opacity:1;visibility:visible}
+.bk-x{position:absolute;top:18px;left:18px;width:48px;height:48px;border-radius:50%;background:#f5ecdd1a;color:var(--cr);transition:background .3s}
+.bk-x:hover{background:var(--rd)}
+.stagebk{perspective:2200px}
+.book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transition:transform .9s var(--e);transform:translateX(calc(var(--pw)/2))}
+.book.mid{transform:none}.book.end{transform:translateX(calc(var(--pw)/-2))}
+.leaf{position:absolute;top:0;left:0;width:var(--pw);height:100%;transform-origin:right center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.55,.05,.25,1);cursor:pointer}
+.leaf.fl{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fbf3e4;padding:34px 30px;overflow:hidden;border-radius:6px 0 0 6px;box-shadow:inset -26px 0 30px -24px #2a1b1455}
+.face.b{transform:rotateY(180deg);border-radius:0 6px 6px 0;box-shadow:inset 26px 0 30px -24px #2a1b1455}
+.face::after{content:attr(data-n);position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:.72rem;color:var(--mut)}
+.face.cov{background:radial-gradient(circle at 30% 20%,#4a3326,#2a1b14);color:var(--cr);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;box-shadow:inset -10px 0 20px -10px #000a}
+.face.cov svg{width:90px}
+.face.cov h3{font-size:2rem;font-weight:900;letter-spacing:1px}
+.face.cov p{color:var(--lat);font-size:.85rem}
+.face.cov .hint{margin-top:30px;font-size:.78rem;opacity:.6;animation:hb 1.8s ease-in-out infinite}
+@keyframes hb{50%{transform:translateX(-6px)}}
+.face h4{font-size:1.35rem;font-weight:900;text-align:center;margin-bottom:4px}
+.face .sub{text-align:center;font-size:.78rem;color:var(--mut);margin-bottom:18px}
+.face .orn{display:block;width:70px;margin:0 auto 16px;height:10px}
+.mi{display:flex;align-items:flex-end;gap:8px;padding:9px 0}
+.mi .nm{font-weight:700;font-size:.92rem;line-height:1.5}
+.mi .nm small{display:block;font-weight:400;font-size:.72rem;color:var(--mut)}
+.mi .dt{flex:1;border-bottom:2px dotted #2a1b1440;margin-bottom:7px;min-width:12px}
+.mi b{font-size:.88rem;white-space:nowrap;margin-bottom:2px}
+.mi .ad{width:28px;height:28px;border-radius:50%;background:var(--es);color:var(--cr);flex:none;transition:background .3s,transform .3s var(--e)}
+.mi .ad:hover{background:var(--rd);transform:scale(1.1)}
+.mi .ad.ok{background:var(--pi)}.mi .ad svg{width:14px;height:14px}
+.face .ill{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:110px;opacity:.9}
+.bk-c{display:flex;align-items:center;gap:14px;color:var(--cr)}
+.bk-c button{width:48px;height:48px;border-radius:50%;background:var(--cr);color:var(--es);transition:transform .3s var(--e),opacity .3s}
+.bk-c button:hover{transform:scale(1.08)}.bk-c button:disabled{opacity:.3;cursor:default;transform:none}
+.bk-c span{min-width:90px;text-align:center;font-size:.88rem}
+.bkbtn{display:inline-flex;align-items:center;gap:10px}
+.bkbtn svg{width:22px;height:22px}
+/* responsive */
+@media (max-width:1050px){
+ .grid{grid-template-columns:repeat(3,1fr)}.fg{grid-template-columns:1fr 1fr}.team{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+ .nav{display:none}.burger{display:flex}
+ .hd{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}.burger{justify-self:start}.logo{justify-self:center}.tl{justify-self:end}.tl .acc{display:none}
+ .hero,.bar,.story,.visit,.pd,.cartg,.resv,.ab,.cts,.auth{grid-template-columns:1fr}
+ .hero{text-align:center}.hero p{margin-inline:auto}.hero .cta,.open{justify-content:center}
+ .stage{height:440px;max-width:460px;margin:auto;width:100%}
+ .rcpt{position:static}
+ .auth .side{min-height:auto;padding:30px}.auth .side svg{width:110px}
+}
+@media (max-width:640px){
+ .w{width:calc(100% - 32px)}
+ section{padding-top:68px}.stage{height:380px}.badge{width:90px;height:90px}.chip{font-size:.72rem;padding:8px 10px}.chip .dot{width:30px;height:30px}
+ .bar,.visit{padding:28px 20px;border-radius:30px}
+ .grid{grid-template-columns:1fr 1fr;gap:20px 12px}.card h3{font-size:.9rem}.card p{display:none}.add{width:38px;height:38px}
+ .story .pics{height:340px}.story ul{grid-template-columns:1fr 1fr}
+ .fm{grid-template-columns:1fr}.fm .f.s2,.pick,.days,.times{grid-column:auto}.pick{grid-template-columns:1fr}
+ .days{grid-template-columns:repeat(4,1fr)}
+ .line{grid-template-columns:64px 1fr;}.line .th{width:64px;height:64px}.line .rt{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center}
+ .auth .frm{padding:26px 20px}.auth{border-radius:30px}.otp input{width:44px;height:54px}
+ .fg{grid-template-columns:1fr 1fr;gap:28px}.fg>div:first-child{grid-column:1/-1}
+ .steps3{font-size:.75rem}.steps3 span{padding:8px 4px}
+ .beans div{font-size:1.1rem}
+ .tl .srch{display:none}
+}
+@media (max-width:720px){
+ .bk-ov{--pw:min(340px,86vw);--ph:min(540px,calc(100vh - 210px))}
+ .book,.book.mid,.book.end{width:var(--pw);transform:none}
+ .leaf.fl{opacity:0;transition:transform 1.1s cubic-bezier(.55,.05,.25,1),opacity .25s .75s}
+ .face{border-radius:6px;padding:28px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ann">☕ ارسال رایگان سفارش‌های بالای <b>۴۰۰ هزار تومان</b> در شعاع ۵ کیلومتری</div>
+<header><div class="w hd">
+ <button class="burger ib" id="bg" aria-label="منو" aria-expanded="false"><i></i><i></i><i></i></button>
+ <a href="#/" class="logo"><svg viewBox="0 0 40 40"><ellipse class="lb" cx="20" cy="20" rx="13" ry="17" fill="#2a1b14" transform="rotate(25 20 20)"/><path d="M14 8c8 8 4 16 12 24" stroke="#c79a6b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>کافه دانه</a>
+ <nav class="nav" id="nav"><a href="#/">خانه</a><a href="#/menu">منو</a><a href="#/reserve">رزرو میز</a><a href="#/about">داستان ما</a><a href="#/contact">تماس</a></nav>
+ <div class="tl">
+  <button class="ic ib srch" id="sOpen" aria-label="جستجو"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  <a href="#/account" class="ic ib acc" aria-label="حساب کاربری"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+  <a href="#/cart" class="ic ib" aria-label="سبد خرید"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2"/></svg><em id="cc"></em></a>
+ </div>
+</div></header>
+<nav class="mnav" id="mn"><a href="#/">خانه <small>۰۱</small></a><a href="#/menu">منو و سفارش <small>۰۲</small></a><a href="#/reserve">رزرو میز <small>۰۳</small></a><a href="#/search">جستجو <small>۰۴</small></a><a href="#/about">داستان ما <small>۰۵</small></a><a href="#/contact">تماس <small>۰۶</small></a><a href="#/account">حساب کاربری <small>۰۷</small></a></nav>
+<div class="so" id="so"><form id="sForm"><input id="sIn" placeholder="دنبال چی می‌گردی؟ لاته، کیک، دمی…" aria-label="جستجو"><button class="bt d" style="height:46px">جستجو</button></form><div class="sug"><a href="#/search?q=لاته">لاته</a><a href="#/search?q=کیک">کیک</a><a href="#/search?q=سرد">نوشیدنی سرد</a><a href="#/search?q=دمی">دمی</a></div></div>
+
+<main id="app"></main>
+
+<footer><div class="w">
+ <div class="fg">
+  <div><a href="#/" class="logo"><svg viewBox="0 0 40 40" width="34"><ellipse class="lb" cx="20" cy="20" rx="13" ry="17" transform="rotate(25 20 20)"/><path d="M14 8c8 8 4 16 12 24" stroke="#c79a6b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>کافه دانه</a><p>کافه‌ی کوچکی در محله‌ی ایرانشهر؛ قهوه‌ی تخصصی تازه‌برشته، شیرینی خانگی و میزی برای ماندن.</p>
+   <div class="soc"><a href="#" class="ib" aria-label="اینستاگرام"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="#" class="ib" aria-label="تلگرام"><svg class="i" viewBox="0 0 24 24"><path d="m22 3-20 8 7 2 2 7 4-5 5 4z"/></svg></a></div></div>
+  <div><h4>کافه</h4><ul><li><a href="#/menu">منو</a></li><li><a href="#/reserve">رزرو میز</a></li><li><a href="#/about">داستان ما</a></li></ul></div>
+  <div><h4>خرید</h4><ul><li><a href="#/cart">سبد خرید</a></li><li><a href="#/account">حساب کاربری</a></li><li><a href="#/search">جستجو</a></li></ul></div>
+  <div><h4>ساعت کاری</h4><ul><li>شنبه تا پنج‌شنبه ۸ – ۲۳</li><li>جمعه ۱۰ – ۲۳</li><li><a href="#/contact">تهران، ایرانشهر، پلاک ۴۲</a></li></ul></div>
+ </div>
+ <div class="cp"><span>© ۱۴۰۵ کافه دانه · طرح نمایشی</span><span>با عشق و کافئین</span></div>
+</div></footer>
+<div class="toast" id="toast"></div>
+<div class="bk-ov" id="bk" role="dialog" aria-label="منوی کاغذی"><button class="bk-x ib" id="bkX" aria-label="بستن"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <div class="stagebk"><div class="book" id="book"></div></div>
+ <div class="bk-c"><button class="ib" id="bkN" aria-label="صفحه بعد"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span id="bkP"></span><button class="ib" id="bkB" aria-label="صفحه قبل"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],H=document.documentElement;
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const tm=n=>fa(Math.round(n).toLocaleString('en-US').replace(/,/g,'٬'));
+const T=n=>tm(n*1000)+' تومان';
+/* ---------- art ---------- */
+const cup=(c1,c2,foam)=>`<svg viewBox="0 0 120 120"><ellipse cx="58" cy="104" rx="46" ry="8" fill="#0000001a"/><path d="M92 50h6a14 14 0 0 1 0 28h-8" stroke="#fffaf2" stroke-width="7" fill="none"/><path d="M20 40h76l-8 54a10 10 0 0 1-10 8H38a10 10 0 0 1-10-8z" fill="#fffaf2"/><ellipse cx="58" cy="40" rx="38" ry="9" fill="${c1}"/>${foam?`<path d="M44 40c6-6 22-6 28 0-6 2-10 6-14 6s-8-4-14-6z" fill="${c2}"/><path d="M58 34v12" stroke="${c1}" stroke-width="2"/>`:''}<path d="M30 60h56" stroke="${c2}" stroke-width="5" opacity=".9"/></svg>`;
+const ice=(c1,c2)=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="36" ry="6" fill="#0000001a"/><path d="M68 4 62 40" stroke="#9aa75c" stroke-width="6" stroke-linecap="round"/><path d="M30 26h60l-6 76a8 8 0 0 1-8 7H44a8 8 0 0 1-8-7z" fill="#ffffff88" stroke="#fffaf2" stroke-width="3"/><path d="M34 54h52l-4 48a7 7 0 0 1-7 6H45a7 7 0 0 1-7-6z" fill="${c1}"/><path d="M33 40h54l-1 14H34z" fill="${c2}"/><rect x="42" y="58" width="14" height="14" rx="3" fill="#ffffffaa" transform="rotate(12 49 65)"/><rect x="62" y="70" width="14" height="14" rx="3" fill="#ffffffaa" transform="rotate(-10 69 77)"/></svg>`;
+const cake=(c1,c2)=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="102" rx="48" ry="8" fill="#0000001a"/><ellipse cx="60" cy="96" rx="50" ry="10" fill="#fffaf2"/><path d="M18 52 96 40v48L18 94z" fill="${c1}"/><path d="M18 52 96 40 60 30z" fill="${c2}"/><path d="M18 66l78-12M18 80l78-12" stroke="${c2}" stroke-width="4"/><circle cx="62" cy="30" r="7" fill="#c4532f"/><path d="M62 23q4-8 10-6" stroke="#9aa75c" stroke-width="2.5" fill="none"/></svg>`;
+const pastry=(c1)=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="98" rx="46" ry="8" fill="#0000001a"/><path d="M14 80c8-30 28-44 46-44s38 14 46 44c-30 12-62 12-92 0z" fill="${c1}"/>${[30,46,62,78].map(x=>`<path d="M${x} ${x<50?62:58}q6-12 14-14" stroke="#00000022" stroke-width="3" fill="none"/>`).join('')}<path d="M26 76q34 8 68 0" stroke="#ffffff55" stroke-width="3" fill="none"/></svg>`;
+const bag=(c1,c2)=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="34" ry="6" fill="#0000001a"/><path d="M32 30h56l6 76H26z" fill="${c1}"/><path d="M32 30l6-12h44l6 12" fill="${c2}"/><rect x="40" y="52" width="40" height="32" rx="6" fill="#fffaf2"/><ellipse cx="60" cy="68" rx="7" ry="10" fill="${c1}" transform="rotate(25 60 68)"/></svg>`;
+const BEAN='<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" fill="#c79a6b" transform="rotate(25 12 12)"/><path d="M9 4c4 5 2 10 6 16" stroke="#2a1b14" stroke-width="1.5" fill="none"/></svg>';
+/* ---------- data ---------- */
+const P=[
+ {id:1,n:'لاته',c:'hot',p:145,bg:'#e8c9a2',a:cup('#c79a6b','#fffaf2',1),d:'اسپرسوی دوبل با شیر بخارداده و لایه‌ای نازک از فوم ابریشمی.',k:['۲۴۰ میلی‌لیتر','۱۲۰ کالری','دوبل شات'],t:'پرفروش'},
+ {id:2,n:'کاپوچینو',c:'hot',p:135,bg:'#e3c39d',a:cup('#a87650','#f5ecdd',1),d:'نسبت برابر اسپرسو، شیر و فوم؛ با پودر دارچین دلخواه.',k:['۱۸۰ میلی‌لیتر','۹۰ کالری','دوبل شات']},
+ {id:3,n:'اسپرسو دوبل',c:'hot',p:95,bg:'#d9b48c',a:cup('#3b281e','#7a4e33',0),d:'ترکیب ۷۰٪ عربیکا اتیوپی و ۳۰٪ برزیل؛ کرمای غلیظ و پس‌طعم شکلاتی.',k:['۶۰ میلی‌لیتر','۵ کالری','۱۸ گرم قهوه']},
+ {id:4,n:'آیس لاته پسته',c:'cold',p:185,bg:'#dfe4c2',a:ice('#c9b98a','#9aa75c'),d:'سیروپ پسته‌ی خانگی، شیر سرد و اسپرسو روی یخ.',k:['۳۵۰ میلی‌لیتر','۲۱۰ کالری','بدون گلوتن'],t:'جدید'},
+ {id:5,n:'کلد برو',c:'cold',p:165,bg:'#d7c6ae',a:ice('#4a2f22','#6b4532'),d:'۱۸ ساعت دم سرد؛ ملایم، کم‌اسید و خنک.',k:['۳۵۰ میلی‌لیتر','۱۵ کالری','دم ۱۸ ساعته']},
+ {id:6,n:'دمی V60',c:'hot',p:155,bg:'#ead9bf',a:cup('#7a4e33','#c79a6b',0),d:'قهوه‌ی تک‌خاستگاه کلمبیا، دم‌شده‌ی دستی با یادداشت‌های کارامل و سیب.',k:['۲۵۰ میلی‌لیتر','تک‌خاستگاه','دم دستی']},
+ {id:7,n:'چیزکیک باسک',c:'cake',p:175,bg:'#f0d9b5',a:cake('#e6b77c','#9b5a33'),d:'رویه‌ی سوخته‌ی کاراملی و مغز کرمی؛ پخت روزانه.',k:['تک برش','پخت امروز','حاوی لبنیات'],t:'پرفروش'},
+ {id:8,n:'کیک شکلات تلخ',c:'cake',p:165,bg:'#e0c8ab',a:cake('#5a3726','#3b281e'),d:'شکلات ۷۰٪ و گاناش؛ برای عاشق‌های شکلات.',k:['تک برش','۷۰٪ کاکائو','حاوی گلوتن']},
+ {id:9,n:'کروسان کره‌ای',c:'cake',p:95,bg:'#f3e1c2',a:pastry('#d99a52'),d:'۲۷ لایه‌ی کره‌ای، ترد و طلایی؛ هر صبح ساعت ۸ از فر بیرون میاد.',k:['تک عدد','پخت صبح','کره‌ی فرانسوی']},
+ {id:10,n:'دانه‌ی اتیوپی ۲۵۰g',c:'bean',p:690,bg:'#dfe4c2',a:bag('#3b281e','#c79a6b'),d:'یرگاچفه، فرآوری شسته؛ یادداشت‌های گل یاس، لیمو و چای سیاه.',k:['۲۵۰ گرم','رست روشن','تاریخ رست تازه']},
+ {id:11,n:'دانه‌ی خانه ۲۵۰g',c:'bean',p:520,bg:'#e8c9a2',a:bag('#c4532f','#3b281e'),d:'بلند مخصوص اسپرسوی کافه؛ متعادل، شیرین و شکلاتی.',k:['۲۵۰ گرم','رست مدیوم','مخصوص اسپرسو']},
+ {id:12,n:'موکای سرد',c:'cold',p:175,bg:'#e3c39d',a:ice('#5a3726','#f5ecdd'),d:'شکلات تلخ، اسپرسو و شیر سرد با خامه‌ی تازه.',k:['۳۵۰ میلی‌لیتر','۲۶۰ کالری','دوبل شات']}
+];
+const CAT={all:'همه',hot:'نوشیدنی گرم',cold:'نوشیدنی سرد',cake:'کیک و شیرینی',bean:'دانه‌ی قهوه'};
+/* ---------- cart (localStorage, safe) ---------- */
+let cart={};try{cart=JSON.parse(localStorage.getItem('dane-cart')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('dane-cart',JSON.stringify(cart))}catch(e){}const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cc').textContent=n?fa(n):''};
+const addC=(id,q=1)=>{cart[id]=(cart[id]||0)+q;save();toast(`${P.find(p=>p.id==id).n} به سبد اضافه شد · <a href="#/cart">مشاهده سبد</a>`);$('#cc').animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400})};
+let tt;const toast=h=>{const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+const sub=()=>Object.entries(cart).reduce((s,[id,q])=>s+P.find(p=>p.id==id).p*q,0);
+/* ---------- shared pieces ---------- */
+const card=p=>`<article class="card rv"><a href="#/item/${p.id}" class="im arch" style="--bg:${p.bg}">${p.a}${p.t?`<span class="tag">${p.t}</span>`:''}</a><a href="#/item/${p.id}"><h3>${p.n}</h3></a><p>${p.d}</p><div class="row"><b>${T(p.p)}</b><button class="add ib" data-add="${p.id}" aria-label="افزودن ${p.n}"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></article>`;
+const crumb=a=>`<div class="crumb w"><a href="#/">خانه</a>/${a}</div>`;
+const tabs=(cur,base)=>`<div class="tabs">${Object.entries(CAT).map(([k,v])=>`<button class="${k==cur?'on':''}" data-cat="${k}">${v}</button>`).join('')}</div>`;
+/* ---------- pages ---------- */
+const R={};
+R['']=()=>`
+<div class="w hero">
+ <div class="rv"><span class="eyb">قهوه‌ی تخصصی از ۱۳۹۸</span>
+  <h1>هر فنجان،<br><span>یه مکث کوچیک</span></h1>
+  <p>دانه‌هایی که هر هفته خودمون برشته می‌کنیم، شیرینی‌هایی که هر صبح می‌پزیم و میزهایی که برای موندن ساخته شدن.</p>
+  <div class="cta"><a href="#/menu" class="bt d">سفارش آنلاین <svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><button class="bt o bkbtn" data-book><svg class="i" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>ورق زدن منو</button></div>
+  <div class="open"><i></i><span id="openT">الان بازیم · تا ساعت ۲۳</span></div></div>
+ <div class="stage rv">
+  <div class="window arch"><div class="shelf"></div>
+   <svg class="steam" viewBox="0 0 100 100"><path d="M30 90c-10-20 10-30 0-50s10-30 0-40"/><path d="M50 90c-10-20 10-30 0-50s10-30 0-40"/><path d="M70 90c-10-20 10-30 0-50s10-30 0-40"/></svg>
+   <div class="cupbig">${cup('#8c5a3c','#fffaf2',1).replace('viewBox="0 0 120 120"','viewBox="0 0 120 120" style="width:100%"')}</div></div>
+  <div class="badge2"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#c79a6b"/><circle cx="60" cy="60" r="49" fill="none" stroke="#2a1b14" stroke-width="1.5" stroke-dasharray="3 5"/></svg><span>تازه‌برشته<b>هر هفته</b></span></div>
+  <div class="chip c1"><span class="dot" style="background:var(--pi2)">☕</span><div>امروز<b>+۳۴۰ فنجان</b></div></div>
+  <div class="chip c2"><span class="dot" style="background:#f3e1c2">🥐</span><div>کروسان تازه<b>ساعت ۸ صبح</b></div></div>
+ </div>
+</div>
+<div class="beans" aria-hidden="true"><div>${Array(2).fill(['اسپرسو','دمی دستی','کلد برو','شیرینی خانگی','دانه‌ی تازه','میز دنج']).flat().map(t=>`<span>${t}</span>${BEAN}`).join('')}</div></div>
+
+<section class="w"><div class="bar rv">
+ <div class="glass" id="glass"><span class="str"></span><span class="hdl"></span><div class="g"><div class="layers" id="layers"><i></i><i></i><i></i><i></i></div><div class="ice" id="ice"><span style="right:18%;bottom:46%;transform:rotate(12deg)"></span><span style="right:48%;bottom:56%;transform:rotate(-8deg)"></span><span style="right:30%;bottom:30%;transform:rotate(20deg)"></span></div></div></div>
+ <div class="opts"><span class="eyb">بار شخصی تو</span><h2>نوشیدنی‌ات رو خودت بساز</h2>
+  <h4>دما</h4><div class="seg" data-o="tmp"><button class="on">گرم</button><button>سرد</button></div>
+  <h4>پایه</h4><div class="seg" data-o="base"><button class="on">اسپرسو</button><button>دمی</button><button>ماچا</button></div>
+  <h4>شیر</h4><div class="seg" data-o="milk"><button class="on">معمولی</button><button>جو دوسر</button><button>بادام</button><button>بدون شیر</button></div>
+  <h4>طعم</h4><div class="seg" data-o="syr"><button class="on">بدون</button><button>وانیل</button><button>کارامل</button><button>پسته</button></div>
+  <div class="bres"><div><small id="bName">لاته‌ی گرم</small><b id="bPrice"></b></div><button class="bt d" id="bAdd">افزودن به سبد</button></div>
+ </div></div></section>
+
+<section class="w"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;flex-wrap:wrap" class="rv"><div><span class="eyb">منوی امروز</span><h2>محبوب‌ترین‌ها</h2></div><a href="#/menu" class="bt o">همه‌ی منو</a></div>
+ <div class="grid">${P.filter(p=>[1,4,7,9].includes(p.id)).map(card).join('')}</div></section>
+
+<section class="w"><div class="story">
+ <div class="pics rv"><div class="a1 arch">${cup('#c79a6b','#fffaf2',1).replace('<svg','<svg style="position:absolute;inset:0;margin:auto;width:55%;height:55%"')}</div><div class="a2 arch">${bag('#3b281e','#c79a6b').replace('<svg','<svg style="position:absolute;inset:0;margin:auto;width:60%;height:60%"')}</div></div>
+ <div class="rv"><span class="eyb">داستان ما</span><h2>از یه دستگاه رست کوچیک تا محله‌ی ایرانشهر</h2><p style="color:var(--mut);margin-top:12px">دانه رو دو تا دوست راه انداختن که فکر می‌کردن قهوه‌ی خوب نباید دیر پیدا بشه. هر هفته دانه‌ها رو خودمون برشته می‌کنیم و تاریخ رست رو روی هر بسته می‌نویسیم.</p>
+ <ul><li><b>۶</b><span>خاستگاه قهوه</span></li><li><b>۱۲</b><span>باریستای تمرین‌دیده</span></li><li><b>۴٫۸★</b><span>امتیاز گوگل</span></li><li><b>۱۴۰۰+</b><span>مشتری ثابت</span></li></ul>
+ <a href="#/about" class="bt o" style="margin-top:22px">بیشتر بخون</a></div></div></section>
+
+<section class="w"><div class="visit rv">
+ <div><span class="eyb" style="color:var(--lat)">سر بزن</span><h2>ایرانشهر، پلاک ۴۲<br>جایی برای ماندن</h2>
+  <div class="hours" id="hours"></div><div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap"><a href="#/reserve" class="bt l">رزرو میز</a><a href="#/contact" class="bt" style="box-shadow:inset 0 0 0 1.5px var(--cr)">مسیریابی</a></div></div>
+ <div class="map"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><path d="M0 90h400M0 210h400M120 0v300M290 0v300" stroke="#4d362a" stroke-width="22"/><path d="M0 90h400M0 210h400M120 0v300M290 0v300" stroke="#5e4334" stroke-width="2" stroke-dasharray="10 10"/><rect x="140" y="110" width="130" height="80" rx="10" fill="#9aa75c33"/></svg><svg class="pin" width="46" viewBox="0 0 40 52"><path d="M20 50S4 32 4 19a16 16 0 0 1 32 0c0 13-16 31-16 31z" fill="#c4532f"/><circle cx="20" cy="19" r="7" fill="#f5ecdd"/></svg></div>
+</div></section>`;
+
+R['menu']=(q)=>{const c=q.cat||'all';return `${crumb('منو')}<div class="w"><div class="ph rv"><span class="eyb">سفارش آنلاین</span><h1>منوی کافه دانه</h1><p>تحویل در محل یا ارسال با پیک؛ سفارش‌ها در کمتر از ۳۰ دقیقه آماده می‌شن.</p><button class="bt o bkbtn" data-book style="margin-top:18px"><svg class="i" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>منوی کاغذی رو ورق بزن</button></div>
+${tabs(c)}<div class="grid" id="mGrid">${P.filter(p=>c=='all'||p.c==c).map(card).join('')}</div></div>`};
+
+R['item']=(q,id)=>{const p=P.find(x=>x.id==id);if(!p)return R['404']();const rel=P.filter(x=>x.c==p.c&&x.id!=p.id).slice(0,4);
+return `${crumb(`<a href="#/menu">منو</a>/ ${p.n}`)}<div class="w"><div class="pd">
+ <div class="im arch rv" style="--bg:${p.bg}">${p.a}</div>
+ <div class="rv"><span class="eyb">${CAT[p.c]}</span><h1>${p.n}</h1><div class="pr">${T(p.p)}</div><p class="ds">${p.d}</p>
+  <div class="nut">${p.k.map(k=>`<span><b>${k}</b></span>`).join('')}</div>
+  ${p.c=='hot'||p.c=='cold'?`<h4 style="font-size:.85rem;margin-bottom:8px">اندازه</h4><div class="seg" id="psz"><button>کوچک</button><button class="on">متوسط</button><button>بزرگ +۲۰ت</button></div>`:''}
+  <div class="buy"><div class="qty"><button class="ib" data-q="-1" aria-label="کم"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span id="pq">۱</span><button class="ib" data-q="1" aria-label="زیاد"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><button class="bt d" id="pAdd" style="flex:1">افزودن به سبد</button></div>
+  <p style="font-size:.82rem;color:var(--mut);margin-top:16px">🛵 ارسال با پیک · 🏪 تحویل حضوری در ۱۵ دقیقه</p></div>
+</div>
+<section style="padding-top:70px"><h2 class="rv" style="margin-bottom:24px">شاید اینم دوست داشته باشی</h2><div class="grid">${rel.map(card).join('')}</div></section></div>`};
+
+R['cart']=()=>{const ids=Object.keys(cart);if(!ids.length)return `${crumb('سبد خرید')}<div class="w"><div class="empty pg">${cup('#d9c3a6','#f5ecdd',0)}<h2>فنجونت خالیه!</h2><p>هنوز چیزی به سبد اضافه نکردی.</p><a href="#/menu" class="bt d">رفتن به منو</a></div></div>`;
+const s=sub(),dl=s>=400?0:35;
+return `${crumb('سبد خرید')}<div class="w"><div class="ph"><h1>سبد خرید</h1></div><div class="cartg">
+<div>${ids.map(id=>{const p=P.find(x=>x.id==id);return `<div class="line"><a href="#/item/${p.id}" class="th" style="--bg:${p.bg}">${p.a}</a><div><h3>${p.n}</h3><small>${CAT[p.c]} · ${T(p.p)}</small><button class="rm" data-rm="${id}">حذف</button></div><div class="rt"><div class="qty"><button class="ib" data-cq="${id}:-1" aria-label="کم"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span>${fa(cart[id])}</span><button class="ib" data-cq="${id}:1" aria-label="زیاد"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><b>${T(p.p*cart[id])}</b></div></div>`}).join('')}
+<a href="#/menu" class="bt o" style="margin-top:20px">ادامه‌ی خرید</a></div>
+${receipt(s,dl,'<a href="#/checkout" class="bt d full">ادامه و پرداخت</a>')}</div></div>`};
+const receipt=(s,dl,btn)=>`<aside class="rcpt"><h3>کافه دانه</h3><div class="st">رسید سفارش · ${fa(new Date().toLocaleDateString('fa-IR'))}</div>
+${Object.keys(cart).map(id=>{const p=P.find(x=>x.id==id);return `<div class="r"><span>${fa(cart[id])}× ${p.n}</span><span>${tm(p.p*cart[id]*1000)}</span></div>`}).join('')}
+<div class="r" style="border-top:1.5px dashed var(--ln);margin-top:8px;padding-top:10px"><span>جمع</span><span>${tm(s*1000)}</span></div>
+<div class="r"><span>ارسال</span><span>${dl?tm(dl*1000):'رایگان'}</span></div>${disc?`<div class="r" style="color:var(--pi)"><span>کد DANE10</span><span>−${tm(s*100)}</span></div>`:''}
+<div class="code"><input placeholder="کد تخفیف" id="code" aria-label="کد تخفیف"><button class="bt o" style="height:42px;padding:0 16px" id="codeB">اعمال</button></div>
+<div class="r t"><span>مبلغ نهایی</span><span>${T(s+dl-(disc?s*.1:0))}</span></div>${btn}<div class="bar2"></div></aside>`;
+let disc=false;
+
+R['checkout']=()=>{if(!Object.keys(cart).length)return R['cart']();const s=sub(),dl=s>=400?0:35;
+return `${crumb('<a href="#/cart">سبد خرید</a>/ تکمیل سفارش')}<div class="w"><div class="ph"><h1>تکمیل سفارش</h1></div><div class="cartg">
+<form class="fm" id="ckF" novalidate><div class="steps3" style="grid-column:1/-1"><span>۱. سبد</span><span class="on">۲. اطلاعات و ارسال</span><span>۳. پرداخت</span></div>
+<div class="pick"><label><input type="radio" name="dv" checked> <span>ارسال با پیک<small>۳۰ تا ۴۵ دقیقه</small></span></label><label><input type="radio" name="dv"> <span>تحویل حضوری<small>آماده در ۱۵ دقیقه</small></span></label></div>
+<label class="f">نام و نام خانوادگی<input name="n" required><span class="msg"></span></label>
+<label class="f">شماره موبایل<input name="m" inputmode="tel" required pattern="09[0-9]{9}" placeholder="۰۹۱۲…"><span class="msg"></span></label>
+<label class="f s2">آدرس<input name="a" required><span class="msg"></span></label>
+<label class="f s2">توضیحات سفارش<textarea name="t" placeholder="مثلاً: لاته کم‌شیرین باشه"></textarea></label>
+<div class="pick"><label><input type="radio" name="pay" checked> <span>پرداخت آنلاین<small>درگاه بانکی</small></span></label><label><input type="radio" name="pay"> <span>پرداخت در محل<small>کارتخوان پیک</small></span></label></div>
+</form>${receipt(s,dl,'<button class="bt d full" id="ckGo">ثبت و پرداخت</button>')}</div></div>`};
+
+R['done']=()=>`<div class="w"><div class="done pg"><div class="ck"><svg class="i" viewBox="0 0 24 24" style="width:44px;height:44px"><path d="m5 12 5 5 9-10"/></svg></div><h1 style="font-size:2rem;font-weight:900">سفارشت ثبت شد!</h1><p style="color:var(--mut);margin:8px 0 6px">شماره‌ی سفارش: <b>${fa('DN-'+(4800+Math.random()*900|0))}</b></p><p style="color:var(--mut)">باریستاها دست به کار شدن ☕ پیامک پیگیری برات فرستاده شد.</p><a href="#/" class="bt d" style="margin-top:22px">برگشت به خانه</a></div></div>`;
+
+R['search']=(q)=>{const t=(q.q||'').trim(),syn={'سرد':'cold','گرم':'hot','کیک':'cake','دانه':'bean'};
+const res=t?P.filter(p=>p.n.includes(t)||p.d.includes(t)||CAT[p.c].includes(t)||p.c==syn[t]):[];
+const hl=s=>t?s.split(t).join(`<mark>${t}</mark>`):s;
+return `${crumb('جستجو')}<div class="w"><div class="ph"><h1>جستجو</h1></div>
+<form class="sbar" id="sPage"><input id="sQ" value="${t.replace(/"/g,'')}" placeholder="نام نوشیدنی یا شیرینی…" aria-label="جستجو"><button class="bt d" style="height:46px">جستجو</button></form>
+${t?`<p style="color:var(--mut);margin-bottom:22px">${fa(res.length)} نتیجه برای «${t}»</p>`:''}
+${t&&!res.length?`<div class="empty">${cup('#d9c3a6','#f5ecdd',0)}<h2>چیزی پیدا نشد</h2><p>یه کلمه‌ی دیگه امتحان کن یا کل منو رو ببین.</p><a href="#/menu" class="bt d">دیدن منو</a></div>`:''}
+<div class="grid">${(t?res:P.slice(0,4)).map(p=>card({...p,n:hl(p.n)})).join('')}</div></div>`};
+
+R['reserve']=()=>{const d=new Date(),W=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+const days=Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return `<button type="button" class="${i?'':'on'}"><span>${i?W[x.getDay()]:'امروز'}</span><b>${fa(x.toLocaleDateString('fa-IR',{day:'numeric'}).replace(/[^\d۰-۹]/g,''))}</b></button>`}).join('');
+const times=['۱۰:۰۰','۱۱:۳۰','۱۳:۰۰','۱۴:۳۰','۱۶:۰۰','۱۷:۳۰','۱۹:۰۰','۲۰:۳۰','۲۲:۰۰'].map((t,i)=>`<button type="button" ${[2,6].includes(i)?'disabled':''} class="${i==4?'on':''}">${t}</button>`).join('');
+const tbl=[[60,60,2],[160,60,2],[260,60,4],[360,60,2],[60,170,4],[200,170,6],[340,170,4],[110,260,2],[250,260,2]];
+return `${crumb('رزرو میز')}<div class="w"><div class="ph rv"><span class="eyb">بدون انتظار</span><h1>رزرو میز</h1><p>روز، ساعت و میزت رو انتخاب کن؛ تأیید رو پیامک می‌کنیم.</p></div>
+<div class="resv"><form class="fm rv" id="rvF" novalidate>
+ <div class="days" id="days">${days}</div><div class="times" id="times">${times}</div>
+ <label class="f">تعداد نفرات<select name="g"><option>۱ نفر</option><option selected>۲ نفر</option><option>۴ نفر</option><option>۶ نفر</option></select></label>
+ <label class="f">نام<input name="n" required><span class="msg"></span></label>
+ <label class="f s2">شماره موبایل<input name="m" inputmode="tel" required pattern="09[0-9]{9}" placeholder="۰۹۱۲…"><span class="msg"></span></label>
+ <button class="bt d" style="grid-column:1/-1">تأیید رزرو · <span id="tSel">میز ۶</span></button></form>
+<div class="tables rv"><svg viewBox="0 0 420 320"><rect x="5" y="5" width="410" height="310" rx="24" fill="#fffaf2" stroke="#2a1b1422" stroke-width="2"/><rect x="5" y="5" width="120" height="16" rx="8" fill="#c79a6b"/><text x="65" y="17" font-size="10" text-anchor="middle" fill="#fff" font-family="V">پنجره</text><rect x="320" y="290" width="90" height="20" rx="8" fill="#2a1b14"/><text x="365" y="304" font-size="10" text-anchor="middle" fill="#f5ecdd" font-family="V">بار</text>
+ ${tbl.map(([x,y,s],i)=>`<g><circle class="tb ${[1,5].includes(i)?'busy':''} ${i==5-0&&false?'on':''}" data-t="${i+1}" cx="${x}" cy="${y}" r="${s>2?(s>4?34:28):22}" fill="#c79a6b88"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#2a1b14" font-family="V" pointer-events="none">${fa(i+1)}</text></g>`).join('')}</svg>
+ <div class="leg"><span><i style="background:#c79a6b88"></i>آزاد</span><span><i style="background:#d8c8b3"></i>رزرو شده</span><span><i style="background:#2a1b14"></i>انتخاب تو</span></div></div></div></div>`};
+
+R['about']=()=>`${crumb('داستان ما')}<div class="w"><div class="ab">
+ <div class="rv"><span class="eyb">از ۱۳۹۸</span><h1 style="font-size:clamp(2rem,4.6vw,3.2rem);font-weight:900;line-height:1.3">قهوه‌ی خوب،<br>نباید دیر پیدا بشه</h1><p style="color:var(--mut);margin-top:14px">دانه با یه دستگاه رست ۲ کیلویی توی یه انباری کوچیک شروع شد. امروز با ۱۲ باریستا و ۶ خاستگاه قهوه، هنوز هر هفته خودمون رست می‌کنیم.</p>
+  <div class="tl2"><div><b>۱۳۹۸</b> — اولین رست در انباری خیابان سهروردی</div><div><b>۱۴۰۰</b> — افتتاح کافه در ایرانشهر</div><div><b>۱۴۰۲</b> — راه‌اندازی فروش دانه‌ی آنلاین</div><div><b>۱۴۰۵</b> — سفارش و رزرو آنلاین</div></div></div>
+ <div class="story"><div class="pics rv" style="grid-column:1/-1"><div class="a1 arch"></div><div class="a2 arch">${pastry('#d99a52').replace('<svg','<svg style="position:absolute;inset:0;margin:auto;width:60%;height:60%"')}</div></div></div></div>
+<section><span class="eyb rv">تیم ما</span><h2 class="rv" style="margin-bottom:24px">آدم‌های پشت بار</h2><div class="team">${[['سارا','هد باریستا','#8c5a3c'],['امیر','رستر','#3b281e'],['نگار','شیرینی‌پز','#c4532f'],['رضا','مدیر کافه','#9aa75c']].map(m=>`<div class="mem rv"><div class="av arch" style="background:${m[2]}">${m[0][0]}</div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div></section></div>`;
+
+R['contact']=()=>`${crumb('تماس')}<div class="w"><div class="ph rv"><span class="eyb">در ارتباطیم</span><h1>با ما حرف بزن</h1><p>برای سفارش عمده، رزرو جشن یا همکاری پیام بده؛ همون روز جواب می‌دیم.</p></div>
+<div class="cts"><div class="cinfo rv"><div><span class="ib"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>آدرس</small>تهران، ایرانشهر، پلاک ۴۲</span></div><div><span class="ib"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>تلفن</small><a href="tel:02188004200">۰۲۱-۸۸۰۰۴۲۰۰</a></span></div><div><span class="ib"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>ساعت کاری</small>هر روز ۸ صبح تا ۱۱ شب</span></div></div>
+<form class="fm rv" id="ctF" novalidate><label class="f">نام<input name="n" required><span class="msg"></span></label><label class="f">ایمیل یا موبایل<input name="e" required><span class="msg"></span></label><label class="f s2">موضوع<select><option>سفارش عمده</option><option>رزرو جشن</option><option>همکاری</option><option>سایر</option></select></label><label class="f s2">پیام<textarea name="t" required></textarea><span class="msg"></span></label><button class="bt d" style="grid-column:1/-1">ارسال پیام</button></form></div></div>`;
+
+R['account']=()=>`${crumb('حساب کاربری')}<div class="w"><div class="auth pg"><div class="side"><div><span class="eyb" style="color:var(--lat)">باشگاه دانه</span><h2 style="color:var(--cr);margin-top:8px">هر ۱۰ فنجان،<br>یکی مهمون ما</h2></div>${cup('#c79a6b','#fffaf2',1)}<p style="opacity:.7;font-size:.88rem">با ورود، سفارش‌های قبلی و امتیاز باشگاهت رو می‌بینی.</p></div>
+<div class="frm"><div class="sw2" id="aSw"><button class="on">ورود</button><button>ثبت‌نام</button></div><form class="fm" id="aF" novalidate style="grid-template-columns:1fr"><label class="f s2" id="aName" style="display:none">نام<input name="nm"></label><label class="f s2">شماره موبایل<input name="m" inputmode="tel" required pattern="09[0-9]{9}" placeholder="۰۹۱۲…"><span class="msg"></span></label><div id="otpBox" style="display:none;grid-column:1/-1"><p style="font-size:.85rem;color:var(--mut);margin-bottom:10px;text-align:center">کد ۴ رقمی پیامک‌شده رو وارد کن</p><div class="otp">${'<input maxlength="1" inputmode="numeric" aria-label="رقم">'.repeat(4)}</div></div><button class="bt d full" id="aBtn">دریافت کد تأیید</button></form></div></div></div>`;
+
+R['404']=()=>`<div class="w"><div class="nf pg"><div class="big">۴${cup('#c79a6b','#fffaf2',0)}۴</div><h1 style="font-size:1.8rem;font-weight:900;margin-top:10px">این صفحه ریخته شد!</h1><p style="color:var(--mut);margin:8px 0 22px">صفحه‌ای که دنبالش بودی پیدا نشد؛ ولی قهوه هنوز داغه.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="#/" class="bt d">صفحه‌ی اصلی</a><a href="#/menu" class="bt o">دیدن منو</a></div></div></div>`;
+
+/* ---------- router ---------- */
+function route(){const h=location.hash.slice(2)||'',[path,qs]=h.split('?'),[name,id]=path.split('/'),q=Object.fromEntries(new URLSearchParams(qs||''));
+ const fn=R[name]||R['404'];$('#app').innerHTML=`<div class="pg">${fn(q,id)}</div>`;
+ $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+name));
+ H.classList.remove('mo');$('#so').classList.remove('on');scrollTo(0,0);bind(name,q,id);
+ document.title=({'' :'کافه دانه | قهوه‌ی تازه‌برشته',menu:'منو',item:'جزئیات',cart:'سبد خرید',checkout:'تکمیل سفارش',search:'جستجو',reserve:'رزرو میز',about:'داستان ما',contact:'تماس',account:'حساب کاربری',done:'سفارش ثبت شد'}[name]||'صفحه پیدا نشد')+(name?' | کافه دانه':'')}
+addEventListener('hashchange',route);
+/* form validation */
+function vform(f){let ok=true;f.querySelectorAll('input[required],textarea[required]').forEach(i=>{const l=i.closest('.f'),m=l.querySelector('.msg');let e='';const v=i.value.trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+ if(!v)e='این فیلد لازمه';else if(i.pattern&&!new RegExp('^'+i.pattern+'$').test(v))e='شماره موبایل رو درست وارد کن (۰۹…)';l.classList.toggle('err',!!e);if(m)m.textContent=e;if(e)ok=false});return ok}
+function bind(name,q,id){
+ $$('[data-add]').forEach(b=>b.onclick=()=>{addC(b.dataset.add);b.classList.add('ok');b.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';setTimeout(()=>{b.classList.remove('ok');b.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'},1300)});
+ $$('[data-cat]').forEach(b=>b.onclick=()=>location.hash='#/menu?cat='+b.dataset.cat);
+ $$('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))})));
+ if(name==''){ /* builder */
+  const B={tmp:0,base:0,milk:0,syr:0},L=$$('#layers i');
+  const draw=()=>{const cold=B.tmp==1,col=['#5a3726','#7a4e33','#7f9a4a'][B.base],mk=['#f3e6d2','#ece3cc','#efe2c8',null][B.milk],sy=[null,'#f2dfa3','#d79a4e','#b9c47a'][B.syr];
+   const hs=[[sy,8],[col,mk?30:62],[mk,mk?30:0],[cold?null:'#fffaf2',cold?0:12]];hs.forEach(([c,h],i)=>{L[i].style.background=c||'transparent';L[i].style.height=(c?h:0)+'%'});
+   $('#ice').style.opacity=cold?1:0;$('.glass .str').style.opacity=cold?1:0;$('.glass .hdl').style.opacity=cold?0:1;
+   const nm=(['','',''][0])+(B.base==2?'ماچا':B.milk==3?(B.base?'دمی':'اسپرسو'):(B.base?'دمی با شیر':'لاته'))+(B.syr?' '+['','وانیلی','کاراملی','پسته‌ای'][B.syr]:'')+(cold?'‌ی سرد':'‌ی گرم');
+   $('#bName').textContent=nm;$('#bPrice').textContent=T(130+(B.base==2?30:B.base?15:0)+(B.milk==1||B.milk==2?20:0)+(B.syr?15:0)+(cold?20:0))};
+  $$('.opts .seg').forEach(s=>s.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{B[s.dataset.o]=i;draw()})));draw();
+  $('#bAdd').onclick=()=>{addC(1);};
+  const D=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],td=(new Date().getDay()+1)%7;
+  $('#hours').innerHTML=D.map((d,i)=>`<div class="${i==td?'now':''}"><span>${d}${i==td?' · امروز':''}</span><span>${i==6?'۱۰ – ۲۳':'۸ – ۲۳'}</span></div>`).join('');
+  const hr=new Date().getHours();$('#openT').textContent=hr>=8&&hr<23?'الان بازیم · تا ساعت ۲۳':'الان بسته‌ایم · از ساعت ۸ صبح';
+ }
+ if(name=='item'){let n=1;$$('[data-q]').forEach(b=>b.onclick=()=>{n=Math.max(1,n+ +b.dataset.q);$('#pq').textContent=fa(n)});$('#pAdd').onclick=()=>addC(id,n)}
+ if(name=='cart'||name=='checkout'){
+  $$('[data-cq]').forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.cq.split(':');cart[i]=Math.max(0,cart[i]+ +d);if(!cart[i])delete cart[i];save();route()});
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{delete cart[b.dataset.rm];save();route()});
+  const cb=$('#codeB');if(cb)cb.onclick=()=>{if($('#code').value.trim().toUpperCase()=='DANE10'){disc=true;route();toast('کد تخفیف ۱۰٪ اعمال شد')}else toast('کد معتبر نیست؛ DANE10 رو امتحان کن')};
+  const go=$('#ckGo');if(go)go.onclick=()=>{if(vform($('#ckF'))){cart={};disc=false;save();location.hash='#/done'}else toast('لطفاً فیلدهای لازم رو کامل کن')}}
+ if(name=='search'){$('#sPage').onsubmit=e=>{e.preventDefault();location.hash='#/search?q='+encodeURIComponent($('#sQ').value)};$('#sQ').focus()}
+ if(name=='reserve'){let sel=6;const upd=()=>$('#tSel').textContent='میز '+fa(sel);
+  $$('.tb').forEach(c=>{if(c.dataset.t==sel)c.classList.add('on');c.onclick=()=>{if(c.classList.contains('busy'))return toast('این میز رزرو شده');$$('.tb').forEach(x=>x.classList.remove('on'));c.classList.add('on');sel=c.dataset.t;upd()}});upd();
+  ['days','times'].forEach(k=>$$('#'+k+' button').forEach(b=>b.onclick=()=>{if(b.disabled)return;$$('#'+k+' button').forEach(x=>x.classList.toggle('on',x==b))}));
+  $('#rvF').onsubmit=e=>{e.preventDefault();if(vform(e.target)){toast('رزرو '+$('#tSel').textContent+' ثبت شد ✓ پیامک تأیید ارسال شد');e.target.reset()}}}
+ if(name=='contact')$('#ctF').onsubmit=e=>{e.preventDefault();if(vform(e.target)){toast('پیامت رسید ✓ همین امروز جواب می‌دیم');e.target.reset()}};
+ if(name=='account'){let step=0;$$('#aSw button').forEach((b,i)=>b.onclick=()=>{$$('#aSw button').forEach(x=>x.classList.toggle('on',x==b));$('#aName').style.display=i?'':'none'});
+  const ot=$$('.otp input');ot.forEach((x,i)=>x.oninput=()=>{x.value=x.value.replace(/\D/g,'').slice(-1);if(x.value&&ot[i+1])ot[i+1].focus()});
+  $('#aF').onsubmit=e=>{e.preventDefault();if(!step){if(vform(e.target)){step=1;$('#otpBox').style.display='';$('#aBtn').textContent='ورود';ot[0].focus();toast('کد تأیید پیامک شد (نمایشی: ۱۲۳۴)')}}else{toast('خوش اومدی ☕ (نسخه‌ی نمایشی)')}}}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});$$('.rv').forEach(e=>io.observe(e));
+}
+/* ---------- paper menu book ---------- */
+const ORN='<svg class="orn" viewBox="0 0 70 10"><path d="M2 5h24M44 5h24" stroke="#c79a6b" stroke-width="1.5"/><ellipse cx="35" cy="5" rx="4" ry="5" fill="#c79a6b" transform="rotate(25 35 5)"/></svg>';
+const plus='<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+const list=(c,t,s,ill)=>`<h4>${t}</h4><p class="sub">${s}</p>${ORN}${P.filter(p=>p.c==c).map(p=>`<div class="mi"><span class="nm">${p.n}<small>${p.k[0]}</small></span><span class="dt"></span><b>${tm(p.p*1000)}</b><button class="ad ib" data-badd="${p.id}" aria-label="افزودن ${p.n}">${plus}</button></div>`).join('')}${ill?`<div class="ill">${ill}</div>`:''}`;
+const PAGES=[
+ {cov:1,h:`<svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="13" ry="17" fill="#c79a6b" transform="rotate(25 20 20)"/><path d="M14 8c8 8 4 16 12 24" stroke="#2a1b14" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><h3>کافه دانه</h3><p>منوی پاییز ۱۴۰۵</p><span class="hint">← برای ورق زدن کلیک کن</span>`},
+ {h:`<h4>خوش اومدی</h4>${ORN}<p style="font-size:.9rem;line-height:2.1;color:#5a4636;text-align:center">همه‌ی دانه‌ها رو هر هفته خودمون برشته می‌کنیم و شیرینی‌ها هر صبح از فر بیرون میان.<br><br>شیر گیاهی (جو دوسر، بادام) <b>+۲۰ ت</b><br>شات اضافه <b>+۳۰ ت</b><br>سیروپ خانگی <b>+۱۵ ت</b></p><div class="ill">${cup('#c79a6b','#fffaf2',1)}</div>`},
+ {h:list('hot','نوشیدنی‌های گرم','با اسپرسوی بلند خانه')},
+ {h:list('cold','نوشیدنی‌های سرد','روی یخ، با شیر تازه',ice('#c9b98a','#9aa75c'))},
+ {h:list('cake','کیک و شیرینی','پخت روزانه در آشپزخانه‌ی کافه',pastry('#d99a52'))},
+ {h:list('bean','دانه‌ی قهوه','برای دم کردن در خانه؛ آسیاب رایگان',bag('#3b281e','#c79a6b'))},
+ {h:`<h4>ساعت کاری</h4>${ORN}<div style="font-size:.9rem;line-height:2.3;text-align:center;color:#5a4636">شنبه تا پنج‌شنبه<br><b>۸ صبح – ۱۱ شب</b><br>جمعه<br><b>۱۰ صبح – ۱۱ شب</b><br><br>ایرانشهر، پلاک ۴۲<br>۰۲۱-۸۸۰۰۴۲۰۰</div>`},
+ {cov:1,h:`<svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="13" ry="17" fill="#c79a6b" transform="rotate(25 20 20)"/><path d="M14 8c8 8 4 16 12 24" stroke="#2a1b14" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><p>ممنون که اومدی ☕</p>`}
+];
+let bk={i:0,n:0,mob:null};
+const face=(p,k,b)=>p?`<div class="face ${b?'b':''} ${p.cov?'cov':''}" ${p.cov?'':`data-n="${fa(k)}"`}>${p.h}</div>`:`<div class="face b"></div>`;
+function buildBook(){const mob=innerWidth<=720;if(mob===bk.mob&&$('#book').children.length)return;bk.mob=mob;
+ const L=mob?PAGES.map((p,k)=>[p,null,k]):Array.from({length:PAGES.length/2},(_,k)=>[PAGES[2*k],PAGES[2*k+1],2*k]);
+ bk.n=L.length;bk.i=Math.min(bk.i,bk.n);$('#book').innerHTML=L.map(([a,b,k])=>`<div class="leaf">${face(a,k,0)}${mob?'<div class="face b"></div>':face(b,k+1,1)}</div>`).join('');
+ $$('#book .leaf').forEach((l,i)=>l.onclick=e=>{if(e.target.closest('[data-badd]'))return;i<bk.i?go(i):go(i+1)});
+ $$('[data-badd]').forEach(b=>b.onclick=()=>{addC(b.dataset.badd);b.classList.add('ok');b.innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';setTimeout(()=>{b.classList.remove('ok');b.innerHTML=plus},1200)});
+ go(bk.i,1)}
+function go(i,inst){i=Math.max(0,Math.min(bk.n-(bk.mob?1:0),i));bk.i=i;const ls=$$('#book .leaf');
+ ls.forEach((l,k)=>{const f=k<i;l.classList.toggle('fl',f);l.style.zIndex=f?k+1:bk.n*2-k;if(inst){l.style.transition='none';requestAnimationFrame(()=>l.style.transition='')}});
+ const b=$('#book');b.classList.toggle('mid',i>0&&i<bk.n);b.classList.toggle('end',i==bk.n);
+ $('#bkB').disabled=i==0;$('#bkN').disabled=i>=bk.n-(bk.mob?1:0);
+ $('#bkP').textContent=i==0?'جلد':i==bk.n?'پشت جلد':bk.mob?`صفحه‌ی ${fa(i)} از ${fa(bk.n-1)}`:`صفحه‌های ${fa(2*i-1)}–${fa(2*i)}`}
+const openBook=()=>{buildBook();$('#bk').classList.add('on')};
+$('#bkX').onclick=()=>$('#bk').classList.remove('on');
+$('#bk').onclick=e=>{if(e.target.id=='bk')$('#bk').classList.remove('on')};
+$('#bkN').onclick=()=>go(bk.i+1);$('#bkB').onclick=()=>go(bk.i-1);
+addEventListener('keydown',e=>{if(!$('#bk').classList.contains('on'))return;if(e.key=='ArrowLeft')go(bk.i+1);if(e.key=='ArrowRight')go(bk.i-1);if(e.key=='Escape')$('#bk').classList.remove('on')});
+let sx=null;$('#book').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+$('#book').addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(bk.i+(d>0?1:-1));sx=null});
+addEventListener('resize',()=>{if($('#bk').classList.contains('on'))buildBook()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-book]')){e.preventDefault();openBook()}});
+/* header actions */
+$('#bg').onclick=()=>{const o=H.classList.toggle('mo');$('#bg').setAttribute('aria-expanded',o)};
+$$('#mn a').forEach((a,i)=>a.style.transitionDelay=(.08+i*.05)+'s');
+$('#sOpen').onclick=()=>{$('#so').classList.add('on');setTimeout(()=>$('#sIn').focus(),100)};
+$('#so').onclick=e=>{if(e.target.id=='so')$('#so').classList.remove('on')};
+$('#sForm').onsubmit=e=>{e.preventDefault();location.hash='#/search?q='+encodeURIComponent($('#sIn').value)};
+addEventListener('keydown',e=>{if(e.key=='Escape'){H.classList.remove('mo');$('#so').classList.remove('on')}});
+addEventListener('resize',()=>innerWidth>900&&H.classList.remove('mo'));
+save();route();
+</script>
+</body>
+</html>
