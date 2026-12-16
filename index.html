@@ -408,7 +408,8 @@ html.en .fl a{--dx2:1}
 .fso{display:flex;gap:10px;margin-top:20px}
 .fso a{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;font-size:19px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);transition:background .5s,transform .6s var(--ease),box-shadow .5s,color .4s}
 .fso a svg{transition:transform .6s var(--ease)}.fso a:hover svg{transform:scale(1.15) rotate(-8deg)}
-.fso a:hover{background:linear-gradient(135deg,var(--v),var(--p));transform:translateY(-4px);box-shadow:0 10px 24px rgba(217,70,239,.4)}
+.fso a,#mnav .ms a{position:relative;isolation:isolate;overflow:hidden}.fso a::before,#mnav .ms a::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,var(--v),var(--p));opacity:0;transition:opacity .5s var(--ease);z-index:-1}.fso a:hover::before,#mnav .ms a:active::before{opacity:1}
+.fso a:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(217,70,239,.4)}
 .fb{position:relative;display:flex;justify-content:center;text-align:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:60px;padding-top:24px;color:var(--mut);font-size:13.5px}
 @media (max-width:860px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
 .fg>div{min-width:0}
@@ -766,7 +767,7 @@ function render(){const t=T[lang];
  $$('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v==null)return;if(e.hasAttribute('data-wave'))e.innerHTML=wave(v);else e.innerHTML=hl(v)});
  $('#sts').innerHTML=STS[lang].map(s=>`<div class="box st rv"><span class="ico">${ic(s[0])}</span><b class="num" data-n="${s[1]}" data-suf="${s[2]}">${typeof s[1]==='number'?fa2(0):s[1]}</b><span>${s[3]}</span></div>`).join('');
  $('#tl').innerHTML='<div class="fill" id="tlf"></div>'+TL[lang].map(x=>`<div class="ti rv"><span class="dot">${ic(x[0])}</span><div class="box"><span class="yr">${x[1]}</span><h3>${x[2]}</h3><p>${x[3]}</p></div></div>`).join('');
- $('#wg').innerHTML=PROJ.map((p,i)=>{const d=p[lang];return `<article class="card rv" data-i="${i}" tabindex="0"><div class="cm"><img src="md-files/${p.img}.webp" alt="${d[0]}" loading="lazy" width="960" height="600"><div class="gl r" style="background-image:url(md-files/${p.img}.webp)"></div><div class="gl b" style="background-image:url(md-files/${p.img}.webp)"></div><div class="scan"></div><div class="ct"><span>${p.type[lang]}</span><span class="lv">Live</span></div></div><div class="ci"><div><h3>${d[0]}</h3><p>${d[1]}</p></div><div class="cb"><a class="btn pr sm" href="${p.live}" target="_blank" rel="noopener">${t.view}${ic('ext')}</a><button class="btn sm dt">${t.details}</button></div></div></article>`}).join('');
+ $('#wg').innerHTML=PROJ.map((p,i)=>{const d=p[lang];return `<article class="card rv" data-i="${i}" tabindex="0"><div class="cm"><img src="md-files/${p.img}.webp" srcset="md-files/${p.img}-480.webp 480w,md-files/${p.img}.webp 960w" sizes="(max-width:860px) 92vw,560px" alt="${d[0]}" loading="lazy" decoding="async" width="960" height="600"><div class="gl r" style="background-image:url(md-files/${p.img}.webp)"></div><div class="gl b" style="background-image:url(md-files/${p.img}.webp)"></div><div class="scan"></div><div class="ct"><span>${p.type[lang]}</span><span class="lv">Live</span></div></div><div class="ci"><div><h3>${d[0]}</h3><p>${d[1]}</p></div><div class="cb"><a class="btn pr sm" href="${p.live}" target="_blank" rel="noopener">${t.view}${ic('ext')}</a><button class="btn sm dt">${t.details}</button></div></div></article>`}).join('');
  $('#sg').innerHTML=SV[lang].map(s=>`<div class="box sv rv"><span class="ico">${ic(s[0])}</span><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
  $('#pg').innerHTML=PR[lang].map(s=>`<div class="box pr2 rv"><span class="ico">${ic(s[0])}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
  $('#plg').innerHTML=PL[lang].map(p=>`<div class="box plan rv${p[3]?' hot':''}">${p[3]?`<span class="bd">${lang==='fa'?'محبوب‌ترین':'Most popular'}</span>`:''}<h3>${p[0]}</h3><p class="pd">${p[1]}</p><div class="pq">${ic('msg')}${lang==='fa'?'قیمت: استعلام بگیرید':'Price: on request'}</div><ul>${p[2].map(x=>`<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul><a class="btn${p[3]?' pr':''}" href="https://wa.me/989038379387" target="_blank" rel="noopener">${lang==='fa'?'استعلام قیمت':'Request a quote'}${ic('arrow')}</a></div>`).join('');
@@ -824,7 +825,7 @@ function typeCode(){const seg=CODE[ci];if(!seg){ln.textContent=[...Array(16)].ma
  if(cj>=seg[1].length){html+=seg[0]?`<span class="${seg[0]}">${esc(seg[1])}</span>`:esc(seg[1]);ci++;cj=0}ctm=setTimeout(typeCode,seg[0]==='c'?14:28+Math.random()*30)}
 
 /* ================= REEL COLLAGE ================= */
-(()=>{let h='';for(let c=0;c<4;c++){h+='<div class="col">';for(let k=0;k<5;k++)h+=`<img src="md-files/${PROJ[(c*3+k)%PROJ.length].img}.webp" alt="" loading="lazy" width="960" height="600">`;h+='</div>'}$('#rg').innerHTML=h})();
+(()=>{let h='';for(let c=0;c<4;c++){h+='<div class="col">';for(let k=0;k<5;k++)h+=`<img src="md-files/${PROJ[(c*3+k)%PROJ.length].img}-480.webp" alt="" loading="lazy" decoding="async" width="480" height="300">`;h+='</div>'}$('#rg').innerHTML=h})();
 
 /* ================= WEBGL BG ================= */
 const cv=$('#gl'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});let glOK=!!gl,U={},trail=[];for(let i=0;i<8;i++)trail.push([.5,.5]);
