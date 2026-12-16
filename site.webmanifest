@@ -1,0 +1,22 @@
+{
+ "name": "mohammad.dev — محمدرضا ایزدی",
+ "short_name": "mohammad.dev",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#07051a",
+ "theme_color": "#07051a",
+ "lang": "fa",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "/favicon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/md-files/logo/logo.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
