@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مارمو | کاتالوگ کاشی، سرامیک و سنگ</title>
+<style>
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Regular.ttf);font-weight:300 400}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-SemiBold.ttf);font-weight:500 600}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Bold.ttf);font-weight:700}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Black.ttf);font-weight:900}
+:root{--bg:#f4f1ec;--paper:#fbfaf7;--ink:#1c1b19;--mu:#7a756c;--line:#dcd6cc;--brass:#a8834a;--dark:#1f1e1c;--stone:#e9e4db}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:V,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:15px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+.num{font-size:12px;letter-spacing:2px;color:var(--brass);font-weight:600;direction:ltr;display:inline-block}
+.lbl{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--mu);font-weight:600}
+.lbl:after{content:"";height:1px;width:48px;background:var(--brass)}
+h1,h2,h3{font-weight:300;line-height:1.3;letter-spacing:-.3px}
+h1 b,h2 b{font-weight:800}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:13px 26px;cursor:pointer;font-weight:600;font-size:14px;transition:.25s;white-space:nowrap}
+.btn:hover{background:var(--brass);border-color:var(--brass)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.sm{padding:9px 16px;font-size:13px}
+.arr{width:18px;height:10px}
+.sec{padding:110px 0}
+.shead{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:46px;border-bottom:1px solid var(--line);padding-bottom:26px}
+.shead h2{font-size:clamp(28px,3.6vw,48px);margin-top:10px}
+.shead p{color:var(--mu);max-width:380px;font-size:14px}
+/* top */
+.bar{background:var(--dark);color:#cfc8bb;font-size:12.5px}
+.bar .wrap{display:flex;justify-content:space-between;height:36px;align-items:center;gap:20px}
+.bar a:hover{color:#fff}
+header.top{position:sticky;top:0;z-index:50;background:#f4f1ecee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;height:76px;gap:30px}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:900;letter-spacing:1px}
+.logo i{width:30px;height:30px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.logo i span{background:var(--ink)}.logo i span:nth-child(2){background:var(--brass)}.logo i span:nth-child(3){background:#c9c1b3}
+.logo small{display:block;font-size:10px;font-weight:500;color:var(--mu);letter-spacing:0;margin-top:-6px}
+.menu{display:flex;gap:30px;justify-content:center}
+.menu a{font-size:14.5px;font-weight:500;position:relative;padding:6px 0}
+.menu a:after{content:"";position:absolute;bottom:0;right:0;width:0;height:1px;background:var(--ink);transition:.3s}
+.menu a:hover:after,.menu a.on:after{width:100%}
+.tools{display:flex;gap:6px;align-items:center}
+.ico{width:42px;height:42px;display:grid;place-items:center;border:1px solid transparent;cursor:pointer;position:relative;background:transparent;transition:.2s}
+.ico:hover{border-color:var(--line);background:var(--paper)}
+.ico svg{width:19px;height:19px}
+.cnt{position:absolute;top:3px;left:3px;min-width:17px;height:17px;background:var(--brass);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.cnt:empty{display:none}
+.burger{display:none}
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;min-height:min(calc(100vh - 112px),780px)}
+.hero .tx{padding:70px 0 50px 60px;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid var(--line)}
+.hero h1{font-size:clamp(40px,5.4vw,82px);margin:22px 0}
+.hero h1 b{display:block}
+.hero p{color:var(--mu);max-width:440px;font-size:16px}
+.hero .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:50px}
+.specs div{padding:18px 0 0;font-size:12.5px;color:var(--mu)}
+.specs div+div{padding-right:20px;border-right:1px solid var(--line)}
+.specs b{display:block;font-size:26px;color:var(--ink);font-weight:300}
+.hero .im{position:relative;overflow:hidden}
+.hero .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1s,transform 8s}
+.hero .im img.on{transform:scale(1.06)}
+.hero .im img:not(.on){opacity:0}
+.hcap{position:absolute;bottom:0;right:0;background:var(--paper);padding:18px 22px;display:flex;gap:16px;align-items:center;min-width:330px}
+.hcap .sw{width:54px;height:54px;background-size:cover;flex:none}
+.hcap b{display:block;font-size:15px}
+.hcap small{color:var(--mu);font-size:12.5px}
+.hdots{position:absolute;top:24px;left:24px;display:flex;gap:6px}
+.hdots button{width:26px;height:3px;border:0;background:#ffffff70;cursor:pointer}
+.hdots button.on{background:#fff}
+/* ticker */
+.tick{border-bottom:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.tick .row{display:flex;width:max-content;animation:mq 50s linear infinite}
+.tick span{padding:16px 34px;border-left:1px solid var(--line);font-size:13.5px;color:var(--mu);white-space:nowrap}
+.tick span b{color:var(--ink);font-weight:600;margin-left:6px}
+@keyframes mq{to{transform:translateX(50%)}}
+/* collections */
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.col{position:relative;overflow:hidden;background:var(--stone);display:block}
+.col img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.col:hover img{transform:scale(1.05)}
+.col .inf{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(0deg,#1c1b19d9,#1c1b1900);color:#fff;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.col .inf h3{font-size:24px;font-weight:300}.col .inf h3 b{font-weight:800}
+.col .inf small{color:#ddd5c7;font-size:12.5px}
+.col .go{width:42px;height:42px;border:1px solid #ffffff80;display:grid;place-items:center;flex:none;transition:.3s}
+.col:hover .go{background:#fff;color:var(--ink)}
+.c1{grid-column:span 7;height:520px}.c2{grid-column:span 5;height:520px}.c3{grid-column:span 4;height:380px}.c4{grid-column:span 4;height:380px}.c5{grid-column:span 4;height:380px}
+/* lookbook hotspots */
+.look{display:grid;grid-template-columns:1.6fr 1fr;gap:0;background:var(--paper);border:1px solid var(--line)}
+.scene{position:relative;min-height:620px;overflow:hidden}
+.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs{position:absolute;width:34px;height:34px;border-radius:50%;background:#fff;border:0;cursor:pointer;display:grid;place-items:center;transform:translate(50%,-50%);box-shadow:0 6px 20px #0005;font-weight:700;font-size:13px;transition:.2s;z-index:2}
+.hs:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid #fffc;animation:pl 2s infinite}
+@keyframes pl{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.hs.on{background:var(--brass);color:#fff}
+.lpanel{padding:44px;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.ltabs{display:flex;gap:0;border:1px solid var(--line);margin-bottom:26px;align-self:flex-start}
+.ltabs button{background:transparent;border:0;padding:9px 18px;cursor:pointer;font-size:13.5px}
+.ltabs button.on{background:var(--ink);color:#fff}
+.lcard{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:.2s}
+.lcard .sw{height:110px;background-size:cover;background-position:center}
+.lcard.on .sw{outline:2px solid var(--brass);outline-offset:3px}
+.lcard h4{font-size:17px;font-weight:700}
+.lcard p{font-size:13px;color:var(--mu)}
+.lcard .t{font-size:12px;color:var(--brass);font-weight:600}
+.lcard .acts{display:flex;gap:14px;margin-top:8px;font-size:13px;font-weight:600}
+.lcard .acts a:hover,.lcard .acts button:hover{color:var(--brass)}
+.lk{background:none;border:0;cursor:pointer;font-weight:600;font-size:13px;padding:0}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.pc{background:var(--paper);display:flex;flex-direction:column;position:relative;transition:.3s}
+.pc:hover{z-index:1;box-shadow:0 30px 60px -30px #0004}
+.pc .ph{aspect-ratio:1/1;overflow:hidden;position:relative;background:var(--stone)}
+.pc .ph .sw{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s}
+.pc .ph img.room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:.5s}
+.pc:hover .ph img.room{opacity:1}
+.pc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.pc .code{font-size:11.5px;color:var(--brass);letter-spacing:1.5px;direction:ltr;text-align:right;font-weight:600}
+.pc h3{font-size:18px;font-weight:700;margin:2px 0}
+.pc .meta{font-size:12.5px;color:var(--mu);flex:1}
+.pc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);gap:8px}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips span{font-size:11px;border:1px solid var(--line);padding:1px 7px;color:var(--mu)}
+.pc .tg{position:absolute;top:12px;right:12px;background:var(--paper);font-size:11px;font-weight:700;padding:3px 9px;z-index:1}
+.addq{width:36px;height:36px;border:1px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;transition:.2s;flex:none}
+.addq:hover,.addq.on{background:var(--ink);color:#fff}
+.cmp{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mu);cursor:pointer;user-select:none}
+.cmp input{accent-color:var(--brass);width:15px;height:15px}
+/* stats/process */
+.dark{background:var(--dark);color:#d9d2c5}
+.dark h2,.dark h3{color:#fff}
+.dark .shead{border-color:#ffffff22}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff22}
+.stats div{padding:30px 26px 0 0}
+.stats div+div{border-right:1px solid #ffffff22}
+.stats b{display:block;font-size:52px;font-weight:200;color:#fff;line-height:1.2}
+.stats span{font-size:13.5px}
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:90px}
+.proc img{width:100%;height:480px;object-fit:cover}
+.proc ol{list-style:none;counter-reset:c}
+.proc li{counter-increment:c;padding:20px 0;border-bottom:1px solid #ffffff22;display:grid;grid-template-columns:50px 1fr;gap:10px}
+.proc li:before{content:"0" counter(c);color:var(--brass);font-size:13px;letter-spacing:1px;padding-top:4px;direction:ltr}
+.proc li b{color:#fff;display:block;font-size:17px;font-weight:600}
+.proc li span{font-size:14px}
+/* projects */
+.projs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pj img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.9);transition:.6s}
+.pj:hover img{filter:none}
+.pj .mt{display:flex;justify-content:space-between;margin-top:14px;border-top:1px solid var(--line);padding-top:12px;gap:10px}
+.pj h3{font-size:18px;font-weight:700}
+.pj small{color:var(--mu);font-size:12.5px}
+/* catalogue band */
+.catband{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--paper)}
+.catband .bk{position:relative;min-height:420px;background:var(--stone);display:grid;place-items:center;overflow:hidden}
+.book3d{width:260px;height:340px;position:relative;transform:perspective(1200px) rotateY(24deg) rotateX(6deg);box-shadow:-30px 40px 50px -20px #0005;transition:.6s}
+.catband:hover .book3d{transform:perspective(1200px) rotateY(10deg) rotateX(2deg)}
+.book3d .cv{position:absolute;inset:0;background:url(tile-files/3847492.jpg) center/cover;display:flex;flex-direction:column;justify-content:space-between;padding:26px}
+.book3d .cv b{font-size:30px;font-weight:900;letter-spacing:2px}
+.book3d .cv small{font-size:11px;letter-spacing:3px;direction:ltr;text-align:right}
+.book3d:after{content:"";position:absolute;top:4px;bottom:4px;left:-10px;width:10px;background:repeating-linear-gradient(0deg,#fff 0 2px,#ddd 2px 3px);transform:skewY(-30deg) translateY(-3px)}
+.catband .tx{padding:56px}
+.catband .tx h2{font-size:clamp(26px,3vw,40px);margin:12px 0}
+.catband ul{list-style:none;margin:20px 0 30px}
+.catband li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between}
+.catband li span{color:var(--mu)}
+/* footer */
+footer{background:var(--dark);color:#bdb5a7;padding:80px 0 30px;margin-top:110px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:40px}
+footer h4{color:#fff;font-size:14px;margin-bottom:16px;font-weight:600}
+footer li{list-style:none;margin:8px 0;font-size:14px}
+footer a:hover{color:#fff}
+footer .logo{color:#fff}
+footer .logo i span{background:#fff}
+.nlf{display:flex;border-bottom:1px solid #ffffff44;margin-top:14px}
+.nlf input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:10px 0;color:#fff}
+.nlf button{background:none;border:0;color:#fff;cursor:pointer;font-weight:600}
+.big{font-size:clamp(60px,13vw,200px);font-weight:900;letter-spacing:6px;color:#2b2a27;line-height:1;margin-top:60px;text-align:center;user-select:none}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;border-top:1px solid #ffffff22;padding-top:22px;margin-top:20px}
+/* inner */
+.ph1{padding:56px 0 34px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.ph1 .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.ph1 h1{font-size:clamp(32px,4.4vw,60px)}
+.ph1 p{color:var(--mu);max-width:420px}
+.crumb{font-size:12.5px;color:var(--mu);margin-bottom:10px}
+.crumb a:hover{color:var(--brass)}
+.cat{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+.fl{position:sticky;top:100px}
+.fl h4{font-size:13px;font-weight:700;margin:22px 0 10px;display:flex;justify-content:space-between}
+.fl h4:first-child{margin-top:0}
+.fl label{display:flex;align-items:center;gap:9px;font-size:14px;padding:4px 0;cursor:pointer;color:#3c3934}
+.fl label input{accent-color:var(--ink);width:15px;height:15px}
+.fl label em{margin-right:auto;font-style:normal;font-size:12px;color:var(--mu)}
+.dotc{width:16px;height:16px;border:1px solid var(--line);flex:none}
+.fl .clr{background:none;border:0;color:var(--brass);cursor:pointer;font-size:12.5px;font-weight:600}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--mu)}
+.toolbar select{border:1px solid var(--line);background:var(--paper);padding:8px 12px;outline:0}
+.vt{display:flex;border:1px solid var(--line)}
+.vt button{width:38px;height:36px;border:0;background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.vt button.on{background:var(--ink);color:#fff}
+.grid.list{grid-template-columns:1fr}
+.grid.list .pc{flex-direction:row}
+.grid.list .pc .ph{width:220px;flex:none}
+.fbtn{display:none}
+.actf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.actf button{border:1px solid var(--ink);background:var(--paper);padding:3px 10px;font-size:12.5px;cursor:pointer}
+/* product */
+.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
+.zoom{position:relative;aspect-ratio:1/1;background-size:cover;background-position:center;cursor:crosshair;overflow:hidden;border:1px solid var(--line)}
+.zoom .lens{position:absolute;width:180px;height:180px;border-radius:50%;border:3px solid #fff;box-shadow:0 10px 30px #0006;pointer-events:none;display:none;background-repeat:no-repeat}
+.zoom .hint{position:absolute;bottom:14px;right:14px;background:#fffd;padding:5px 12px;font-size:12px}
+.gal2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.gal2 button{aspect-ratio:1/1;border:1px solid var(--line);background-size:cover;background-position:center;cursor:pointer;opacity:.65;transition:.2s}
+.gal2 button.on{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
+.pd h1{font-size:clamp(30px,3.6vw,48px);margin:8px 0 6px}
+.spec{width:100%;border-collapse:collapse;margin:24px 0;font-size:14px}
+.spec td{padding:11px 0;border-bottom:1px solid var(--line)}
+.spec td:first-child{color:var(--mu);width:42%}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{border:1px solid var(--line);background:var(--paper);padding:8px 14px;cursor:pointer;font-size:13.5px}
+.opts button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.calc{background:var(--paper);border:1px solid var(--line);padding:24px;margin-top:26px}
+.calc h3{font-size:17px;font-weight:700;margin-bottom:12px}
+.calc .r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.calc label{font-size:12px;color:var(--mu);display:flex;flex-direction:column;gap:4px}
+.calc input,.calc select{border:1px solid var(--line);padding:9px 10px;background:#fff;outline:0;width:100%}
+.calc input:focus{border-color:var(--ink)}
+.cres{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border-top:1px solid var(--line)}
+.cres div{padding:14px 0 0;font-size:12px;color:var(--mu)}
+.cres div+div{padding-right:14px;border-right:1px solid var(--line)}
+.cres b{display:block;font-size:24px;color:var(--ink);font-weight:300}
+.used{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.used img{width:100%;aspect-ratio:4/3;object-fit:cover}
+/* compare */
+.cmpbar{position:fixed;bottom:0;left:0;right:0;background:var(--dark);color:#fff;z-index:60;transform:translateY(110%);transition:.35s}
+.cmpbar.on{transform:none}
+.cmpbar .wrap{display:flex;align-items:center;gap:16px;height:76px}
+.cmpbar .sl{display:flex;gap:8px;flex:1}
+.cmpbar .sl span{width:48px;height:48px;background-size:cover;border:1px solid #fff4;position:relative}
+.cmpbar .sl span.e{border-style:dashed;background:none}
+.ctable{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);font-size:14px}
+.ctable th,.ctable td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.ctable th{font-weight:500;color:var(--mu);width:180px;background:var(--bg)}
+.ctable .sw{aspect-ratio:1/1;background-size:cover;margin-bottom:10px}
+.ctable td{min-width:200px}
+.tscroll{overflow-x:auto}
+.diff{background:#a8834a14}
+/* quote list */
+.qrow{display:grid;grid-template-columns:90px 1fr 150px 30px;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.qrow .sw{width:90px;height:90px;background-size:cover}
+.qrow h4{font-size:16px}
+.qrow small{color:var(--mu)}
+.qrow input{width:100%;border:1px solid var(--line);padding:8px 10px;background:#fff;outline:0}
+.x{border:0;background:none;cursor:pointer;font-size:22px;color:var(--mu)}
+.x:hover{color:#b33}
+.two{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
+.box{background:var(--paper);border:1px solid var(--line);padding:28px}
+.side{position:sticky;top:100px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld label{font-size:13px;font-weight:600}
+.fld input,.fld select,.fld textarea{border:1px solid var(--line);padding:11px 12px;background:#fff;outline:0;width:100%}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--ink)}
+.fld .em{display:none;color:#b33;font-size:12px}
+.fld.err input,.fld.err select,.fld.err textarea{border-color:#b33}
+.fld.err .em{display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.empty{text-align:center;padding:70px 20px;border:1px dashed var(--line)}
+.empty .tl{width:70px;height:70px;margin:0 auto 20px;display:grid;grid-template-columns:1fr 1fr;gap:3px;transform:rotate(45deg)}
+.empty .tl span{background:var(--line)}.empty .tl span:nth-child(4){background:var(--brass)}
+.empty h3{font-size:24px;font-weight:700}
+.empty p{color:var(--mu);margin:6px 0 22px}
+.done{max-width:640px;margin:0 auto;text-align:center;padding:40px 0}
+.done .ok{width:70px;height:70px;border:1px solid var(--ink);display:grid;place-items:center;margin:0 auto 20px}
+/* dealers */
+.dl{display:grid;grid-template-columns:360px 1fr;border:1px solid var(--line);background:var(--paper);min-height:560px}
+.dlist{border-left:1px solid var(--line);max-height:620px;overflow:auto}
+.dlist .s{padding:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper)}
+.dlist .s input,.dlist .s select{width:100%;border:1px solid var(--line);padding:9px 12px;outline:0;background:#fff}
+.di{padding:18px 20px;border-bottom:1px solid var(--line);cursor:pointer;transition:.2s}
+.di:hover,.di.on{background:var(--bg)}
+.di.on{box-shadow:inset -3px 0 0 var(--brass)}
+.di b{display:block}
+.di small{color:var(--mu);font-size:12.5px;display:block}
+.dmap{position:relative;background:#ece7df;overflow:hidden}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%}
+.mp{position:absolute;transform:translate(50%,-100%);cursor:pointer;z-index:2}
+.mp i{display:block;width:18px;height:18px;background:var(--ink);transform:rotate(45deg);border:2px solid #fff;transition:.2s}
+.mp.on i{background:var(--brass);transform:rotate(45deg) scale(1.4)}
+.mp span{position:absolute;bottom:28px;right:50%;transform:translateX(50%);background:var(--ink);color:#fff;font-size:12px;padding:3px 9px;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
+.mp.on span,.mp:hover span{opacity:1}
+/* search/about/404 */
+.srch{display:flex;border-bottom:2px solid var(--ink);max-width:720px}
+.srch input{flex:1;min-width:0;border:0;background:transparent;font-size:clamp(20px,3vw,32px);padding:10px 0;outline:0;font-weight:300}
+.srch button{background:none;border:0;cursor:pointer}
+mark{background:#a8834a33;color:inherit}
+.res{margin-top:30px}
+.ri{display:grid;grid-template-columns:80px 1fr auto;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ri .sw{width:80px;height:80px;background-size:cover}
+.ri small{color:var(--brass);font-size:12px;font-weight:600}
+.ri b{display:block;font-size:16px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.ab img{width:100%;height:560px;object-fit:cover}
+.tl2{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:60px}
+.tl2 div{padding:26px 22px 0 0}
+.tl2 div+div{border-right:1px solid var(--line)}
+.tl2 b{font-size:34px;font-weight:200;display:block}
+.tl2 p{font-size:13.5px;color:var(--mu)}
+.nf{min-height:60vh;display:grid;place-items:center;text-align:center}
+.nf .n{display:flex;gap:10px;justify-content:center;direction:ltr;margin-bottom:20px}
+.nf .n span{width:clamp(80px,12vw,140px);aspect-ratio:1/1;display:grid;place-items:center;font-size:clamp(50px,8vw,90px);font-weight:200;background:var(--paper);border:1px solid var(--line)}
+.nf .n span.br{background:url(tile-files/3847492.jpg) center/cover;transform:rotate(-8deg) translateY(14px);box-shadow:0 20px 30px -15px #0004}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 22px;font-size:14px;z-index:200;transition:.35s;width:max-content;max-width:90vw}
+.toast.on{transform:translate(-50%,0)}
+.toast.up{bottom:96px}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(320px,86vw);background:var(--bg);z-index:120;transform:translateX(105%);transition:.35s;padding:26px;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer a{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.shade{position:fixed;inset:0;background:#0006;z-index:110;display:none}
+.shade.on{display:block}
+.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media print{header,footer,.bar,.cmpbar,.toast,.no-p{display:none!important}}
+@media(max-width:1060px){
+ .menu{display:none}.burger{display:grid}
+ .nav{grid-template-columns:auto 1fr}.tools{justify-self:end}
+ .hero .wrap{grid-template-columns:1fr;max-height:none}
+ .hero .tx{border:0;padding:46px 0}
+ .hero .im{height:560px;margin-inline:-24px}
+ .look,.catband,.pd,.ab,.two,.proc{grid-template-columns:1fr}
+ .lpanel{border-right:0;border-top:1px solid var(--line)}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .cat{grid-template-columns:1fr}
+ .fl{position:fixed;inset:0 0 0 auto;width:min(320px,88vw);background:var(--bg);z-index:120;padding:26px;overflow:auto;transform:translateX(105%);transition:.35s}
+ .fl.on{transform:none}
+ .fbtn{display:inline-flex}
+ .fg{grid-template-columns:1fr 1fr}
+ .side{position:static}
+ .dl{grid-template-columns:1fr}.dlist{border:0;border-bottom:1px solid var(--line);max-height:340px}.dmap{min-height:420px}
+ .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-right:0}
+}
+@media(max-width:720px){
+ body{font-size:14.5px}
+ .wrap{width:calc(100% - 32px)}
+ .bar .wrap span:last-child{display:none}
+ .bar .wrap{justify-content:center}.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+ .sec{padding:70px 0}
+ .nav{height:64px}
+ .hero .im{height:420px;margin-inline:-16px}
+ .hcap{min-width:0;left:0;padding:14px 16px}
+ .specs b{font-size:20px}
+ .shead{grid-template-columns:1fr}
+ .cols{grid-template-columns:1fr;gap:12px}
+ .c1,.c2,.c3,.c4,.c5{grid-column:auto;height:300px}
+ .scene{min-height:440px}
+ .lpanel{padding:24px 18px}
+ .lcard{grid-template-columns:84px 1fr}.lcard .sw{height:84px}
+ .grid.list .pc .ph{width:120px}
+ .pc .bd{padding:14px}
+ .pc h3{font-size:15.5px}
+ .pc .ft{flex-wrap:wrap}
+ .stats b{font-size:36px}
+ .stats div{padding:20px 14px 0 0}
+ .proc{margin-top:60px;gap:30px}.proc img{height:300px}
+ .projs{grid-template-columns:1fr;gap:34px}
+ .catband .bk{min-height:340px}.book3d{width:200px;height:260px}
+ .catband .tx{padding:28px 20px}
+ .fg{grid-template-columns:1fr;gap:28px}
+ .calc .r{grid-template-columns:1fr 1fr}
+ .calc .r label:last-child{grid-column:1/-1}
+ .cres b{font-size:19px}
+ .used{grid-template-columns:1fr 1fr}
+ .qrow{grid-template-columns:70px 1fr 30px;gap:12px}
+ .qrow .sw{width:70px;height:70px}
+ .qrow .qq{grid-column:2}
+ .qrow .x{grid-row:1;grid-column:3}
+ .g2{grid-template-columns:1fr}
+ .box{padding:20px}
+ .ab img{height:360px}
+ .tl2{grid-template-columns:1fr 1fr}.tl2 div:nth-child(3){border-right:0}
+ .ri{grid-template-columns:64px 1fr}.ri .sw{width:64px;height:64px}.ri .btn{grid-column:2;justify-self:start}
+ .cmpbar .wrap{height:auto;padding:12px 0;flex-wrap:wrap}
+ .cmpbar .sl span{width:40px;height:40px}
+ .cmpbar .wrap{flex-wrap:nowrap;gap:8px}.cmpbar b{display:none}.cmpbar .btn{padding:8px 12px;font-size:12.5px}
+ .toast.up{bottom:84px}
+ .logo small{white-space:nowrap;font-size:9.5px}
+ .collr{grid-template-columns:1fr!important;gap:20px!important;margin-bottom:56px!important}.collr img{order:0!important;height:280px!important}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>کارخانه و نمایشگاه مرکزی: یزد، شهرک صنعتی · دفتر فروش تهران: ۰۲۱-۸۸۷۷۶۶۵۵</span><span><a href="#/dealers">نمایندگی‌ها</a> · <a href="#/catalogue-pdf">دانلود کاتالوگ</a></span></div></div>
+<header class="top"><div class="wrap nav">
+ <a href="#/" class="logo"><i><span></span><span></span><span></span><span></span></i><span>مارمو<small>کاشی، سرامیک و سنگ</small></span></a>
+ <nav class="menu"><a href="#/catalog">کاتالوگ محصولات</a><a href="#/collections">کالکشن‌ها</a><a href="#/projects">پروژه‌ها</a><a href="#/dealers">نمایندگی‌ها</a><a href="#/about">درباره ما</a><a href="#/contact">تماس</a></nav>
+ <div class="tools">
+  <a class="ico" href="#/search" aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  <a class="ico" href="#/compare" aria-label="مقایسه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h12M4 7l3-3M4 7l3 3M20 17H8m12 0-3-3m3 3-3 3"/></svg><span class="cnt" id="ccmp"></span></a>
+  <a class="ico" href="#/quote" aria-label="لیست استعلام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="cnt" id="cq"></span></a>
+  <button class="ico burger" id="bg" aria-label="منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
+ </div>
+</div></header>
+<div class="shade" id="sh"></div>
+<aside class="drawer" id="dr"><a href="#/">خانه</a><a href="#/catalog">کاتالوگ محصولات</a><a href="#/collections">کالکشن‌ها</a><a href="#/projects">پروژه‌ها</a><a href="#/dealers">نمایندگی‌ها</a><a href="#/quote">لیست استعلام</a><a href="#/compare">مقایسه</a><a href="#/about">درباره ما</a><a href="#/contact">تماس</a></aside>
+<main id="app"></main>
+<footer><div class="wrap">
+ <div class="fg">
+  <div><a href="#/" class="logo"><i><span></span><span></span><span></span><span></span></i><span>مارمو</span></a><p style="margin-top:16px;font-size:14px;max-width:320px">تولیدکننده کاشی و سرامیک پرسلانی با بافت سنگ طبیعی، از ۱۳۷۴. صادرات به ۱۴ کشور.</p></div>
+  <div><h4>محصولات</h4><ul><li><a href="#/catalog?app=کف">کاشی کف</a></li><li><a href="#/catalog?app=دیوار">کاشی دیوار</a></li><li><a href="#/catalog?col=اسلب">اسلب‌های بزرگ</a></li><li><a href="#/catalogue-pdf">کاتالوگ PDF</a></li></ul></div>
+  <div><h4>شرکت</h4><ul><li><a href="#/about">درباره ما</a></li><li><a href="#/projects">پروژه‌ها</a></li><li><a href="#/dealers">نمایندگی‌ها</a></li><li><a href="#/contact">تماس</a></li></ul></div>
+  <div><h4>خبرنامه معماران</h4><p style="font-size:13.5px">معرفی کالکشن‌های جدید و نمونه‌های رایگان برای معماران.</p><form class="nlf" id="nlf"><input type="email" placeholder="ایمیل شما" required><button>عضویت ←</button></form></div>
+ </div>
+ <div class="big">MARMO</div>
+ <div class="copy"><span>© ۱۴۰۵ مارمو — نمونه طراحی کاتالوگ</span><span>عکس‌ها: Pexels (لایسنس آزاد)</span></div>
+</div></footer>
+<div class="cmpbar" id="cmb"><div class="wrap"><b style="font-weight:600">مقایسه محصولات</b><div class="sl" id="cms"></div><button class="btn ghost sm" style="color:#fff;border-color:#fff6" id="cmc">پاک کردن</button><a class="btn sm" style="background:var(--brass);border-color:var(--brass)" href="#/compare">مقایسه کن</a></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const en=s=>String(s).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+const T='tile-files/',img=f=>T+f+'.jpg';
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ARR='<svg class="arr" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M17 5H1m4-4L1 5l4 4"/></svg>';
+const PLUS='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>';
+const CHECK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>';
+const COLS=[
+ {id:'calacatta',n:'کالاکاتا',d:'سفید با رگه‌های خاکستری ظریف؛ کلاسیک بی‌زمان',img:'8910757'},
+ {id:'onyx',n:'اونیکس',d:'کرم و عسلی با شفافیت سنگ اونیکس',img:'8082195'},
+ {id:'stone',n:'استون',d:'بافت سنگ‌های طبیعی ایرانی',img:'8092431'},
+ {id:'urban',n:'اربن',d:'بتن و میکروسمنت برای فضاهای مینیمال',img:'7534282'},
+ {id:'atelier',n:'آتلیه',d:'کاشی‌های دیواری دست‌ساز و رنگی',img:'7533891'}];
+const PR=[
+ {id:'mc-101',c:'calacatta',n:'کالاکاتا وایت',code:'MC-101',sw:'3847492',room:'6636254',fin:'پولیش',size:['۶۰×۱۲۰','۱۲۰×۲۴۰','۸۰×۸۰'],app:['کف','دیوار'],col:'سفید',tag:'پرفروش',pei:'PEI 4',w:'۰.۱٪',slip:'R9',th:'۹ میلی‌متر',box:1.44,pr:'۱٬۸۵۰٬۰۰۰'},
+ {id:'mc-102',c:'calacatta',n:'کالاکاتا گری',code:'MC-102',sw:'34404964',room:'6587859',fin:'مات',size:['۶۰×۱۲۰','۸۰×۸۰'],app:['کف','دیوار'],col:'خاکستری',pei:'PEI 4',w:'۰.۱٪',slip:'R10',th:'۹ میلی‌متر',box:1.44,pr:'۱٬۶۹۰٬۰۰۰'},
+ {id:'mc-103',c:'calacatta',n:'استاتواریو آبی',code:'MC-103',sw:'10488865',room:'6980656',fin:'پولیش',size:['۱۲۰×۲۴۰'],app:['دیوار'],col:'آبی',tag:'اسلب',pei:'PEI 3',w:'۰.۱٪',slip:'R9',th:'۶ میلی‌متر',box:2.88,pr:'۴٬۲۰۰٬۰۰۰'},
+ {id:'mo-201',c:'onyx',n:'اونیکس عسلی',code:'MO-201',sw:'6739221',room:'8082195',fin:'پولیش',size:['۶۰×۱۲۰','۱۲۰×۲۴۰'],app:['کف','دیوار'],col:'کرم',tag:'جدید',pei:'PEI 3',w:'۰.۲٪',slip:'R9',th:'۹ میلی‌متر',box:1.44,pr:'۲٬۱۵۰٬۰۰۰'},
+ {id:'mo-202',c:'onyx',n:'اونیکس پرلا',code:'MO-202',sw:'12956025',room:'8092431',fin:'ساتن',size:['۸۰×۸۰','۶۰×۱۲۰'],app:['کف'],col:'کرم',pei:'PEI 4',w:'۰.۲٪',slip:'R10',th:'۹ میلی‌متر',box:1.28,pr:'۱٬۹۴۰٬۰۰۰'},
+ {id:'ms-301',c:'stone',n:'گرانیت طلایی',code:'MS-301',sw:'4705924',room:'20418771',fin:'مات',size:['۶۰×۶۰','۸۰×۸۰'],app:['کف'],col:'طلایی',pei:'PEI 5',w:'۰.۰۵٪',slip:'R11',th:'۱۰ میلی‌متر',box:1.08,pr:'۱٬۴۲۰٬۰۰۰'},
+ {id:'ms-302',c:'stone',n:'تراورتن روشن',code:'MS-302',sw:'4705932',room:'6615806',fin:'ساتن',size:['۶۰×۱۲۰','۶۰×۶۰'],app:['کف','دیوار'],col:'کرم',pei:'PEI 4',w:'۰.۱٪',slip:'R10',th:'۹ میلی‌متر',box:1.44,pr:'۱٬۵۸۰٬۰۰۰'},
+ {id:'ms-303',c:'stone',n:'ترازو سالت',code:'MS-303',sw:'7232667',room:'8134772',fin:'مات',size:['۶۰×۶۰'],app:['کف'],col:'سفید',tag:'محبوب معماران',pei:'PEI 5',w:'۰.۰۵٪',slip:'R11',th:'۱۰ میلی‌متر',box:1.08,pr:'۱٬۳۹۰٬۰۰۰'},
+ {id:'mu-401',c:'urban',n:'بتن خاکستری',code:'MU-401',sw:'2455119',room:'7534282',fin:'مات',size:['۶۰×۱۲۰','۱۲۰×۲۴۰'],app:['کف','دیوار'],col:'خاکستری',pei:'PEI 5',w:'۰.۰۵٪',slip:'R11',th:'۹ میلی‌متر',box:1.44,pr:'۱٬۳۵۰٬۰۰۰'},
+ {id:'mu-402',c:'urban',n:'میکروسمنت سفید',code:'MU-402',sw:'6312105',room:'13990237',fin:'مات',size:['۶۰×۶۰','۳۰×۶۰'],app:['کف','دیوار'],col:'سفید',pei:'PEI 4',w:'۰.۱٪',slip:'R10',th:'۸ میلی‌متر',box:1.08,pr:'۱٬۱۸۰٬۰۰۰'},
+ {id:'ma-501',c:'atelier',n:'زلیج رنگی',code:'MA-501',sw:'7533891',room:'8134772',fin:'براق',size:['۱۰×۱۰'],app:['دیوار'],col:'چندرنگ',tag:'دست‌ساز',pei:'—',w:'۸٪',slip:'—',th:'۱۰ میلی‌متر',box:0.5,pr:'۳٬۶۰۰٬۰۰۰'},
+ {id:'ma-502',c:'atelier',n:'متروی خاکستری',code:'MA-502',sw:'29412579',room:'29412579',fin:'براق',size:['۷.۵×۱۵'],app:['دیوار'],col:'خاکستری',pei:'—',w:'۱۰٪',slip:'—',th:'۸ میلی‌متر',box:1,pr:'۹۸۰٬۰۰۰'}];
+const PJ=[{n:'هتل آسمان',c:'شیراز',y:'۱۴۰۴',img:'20418771',p:['mo-202','ms-301'],t:'هتل'},{n:'برج‌های آیلار',c:'تهران',y:'۱۴۰۳',img:'8092431',p:['ms-302'],t:'مسکونی'},{n:'ویلا لواسان',c:'لواسان',y:'۱۴۰۴',img:'8910757',p:['mc-101'],t:'ویلا'},{n:'کلینیک دنتا',c:'تهران',y:'۱۴۰۲',img:'6980656',p:['mc-103','mu-402'],t:'تجاری'},{n:'رستوران ساج',c:'اصفهان',y:'۱۴۰۳',img:'8134772',p:['ms-303'],t:'تجاری'},{n:'آپارتمان نارون',c:'کرج',y:'۱۴۰۴',img:'6636254',p:['mc-101','mc-102'],t:'مسکونی'}];
+const DL=[{n:'نمایشگاه مرکزی یزد',c:'یزد',a:'شهرک صنعتی، بلوار کاشی',t:'۰۳۵-۳۷۲۷۰۰۰۰',x:58,y:60},{n:'مارمو ولیعصر',c:'تهران',a:'خیابان ولیعصر، بالاتر از پارک ساعی',t:'۰۲۱-۸۸۷۷۶۶۵۵',x:52,y:34},{n:'مارمو سعادت‌آباد',c:'تهران',a:'میدان کاج، پلاک ۱۸',t:'۰۲۱-۲۲۳۴۵۶۷۸',x:50,y:31},{n:'نمایندگی اصفهان',c:'اصفهان',a:'خیابان چهارباغ بالا',t:'۰۳۱-۳۶۲۰۰۰۰۰',x:50,y:52},{n:'نمایندگی شیراز',c:'شیراز',a:'بلوار چمران',t:'۰۷۱-۳۶۲۸۰۰۰۰',x:50,y:72},{n:'نمایندگی مشهد',c:'مشهد',a:'بلوار سجاد',t:'۰۵۱-۳۷۶۰۰۰۰۰',x:82,y:30},{n:'نمایندگی تبریز',c:'تبریز',a:'خیابان آزادی',t:'۰۴۱-۳۳۳۰۰۰۰۰',x:22,y:18},{n:'نمایندگی رشت',c:'رشت',a:'گلسار، بلوار سمیه',t:'۰۱۳-۳۲۱۰۰۰۰۰',x:40,y:20}];
+let quote=ls.get('mm_quote',[]),cmp=ls.get('mm_cmp',[]);
+const p=id=>PR.find(x=>x.id==id),cl=id=>COLS.find(c=>c.id==id);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.toggle('up',$('#cmb').classList.contains('on'));t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2300)};
+function sync(){ls.set('mm_quote',quote);ls.set('mm_cmp',cmp);$('#cq').textContent=quote.length?fa(quote.length):'';$('#ccmp').textContent=cmp.length?fa(cmp.length):'';
+ const bar=$('#cmb'),onCmp=location.hash.startsWith('#/compare');bar.classList.toggle('on',cmp.length>0&&!onCmp);
+ $('#cms').innerHTML=[0,1,2].map(i=>cmp[i]?`<span style="background-image:url(${img(p(cmp[i]).sw)})" title="${p(cmp[i]).n}"></span>`:'<span class="e"></span>').join('');
+ $$('[data-q]').forEach(b=>{const on=quote.some(q=>q.id==b.dataset.q);b.classList.toggle('on',on);if(b.dataset.lbl!==undefined)b.innerHTML=on?CHECK+' در لیست استعلام':'افزودن به لیست استعلام'});
+ $$('[data-cmp]').forEach(i=>i.checked=cmp.includes(i.dataset.cmp))}
+function toggleQ(id){const i=quote.findIndex(q=>q.id==id);if(i>-1){quote.splice(i,1);toast('از لیست استعلام حذف شد')}else{quote.push({id,m:'',size:p(id).size[0]});toast('به لیست استعلام اضافه شد')}sync()}
+function toggleC(id,on){if(on&&!cmp.includes(id)){if(cmp.length>=3){toast('حداکثر ۳ محصول قابل مقایسه است');sync();return}cmp.push(id)}if(!on)cmp=cmp.filter(x=>x!=id);sync()}
+const card=x=>`<article class="pc">${x.tag?`<span class="tg">${x.tag}</span>`:''}<a class="ph" href="#/product/${x.id}"><span class="sw" style="background-image:url(${img(x.sw)})"></span><img class="room" src="${img(x.room)}" alt="" loading="lazy"></a><div class="bd"><span class="code">${x.code}</span><a href="#/product/${x.id}"><h3>${x.n}</h3></a><div class="meta">کالکشن ${cl(x.c).n} · ${x.fin}</div><div class="chips" style="margin-top:8px">${x.size.map(s=>`<span>${s}</span>`).join('')}</div><div class="ft"><label class="cmp"><input type="checkbox" data-cmp="${x.id}">مقایسه</label><button class="addq" data-q="${x.id}" aria-label="افزودن به استعلام">${PLUS}</button></div></div></article>`;
+const empty=(h,t,a,l)=>`<div class="empty"><div class="tl"><span></span><span></span><span></span><span></span></div><h3>${h}</h3><p>${t}</p><a class="btn" href="${a}">${l} ${ARR}</a></div>`;
+const head=(t,s,c,extra='')=>`<section class="ph1"><div class="wrap"><div><div class="crumb"><a href="#/">خانه</a> / ${c||t}</div><h1>${t}</h1></div><div>${s?`<p>${s}</p>`:''}${extra}</div></div></section>`;
+
+/* ---------- pages ---------- */
+const R={};
+const HS=[{s:'8910757',pts:[{x:12,y:40,id:'mc-101',l:'دیوار'},{x:42,y:66,id:'mu-401',l:'صفحه روشویی'}]},{s:'6980656',pts:[{x:35,y:28,id:'mc-103',l:'دیوار حمام'},{x:70,y:88,id:'mu-402',l:'کف'}]},{s:'8134772',pts:[{x:60,y:85,id:'ms-303',l:'کف آشپزخانه'},{x:30,y:42,id:'mu-401',l:'بک‌اسپلش'}]}];
+R['']=()=>`
+<section class="hero"><div class="wrap">
+ <div class="tx"><div><span class="lbl">کالکشن ۱۴۰۵ · پرسلان با بافت سنگ طبیعی</span><h1>سنگ طبیعی،<b>دقت پرسلان</b></h1><p>بیش از ۱۲۰ طرح کاشی و اسلب بزرگ‌فرمت با رگه‌های واقعی مرمر، تراورتن و اونیکس؛ برای پروژه‌هایی که جزئیات در آن‌ها مهم است.</p><div class="cta"><a class="btn" href="#/catalog">مشاهده کاتالوگ ${ARR}</a><a class="btn ghost" href="#/catalogue-pdf">کاتالوگ PDF</a></div></div>
+ <div class="specs"><div><b>۱۲۰×۲۴۰</b>بزرگ‌ترین فرمت</div><div><b>R11</b>ضدلغزش کف</div><div><b>۰.۰۵٪</b>جذب آب</div></div></div>
+ <div class="im" id="him">${['8910757','8092431','8134772'].map((s,i)=>`<img src="${img(s)}" class="${i?'':'on'}" alt="">`).join('')}<div class="hdots">${[0,1,2].map(i=>`<button class="${i?'':'on'}" data-h="${i}" aria-label="اسلاید ${i+1}"></button>`).join('')}</div><a class="hcap" id="hcap" href="#/product/mc-101"></a></div>
+</div></section>
+<div class="tick"><div class="row">${[1,2].map(()=>PR.map(x=>`<span><b>${x.code}</b>${x.n}</span>`).join('')).join('')}</div></div>
+<section class="sec"><div class="wrap">
+ <div class="shead rv"><div><span class="num">01 — COLLECTIONS</span><h2>پنج کالکشن، <b>یک زبان</b></h2></div><p>هر کالکشن از دل یک معدن یا بافت واقعی آمده؛ اسکن با وضوح بالا و چاپ دیجیتال روی بدنه پرسلان.</p></div>
+ <div class="cols">${COLS.map((c,i)=>`<a class="col c${i+1} rv" href="#/catalog?col=${c.id}"><img src="${img(c.img)}" alt="${c.n}" loading="lazy"><div class="inf"><div><small>${fa(PR.filter(x=>x.c==c.id).length)} طرح</small><h3>کالکشن <b>${c.n}</b></h3></div><span class="go">${ARR}</span></div></a>`).join('')}</div>
+</div></section>
+<section class="wrap rv"><div class="shead" style="border:0;padding:0"><div><span class="num">02 — SHOP THE ROOM</span><h2>در فضا <b>ببینید</b></h2></div><p>روی نقطه‌ها بزنید تا محصول به‌کاررفته در هر بخش را ببینید و به لیست استعلام اضافه کنید.</p></div>
+ <div class="look"><div class="scene" id="scene"></div><div class="lpanel"><div class="ltabs" id="ltabs">${['حمام مستر','سرویس مهمان','آشپزخانه'].map((t,i)=>`<button class="${i?'':'on'}" data-s="${i}">${t}</button>`).join('')}</div><div id="lcards"></div><a class="btn ghost" style="margin-top:auto;align-self:flex-start;margin-top:26px" href="#/projects">پروژه‌های بیشتر ${ARR}</a></div></div>
+</section>
+<section class="sec"><div class="wrap">
+ <div class="shead rv"><div><span class="num">03 — NEW ARRIVALS</span><h2>تازه‌های <b>کاتالوگ</b></h2></div><a class="btn ghost" href="#/catalog">همه ${fa(PR.length)} طرح ${ARR}</a></div>
+ <div class="grid rv">${['mo-201','mc-103','ms-303','ma-501'].map(p).map(card).join('')}</div>
+</div></section>
+<section class="sec dark"><div class="wrap">
+ <div class="shead"><div><span class="num">04 — FACTORY</span><h2>از معدن تا <b>محل پروژه</b></h2></div><p>کارخانه ۴۰ هزار متری در یزد با خط تولید اسلب ۱۲۰×۲۴۰ و آزمایشگاه کنترل کیفیت.</p></div>
+ <div class="stats">${[['۳۰','سال تجربه'],['۱۲M','متر مربع تولید سالانه'],['۱۴','کشور مقصد صادرات'],['۸۵۰+','پروژه شاخص']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+ <div class="proc"><img src="${img('6615806')}" alt="" loading="lazy"><ol><li><span><b>نمونه رایگان</b>تا ۳ نمونه ۳۰×۳۰ برای معماران و طراحان، ارسال ۴۸ ساعته.</span></li><li><span><b>مشاوره فنی</b>انتخاب فرمت، ضدلغزش و الگوی چیدمان با تیم فنی.</span></li><li><span><b>نقشه چیدمان</b>محاسبه متراژ، پرت و نقشه دوبعدی چیدمان اسلب‌ها.</span></li><li><span><b>تحویل و نظارت</b>ارسال از نزدیک‌ترین نمایندگی و نظارت بر نصب.</span></li></ol></div>
+</div></section>
+<section class="sec"><div class="wrap">
+ <div class="shead rv"><div><span class="num">05 — PROJECTS</span><h2>پروژه‌های <b>منتخب</b></h2></div><a class="btn ghost" href="#/projects">همه پروژه‌ها ${ARR}</a></div>
+ <div class="projs">${PJ.slice(0,3).map(pjCard).join('')}</div>
+</div></section>
+<section class="wrap rv"><div class="catband"><div class="bk"><div class="book3d"><div class="cv"><small>COLLECTION 2026</small><b>MARMO</b><small>PORCELAIN · STONE · SLAB</small></div></div></div><div class="tx"><span class="num">06 — CATALOGUE</span><h2>کاتالوگ کامل <b>۱۴۰۵</b></h2><p style="color:var(--mu)">همه طرح‌ها با مشخصات فنی، فرمت‌ها و تصاویر اجرا؛ آماده چاپ و ارسال برای کارفرما.</p><ul><li>صفحات <span>۱۴۸</span></li><li>طرح‌ها <span>۱۲۰+</span></li><li>زبان <span>فارسی / انگلیسی</span></li></ul><a class="btn" href="#/catalogue-pdf">مشاهده و دانلود ${ARR}</a></div></div></section>`;
+const pjCard=j=>`<a class="pj rv" href="#/projects"><img src="${img(j.img)}" alt="${j.n}" loading="lazy"><div class="mt"><div><h3>${j.n}</h3><small>${j.c} · ${j.t}</small></div><small>${j.y}</small></div></a>`;
+
+R['catalog']=q=>{return head('کاتالوگ محصولات','همه طرح‌ها با مشخصات فنی. روی هر کارت بروید تا نمونه اجرا را ببینید.','کاتالوگ')+`<section class="wrap"><div class="cat">
+<aside class="fl" id="fl"><h4>فیلترها <button class="clr" id="clr">پاک کردن</button></h4>
+<h4>کالکشن</h4>${COLS.map(c=>`<label><input type="checkbox" name="col" value="${c.id}">${c.n}<em>${fa(PR.filter(x=>x.c==c.id).length)}</em></label>`).join('')}
+<h4>کاربرد</h4>${['کف','دیوار'].map(a=>`<label><input type="checkbox" name="app" value="${a}">${a}</label>`).join('')}
+<h4>سطح</h4>${['پولیش','مات','ساتن','براق'].map(a=>`<label><input type="checkbox" name="fin" value="${a}">${a}<em>${fa(PR.filter(x=>x.fin==a).length)}</em></label>`).join('')}
+<h4>رنگ</h4>${[['سفید','#f3f1ec'],['کرم','#e4d3b5'],['خاکستری','#9a9893'],['طلایی','#c79a55'],['آبی','#7d93a6'],['چندرنگ','linear-gradient(135deg,#c98,#8b9,#79a)']].map(c=>`<label><input type="checkbox" name="clr" value="${c[0]}"><span class="dotc" style="background:${c[1]}"></span>${c[0]}</label>`).join('')}
+<h4>ابعاد</h4>${['۶۰×۶۰','۸۰×۸۰','۶۰×۱۲۰','۱۲۰×۲۴۰'].map(a=>`<label><input type="checkbox" name="size" value="${a}">${a}</label>`).join('')}
+<button class="btn" id="flc" style="width:100%;justify-content:center;margin-top:20px;display:none">نمایش نتایج</button></aside>
+<div><div class="toolbar"><button class="btn ghost sm fbtn" id="fop">فیلترها</button><span id="cnt"></span><div style="display:flex;gap:10px;align-items:center"><select id="sort"><option value="">ترتیب: پیش‌فرض</option><option value="code">کد محصول</option><option value="new">جدیدترین</option><option value="big">بزرگ‌ترین فرمت</option></select><div class="vt"><button class="on" data-v="grid" aria-label="شبکه"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="6" height="6"/><rect x="8" width="6" height="6"/><rect y="8" width="6" height="6"/><rect x="8" y="8" width="6" height="6"/></svg></button><button data-v="list" aria-label="لیست"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="14" height="3"/><rect y="5.5" width="14" height="3"/><rect y="11" width="14" height="3"/></svg></button></div></div></div><div class="actf" id="actf"></div><div class="grid" id="pg"></div></div></div></section>`};
+function catBind(qs){
+ const f=$('#fl'),sp=new URLSearchParams(qs);sp.get('col')&&$$(`[name=col][value="${sp.get('col')}"]`,f).forEach(i=>i.checked=true);sp.get('app')&&$$(`[name=app][value="${sp.get('app')}"]`,f).forEach(i=>i.checked=true);
+ const run=()=>{const g=n=>$$(`[name=${n}]:checked`,f).map(i=>i.value);const C=g('col'),A=g('app'),F=g('fin'),K=g('clr'),S=g('size');
+  let r=PR.filter(x=>(!C.length||C.includes(x.c))&&(!A.length||A.some(a=>x.app.includes(a)))&&(!F.length||F.includes(x.fin))&&(!K.length||K.includes(x.col))&&(!S.length||S.some(s=>x.size.includes(s))));
+  const so=$('#sort').value;if(so=='code')r=[...r].sort((a,b)=>a.code.localeCompare(b.code));if(so=='new')r=[...r].sort((a,b)=>(b.tag=='جدید')-(a.tag=='جدید'));if(so=='big')r=[...r].sort((a,b)=>b.size.includes('۱۲۰×۲۴۰')-a.size.includes('۱۲۰×۲۴۰'));
+  $('#cnt').textContent=fa(r.length)+' طرح';$('#pg').innerHTML=r.length?r.map(card).join(''):`<div style="grid-column:1/-1;background:var(--paper)">${empty('طرحی با این فیلترها نیست','چند فیلتر را بردارید یا همه را پاک کنید.','#/catalog','نمایش همه')}</div>`;
+  $('#actf').innerHTML=$$('input:checked',f).map(i=>`<button data-un="${i.name}|${i.value}">${i.name=='col'?cl(i.value).n:i.value} ×</button>`).join('');sync()};
+ f.onchange=run;$('#sort').onchange=run;
+ $('#clr').onclick=()=>{$$('input',f).forEach(i=>i.checked=false);run()};
+ $('#actf').onclick=e=>{const b=e.target.closest('[data-un]');if(!b)return;const[n,v]=b.dataset.un.split('|');$(`[name=${n}][value="${v}"]`,f).checked=false;run()};
+ $$('.vt button').forEach(b=>b.onclick=()=>{$$('.vt button').forEach(x=>x.classList.toggle('on',x==b));$('#pg').classList.toggle('list',b.dataset.v=='list')});
+ const mob=matchMedia('(max-width:1060px)').matches;$('#flc').style.display=mob?'flex':'none';
+ $('#fop').onclick=()=>{f.classList.add('on');$('#sh').classList.add('on')};$('#flc').onclick=()=>{f.classList.remove('on');$('#sh').classList.remove('on')};
+ run()}
+
+R['product']=(q,id)=>{const x=p(id);if(!x)return R['404']();const c=cl(x.c);const rel=PR.filter(y=>y.c==x.c&&y.id!=x.id).concat(PR.filter(y=>y.c!=x.c)).slice(0,4);const pjs=PJ.filter(j=>j.p.includes(x.id));
+return `<section class="wrap" style="padding-top:40px"><div class="crumb"><a href="#/">خانه</a> / <a href="#/catalog">کاتالوگ</a> / <a href="#/catalog?col=${c.id}">${c.n}</a> / ${x.n}</div>
+<div class="pd" style="margin-top:20px"><div><div class="zoom" id="zm" style="background-image:url(${img(x.sw)})"><div class="lens" id="lens"></div><span class="hint">برای بزرگ‌نمایی بافت، نشانگر را روی تصویر ببرید</span></div><div class="gal2">${[x.sw,x.room,c.img].filter((v,i,a)=>a.indexOf(v)==i).map((s,i)=>`<button class="${i?'':'on'}" data-im="${s}" style="background-image:url(${img(s)})" aria-label="تصویر ${i+1}"></button>`).join('')}</div></div>
+<div><span class="num">${x.code}</span><h1>${x.n}</h1><p style="color:var(--mu)">کالکشن ${c.n} — ${c.d}</p>
+<h4 style="font-size:13px;margin:24px 0 10px">ابعاد موجود</h4><div class="opts" id="sz">${x.size.map((s,i)=>`<button class="${i?'':'on'}">${s} <small style="opacity:.7">cm</small></button>`).join('')}</div>
+<table class="spec"><tr><td>سطح</td><td>${x.fin}</td></tr><tr><td>کاربرد</td><td>${x.app.join('، ')}</td></tr><tr><td>ضخامت</td><td>${x.th}</td></tr><tr><td>مقاومت سایشی</td><td>${x.pei}</td></tr><tr><td>جذب آب</td><td>${fa(x.w)}</td></tr><tr><td>ضدلغزش</td><td>${x.slip}</td></tr><tr><td>متراژ هر کارتن</td><td>${fa(x.box)} متر مربع</td></tr><tr><td>قیمت مصرف‌کننده</td><td>از ${x.pr} تومان / متر مربع</td></tr></table>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-q="${x.id}" data-lbl style="flex:1;justify-content:center"></button><button class="btn ghost" id="sheet">برگه مشخصات PDF</button></div>
+<label class="cmp" style="margin-top:14px"><input type="checkbox" data-cmp="${x.id}">افزودن به مقایسه</label>
+<div class="calc"><h3>محاسبه متراژ و تعداد کارتن</h3><div class="r"><label>طول فضا (متر)<input id="cl" inputmode="decimal" value="4"></label><label>عرض فضا (متر)<input id="cw" inputmode="decimal" value="3"></label><label>پرت برش<select id="cp"><option value="5">۵٪ — چیدمان ساده</option><option value="10" selected>۱۰٪ — معمولی</option><option value="15">۱۵٪ — جناغی / مورب</option></select></label></div><div class="cres"><div><b id="ra"></b>متر مربع با پرت</div><div><b id="rb"></b>کارتن</div><div><b id="rc"></b>تومان تقریبی</div></div></div>
+</div></div>
+${pjs.length?`<div class="shead" style="margin-top:90px"><div><span class="num">IN PROJECTS</span><h2>اجرا شده در <b>پروژه‌ها</b></h2></div></div><div class="used">${pjs.map(j=>`<div><img src="${img(j.img)}" alt="${j.n}" loading="lazy"><p style="margin-top:8px;font-weight:600">${j.n} <small style="color:var(--mu);font-weight:400">· ${j.c}</small></p></div>`).join('')}</div>`:''}
+<div class="shead" style="margin-top:90px"><div><span class="num">RELATED</span><h2>طرح‌های <b>مشابه</b></h2></div></div><div class="grid">${rel.map(card).join('')}</div></section>`};
+function prodBind(id){const x=p(id),zm=$('#zm'),ln=$('#lens');let cur=x.sw;
+ const mv=e=>{const r=zm.getBoundingClientRect(),t=e.touches?e.touches[0]:e,px=t.clientX-r.left,py=t.clientY-r.top;if(px<0||py<0||px>r.width||py>r.height){ln.style.display='none';return}ln.style.display='block';ln.style.left=px-90+'px';ln.style.top=py-90+'px';ln.style.backgroundImage=`url(${img(cur)})`;ln.style.backgroundSize=r.width*3+'px '+r.height*3+'px';ln.style.backgroundPosition=`${-px*3+90}px ${-py*3+90}px`};
+ zm.onmousemove=mv;zm.onmouseleave=()=>ln.style.display='none';zm.ontouchmove=e=>{e.preventDefault();mv(e)};zm.ontouchend=()=>ln.style.display='none';
+ $$('.gal2 button').forEach(b=>b.onclick=()=>{cur=b.dataset.im;zm.style.backgroundImage=`url(${img(cur)})`;$$('.gal2 button').forEach(y=>y.classList.toggle('on',y==b))});
+ $('#sz').onclick=e=>{const b=e.target.closest('button');if(b)$$('#sz button').forEach(y=>y.classList.toggle('on',y==b))};
+ const price=+en(x.pr).replace(/[^\d]/g,'');
+ const calc=()=>{const L=parseFloat(en($('#cl').value))||0,W=parseFloat(en($('#cw').value))||0,a=L*W*(1+ +$('#cp').value/100),b=Math.ceil(a/x.box);$('#ra').textContent=fa(a.toFixed(1));$('#rb').textContent=fa(b);$('#rc').textContent=fa((Math.round(b*x.box*price/1e5)/10).toLocaleString('en-US'))+' م'};
+ ['cl','cw','cp'].forEach(i=>$('#'+i).oninput=calc);calc();
+ $('#sheet').onclick=()=>{toast('برگه مشخصات آماده چاپ شد');setTimeout(()=>print(),400)}}
+
+R['collections']=()=>head('کالکشن‌ها','پنج خانواده طرح؛ هر کدام با داستان و معدن خودش.')+`<section class="wrap">${COLS.map((c,i)=>`<div class="rv collr" style="display:grid;grid-template-columns:${i%2?'1fr 1.3fr':'1.3fr 1fr'};gap:50px;align-items:center;margin-bottom:80px" data-coll>
+<img src="${img(c.img)}" alt="${c.n}" style="width:100%;height:440px;object-fit:cover;${i%2?'order:2':''}" loading="lazy"><div><span class="num">0${i+1} — ${c.id.toUpperCase()}</span><h2 style="font-size:clamp(28px,3.4vw,44px);margin:10px 0">کالکشن <b>${c.n}</b></h2><p style="color:var(--mu)">${c.d}. در فرمت‌های ${[...new Set(PR.filter(x=>x.c==c.id).flatMap(x=>x.size))].join('، ')} سانتی‌متر.</p>
+<div style="display:flex;gap:8px;margin:22px 0">${PR.filter(x=>x.c==c.id).map(x=>`<a href="#/product/${x.id}" title="${x.n}" style="width:64px;height:64px;background:url(${img(x.sw)}) center/cover;border:1px solid var(--line)"></a>`).join('')}</div><a class="btn ghost" href="#/catalog?col=${c.id}">${fa(PR.filter(x=>x.c==c.id).length)} طرح این کالکشن ${ARR}</a></div></div>`).join('')}</section>`;
+
+R['projects']=()=>head('پروژه‌ها','منتخبی از پروژه‌های مسکونی، هتل و تجاری که با مارمو اجرا شده‌اند.')+`<section class="wrap"><div class="ltabs" id="pf" style="margin-bottom:30px">${['همه','مسکونی','ویلا','هتل','تجاری'].map((t,i)=>`<button class="${i?'':'on'}" data-t="${t}">${t}</button>`).join('')}</div><div class="projs" id="pjs"></div></section>`;
+const pjRender=t=>{$('#pjs').innerHTML=PJ.filter(j=>t=='همه'||j.t==t).map(j=>`<div class="pj"><img src="${img(j.img)}" alt="${j.n}" loading="lazy"><div class="mt"><div><h3>${j.n}</h3><small>${j.c} · ${j.t} · ${j.y}</small></div></div><p style="font-size:13px;color:var(--mu);margin-top:6px">محصولات: ${j.p.map(i=>`<a href="#/product/${i}" style="color:var(--ink);border-bottom:1px solid var(--brass)">${p(i).n}</a>`).join('، ')}</p></div>`).join('')||empty('پروژه‌ای در این دسته نیست','دسته دیگری را انتخاب کنید.','#/projects','همه پروژه‌ها')};
+
+R['compare']=()=>{if(!cmp.length)return head('مقایسه محصولات')+`<section class="wrap">${empty('هنوز محصولی برای مقایسه انتخاب نشده','در کاتالوگ تیک «مقایسه» را روی ۲ یا ۳ محصول بزنید.','#/catalog','رفتن به کاتالوگ')}</section>`;
+ const xs=cmp.map(p),rows=[['کالکشن',x=>cl(x.c).n],['سطح',x=>x.fin],['ابعاد',x=>x.size.join(' / ')],['کاربرد',x=>x.app.join('، ')],['ضخامت',x=>x.th],['مقاومت سایشی',x=>x.pei],['جذب آب',x=>fa(x.w)],['ضدلغزش',x=>x.slip],['متراژ کارتن',x=>fa(x.box)+' م²'],['قیمت از (تومان/م²)',x=>x.pr]];
+ return head('مقایسه محصولات','ردیف‌هایی که بین محصولات فرق دارند هایلایت شده‌اند.','مقایسه',`<button class="btn ghost sm" id="cmpclr" style="margin-top:10px">پاک کردن همه</button>`)+`<section class="wrap"><div class="tscroll"><table class="ctable"><tr><th></th>${xs.map(x=>`<td><div class="sw" style="background-image:url(${img(x.sw)})"></div><span class="num">${x.code}</span><b style="display:block;font-size:17px">${x.n}</b><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" data-q="${x.id}" data-lbl></button><button class="btn ghost sm" data-rmc="${x.id}">حذف</button></div></td>`).join('')}</tr>${rows.map(r=>{const v=xs.map(r[1]);const d=new Set(v).size>1;return `<tr class="${d&&xs.length>1?'diff':''}"><th>${r[0]}</th>${v.map(y=>`<td>${y}</td>`).join('')}</tr>`}).join('')}</table></div></section>`};
+
+R['quote']=()=>{if(!quote.length)return head('لیست استعلام قیمت')+`<section class="wrap">${empty('لیست استعلام خالی است','محصولات را با دکمه + در کاتالوگ اضافه کنید؛ قیمت نهایی و موجودی را برایتان می‌فرستیم.','#/catalog','رفتن به کاتالوگ')}</section>`;
+ return head('لیست استعلام قیمت','متراژ تقریبی هر طرح را وارد کنید؛ کارشناس فروش ظرف ۲۴ ساعت قیمت پروژه‌ای و موجودی را اعلام می‌کند.','استعلام')+`<section class="wrap"><div class="two"><div class="box"><h3 style="font-size:18px;font-weight:700;margin-bottom:6px">${fa(quote.length)} طرح انتخاب شده</h3>${quote.map(q=>{const x=p(q.id);return `<div class="qrow"><a href="#/product/${x.id}" class="sw" style="background-image:url(${img(x.sw)})"></a><div><span class="num">${x.code}</span><h4>${x.n}</h4><select data-qs="${x.id}" style="border:1px solid var(--line);padding:4px 8px;margin-top:4px;background:#fff;font-size:13px">${x.size.map(s=>`<option ${q.size==s?'selected':''}>${s}</option>`).join('')}</select></div><label class="qq" style="font-size:12px;color:var(--mu)">متراژ (م²)<input data-qm="${x.id}" value="${q.m}" inputmode="decimal" placeholder="مثلاً ۸۰"></label><button class="x" data-rq="${x.id}" aria-label="حذف">×</button></div>`}).join('')}</div>
+<form class="box side" id="qf" novalidate><h3 style="font-size:18px;font-weight:700;margin-bottom:16px">اطلاعات تماس</h3><div class="fld"><label>نام و نام خانوادگی</label><input name="name"><span class="em">نام را وارد کنید</span></div><div class="fld"><label>موبایل</label><input name="tel" inputmode="numeric" placeholder="09123456789"><span class="em">شماره ۱۱ رقمی معتبر</span></div><div class="fld"><label>شهر</label><select name="city"><option value="">انتخاب کنید</option>${[...new Set(DL.map(d=>d.c))].map(c=>`<option>${c}</option>`).join('')}</select><span class="em">شهر را انتخاب کنید</span></div><div class="fld"><label>نوع خریدار</label><select name="type"><option>مصرف‌کننده</option><option>معمار / طراح</option><option>پیمانکار / سازنده</option><option>فروشگاه</option></select></div><div class="fld"><label>توضیحات</label><textarea name="note" rows="3" placeholder="مثلاً زمان تحویل یا نیاز به نمونه"></textarea></div><button class="btn" style="width:100%;justify-content:center">ارسال درخواست استعلام</button></form></div></section>`};
+R['sent']=(q,code)=>`<section class="wrap"><div class="done"><div class="ok">${CHECK}</div><span class="num">REQUEST ${code||''}</span><h1 style="font-size:clamp(30px,4vw,46px);margin:10px 0">درخواست شما ثبت شد</h1><p style="color:var(--mu)">کارشناس فروش نزدیک‌ترین نمایندگی تا ۲۴ ساعت آینده با شما تماس می‌گیرد. خلاصه درخواست پیامک شد.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap"><a class="btn" href="#/catalog">ادامه مرور کاتالوگ</a><a class="btn ghost" href="#/dealers">نمایندگی‌ها</a></div></div></section>`;
+
+R['dealers']=()=>head('نمایندگی‌ها و نمایشگاه‌ها','نزدیک‌ترین نمایشگاه را پیدا کنید و نمونه‌ها را از نزدیک ببینید.','نمایندگی‌ها')+`<section class="wrap"><div class="dl"><div class="dlist"><div class="s"><select id="dc"><option value="">همه شهرها</option>${[...new Set(DL.map(d=>d.c))].map(c=>`<option>${c}</option>`).join('')}</select></div><div id="dls"></div></div><div class="dmap" id="dmap"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 12 L38 14 L46 22 L60 20 L78 18 L90 26 L88 44 L80 58 L78 74 L66 86 L50 88 L34 80 L24 64 L14 46 L10 28 Z" fill="#e2dbcf" stroke="#cfc6b6" stroke-width=".4"/><path d="M38 14 Q48 24 60 20" fill="none" stroke="#c9d5d8" stroke-width="1.2"/><path d="M34 80 Q50 92 66 86" fill="none" stroke="#c9d5d8" stroke-width="1.2"/></svg><div id="pins"></div></div></div></section>`;
+function dlBind(){let cur=0;const r=()=>{const c=$('#dc').value,list=DL.map((d,i)=>[d,i]).filter(([d])=>!c||d.c==c);if(!list.some(([,i])=>i==cur))cur=list[0][1];
+ $('#dls').innerHTML=list.map(([d,i])=>`<div class="di ${i==cur?'on':''}" data-i="${i}"><b>${d.n}</b><small>${d.c} · ${d.a}</small><small dir="ltr" style="text-align:right">${d.t}</small></div>`).join('');
+ $('#pins').innerHTML=list.map(([d,i])=>`<div class="mp ${i==cur?'on':''}" data-i="${i}" style="right:${100-d.x}%;top:${d.y}%"><span>${d.n}</span><i></i></div>`).join('')};
+ $('#dc').onchange=r;$('.dl').onclick=e=>{const t=e.target.closest('[data-i]');if(t){cur=+t.dataset.i;r()}};r()}
+
+R['catalogue-pdf']=()=>head('کاتالوگ ۱۴۰۵','نسخه آنلاین کاتالوگ؛ با دکمه زیر نسخه PDF را ذخیره یا چاپ کنید.','کاتالوگ PDF',`<button class="btn" id="pdf" style="margin-top:10px">دانلود PDF ${ARR}</button>`)+`<section class="wrap">${COLS.map(c=>`<div style="background:var(--paper);border:1px solid var(--line);padding:30px;margin-bottom:24px;break-inside:avoid"><div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px;gap:10px;flex-wrap:wrap"><h2 style="font-size:28px">کالکشن <b>${c.n}</b></h2><span class="num">MARMO · ${c.id.toUpperCase()}</span></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));background:none;border:0;gap:14px">${PR.filter(x=>x.c==c.id).map(x=>`<div style="border:1px solid var(--line);padding:12px"><div style="aspect-ratio:1/1;background:url(${img(x.sw)}) center/cover"></div><span class="num" style="margin-top:8px">${x.code}</span><b style="display:block">${x.n}</b><small style="color:var(--mu)">${x.fin} · ${x.size.join(' / ')}</small></div>`).join('')}</div></div>`).join('')}</section>`;
+
+R['search']=q=>head('جستجو','نام طرح، کد محصول، رنگ یا کالکشن.')+`<section class="wrap"><form class="srch" id="sf"><input id="si" placeholder="مثلاً کالاکاتا، MS-303، مات…" value="${q||''}"><button aria-label="جستجو"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form><div id="sr"></div></section>`;
+function doSearch(q){q=(q||'').trim();const box=$('#sr');if(!q){box.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px">${['کالاکاتا','اونیکس','مات','۱۲۰×۲۴۰','MC-101'].map(t=>`<button class="btn ghost sm" data-sq="${t}">${t}</button>`).join('')}</div>`;return}
+ const k=q.toLowerCase(),hl=s=>String(s).replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');
+ const r=[...PR.filter(x=>[x.n,x.code,x.fin,x.col,cl(x.c).n,...x.size,...x.app].join(' ').toLowerCase().includes(k)).map(x=>({k:'محصول · '+x.code,n:x.n,d:'کالکشن '+cl(x.c).n+' · '+x.fin+' · '+x.size.join(' / '),s:x.sw,h:'#/product/'+x.id})),...COLS.filter(c=>(c.n+c.d).includes(q)).map(c=>({k:'کالکشن',n:'کالکشن '+c.n,d:c.d,s:c.img,h:'#/catalog?col='+c.id})),...PJ.filter(j=>(j.n+j.c+j.t).includes(q)).map(j=>({k:'پروژه',n:j.n,d:j.c+' · '+j.t,s:j.img,h:'#/projects'}))];
+ box.innerHTML=r.length?`<p style="color:var(--mu);margin-top:22px">${fa(r.length)} نتیجه برای «${q}»</p><div class="res">${r.map(x=>`<div class="ri"><a class="sw" href="${x.h}" style="background-image:url(${img(x.s)})"></a><a href="${x.h}"><small>${x.k}</small><b>${hl(x.n)}</b><span style="font-size:13px;color:var(--mu)">${hl(x.d)}</span></a><a class="btn ghost sm" href="${x.h}">مشاهده</a></div>`).join('')}</div>`:`<div style="margin-top:30px">${empty('نتیجه‌ای پیدا نشد',`برای «${q}» طرحی نداریم. کد محصول یا نام کالکشن را امتحان کنید.`,'#/catalog','مرور کاتالوگ')}</div>`}
+
+R['about']=()=>head('درباره مارمو','سه دهه تولید کاشی با بافت سنگ طبیعی.')+`<section class="wrap"><div class="ab"><img src="${img('6587859')}" alt="" class="rv" loading="lazy"><div class="rv"><span class="num">SINCE 1995</span><h2 style="font-size:clamp(28px,3.4vw,44px);margin:12px 0 18px">ما سنگ را <b>تکثیر نمی‌کنیم</b>، ترجمه‌اش می‌کنیم</h2><p style="color:#4a4640">مارمو در ۱۳۷۴ با یک خط تولید کاشی دیواری در یزد شروع شد. امروز با اسکن سه‌بعدی سنگ‌های معادن ایران و چاپ دیجیتال با وضوح بالا، اسلب‌های پرسلانی تولید می‌کنیم که رگه‌ها و عمق سنگ طبیعی را دارند، بدون ضعف‌های آن: لک‌پذیری، جذب آب و تفاوت رنگ بین بچ‌ها.</p><p style="color:#4a4640;margin-top:12px">همه محصولات استاندارد ملی ایران و گواهی CE دارند و در آزمایشگاه کارخانه از نظر سایش، ضدلغزش و جذب آب کنترل می‌شوند.</p></div></div>
+<div class="tl2">${[['۱۳۷۴','تأسیس در یزد'],['۱۳۸۸','اولین صادرات به عراق و ترکیه'],['۱۴۰۰','خط تولید اسلب ۱۲۰×۲۴۰'],['۱۴۰۵','۱۴ کشور و ۸۵۰ پروژه']].map(t=>`<div><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div></section>`;
+
+R['contact']=()=>head('تماس با ما','برای استعلام پروژه‌ای، نمونه رایگان یا همکاری.')+`<section class="wrap"><div class="two"><form class="box" id="ctf" novalidate><div class="g2"><div class="fld"><label>نام</label><input name="name"><span class="em">نام را وارد کنید</span></div><div class="fld"><label>موبایل یا ایمیل</label><input name="c"><span class="em">راه ارتباطی را وارد کنید</span></div></div><div class="fld"><label>موضوع</label><select name="s"><option>استعلام پروژه</option><option>درخواست نمونه رایگان</option><option>اخذ نمایندگی</option><option>صادرات</option><option>خدمات پس از فروش</option></select></div><div class="fld"><label>پیام</label><textarea name="m" rows="5"></textarea><span class="em">پیام را بنویسید</span></div><button class="btn">ارسال پیام ${ARR}</button></form>
+<div class="box side"><span class="num">HEAD OFFICE</span><h3 style="font-size:20px;font-weight:700;margin:8px 0 16px">دفتر فروش تهران</h3><table class="spec" style="margin:0"><tr><td>نشانی</td><td>ولیعصر، بالاتر از پارک ساعی، پلاک ۲۲۰۰</td></tr><tr><td>تلفن</td><td dir="ltr" style="text-align:right">۰۲۱-۸۸۷۷۶۶۵۵</td></tr><tr><td>صادرات</td><td>export@marmo.example</td></tr><tr><td>ساعات</td><td>شنبه تا پنجشنبه ۹ تا ۱۸</td></tr></table><a class="btn ghost" href="#/dealers" style="margin-top:20px">نمایندگی‌های سراسر کشور ${ARR}</a></div></div></section>`;
+
+R['404']=()=>`<section class="nf wrap"><div><div class="n"><span>4</span><span class="br"></span><span>4</span></div><h1 style="font-size:clamp(26px,3vw,38px)">این کاشی <b>سر جایش نیست</b></h1><p style="color:var(--mu);margin:8px 0 26px">صفحه‌ای که دنبالش بودید وجود ندارد یا جابه‌جا شده است.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#/">بازگشت به خانه</a><a class="btn ghost" href="#/catalog">کاتالوگ</a></div></div></section>`;
+
+/* ---------- router ---------- */
+let hT;
+function route(){
+ const h=location.hash.replace(/^#\/?/,''),[path,qs]=h.split('?'),[name,id]=path.split('/');
+ clearInterval(hT);$('#app').innerHTML=(R[name]||R['404'])(new URLSearchParams(qs||'').get('q')||'',id&&decodeURIComponent(id));
+ $$('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+name));
+ ['dr','sh'].forEach(i=>$('#'+i).classList.remove('on'));window.scrollTo(0,0);
+ document.title=(name?(($('h1')?.textContent||'')+' | '):'')+'مارمو | کاتالوگ کاشی، سرامیک و سنگ';
+ bind(name,qs||'',id);sync()}
+function bind(name,qs,id){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+ if(name==''){homeBind()}
+ if(name=='catalog')catBind(qs);
+ if(name=='product'&&p(id))prodBind(id);
+ if(name=='projects'){pjRender('همه');$('#pf').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#pf button').forEach(x=>x.classList.toggle('on',x==b));pjRender(b.dataset.t)}}
+ if(name=='compare'&&$('#cmpclr'))$('#cmpclr').onclick=()=>{cmp=[];sync();route()};
+ if(name=='quote'&&quote.length){
+  $$('[data-qm]').forEach(i=>i.oninput=()=>{quote.find(q=>q.id==i.dataset.qm).m=i.value;ls.set('mm_quote',quote)});
+  $$('[data-qs]').forEach(s=>s.onchange=()=>{quote.find(q=>q.id==s.dataset.qs).size=s.value;ls.set('mm_quote',quote)});
+  $('#qf').onsubmit=e=>{e.preventDefault();const f=e.target;let ok=true;const ck=(el,c)=>{el.parentNode.classList.toggle('err',!c);if(!c)ok=false};ck(f.name,f.name.value.trim());ck(f.tel,/^09\d{9}$/.test(en(f.tel.value)));ck(f.city,f.city.value);if(!ok)return toast('لطفاً فیلدهای مشخص‌شده را کامل کنید');quote=[];sync();location.hash='#/sent/Q-'+Math.floor(10000+Math.random()*89999)}}
+ if(name=='dealers')dlBind();
+ if(name=='catalogue-pdf')$('#pdf').onclick=()=>{toast('در پنجره چاپ، «ذخیره به‌صورت PDF» را انتخاب کنید');setTimeout(()=>print(),500)};
+ if(name=='search'){doSearch(new URLSearchParams(qs).get('q'));$('#sf').onsubmit=e=>{e.preventDefault();doSearch($('#si').value)};$('#sr').onclick=e=>{const b=e.target.closest('[data-sq]');if(b){$('#si').value=b.dataset.sq;doSearch(b.dataset.sq)}}}
+ if(name=='contact'){const f=$('#ctf');f.onsubmit=e=>{e.preventDefault();let ok=true;[f.name,f.c,f.m].forEach(el=>{const c=el.value.trim();el.parentNode.classList.toggle('err',!c);if(!c)ok=false});if(ok){f.reset();toast('پیام شما ارسال شد')}}}
+}
+function homeBind(){
+ const ims=$$('#him img'),caps=[['mc-101','حمام مستر — کالاکاتا وایت ۱۲۰×۲۴۰'],['ms-302','لابی — تراورتن روشن ۶۰×۱۲۰'],['ms-303','آشپزخانه — ترازو سالت ۶۰×۶۰']];let i=0;
+ const show=k=>{i=k;ims.forEach((m,j)=>m.classList.toggle('on',j==k));$$('.hdots button').forEach((b,j)=>b.classList.toggle('on',j==k));const x=p(caps[k][0]);$('#hcap').href='#/product/'+x.id;$('#hcap').innerHTML=`<span class="sw" style="background-image:url(${img(x.sw)})"></span><span><small>${caps[k][1].split('—')[0]}</small><b>${x.n} · <span style="font-weight:400;color:var(--mu)">${x.code}</span></b></span><span style="margin-right:auto">${ARR}</span>`};
+ $('.hdots').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.h);clearInterval(hT);hT=setInterval(()=>show((i+1)%3),6000)}};show(0);hT=setInterval(()=>show((i+1)%3),6000);
+ let sc=0,sel=0;const draw=()=>{const s=HS[sc];$('#scene').innerHTML=`<img src="${img(s.s)}" alt="">`+s.pts.map((t,k)=>`<button class="hs ${k==sel?'on':''}" data-k="${k}" style="right:${100-t.x}%;top:${t.y}%" aria-label="${t.l}">${fa(k+1)}</button>`).join('');
+  $('#lcards').innerHTML=s.pts.map((t,k)=>{const x=p(t.id);return `<div class="lcard ${k==sel?'on':''}" data-k="${k}"><div class="sw" style="background-image:url(${img(x.sw)})"></div><div><span class="t">${fa(k+1)} — ${t.l}</span><h4>${x.n}</h4><p>${x.code} · ${x.fin} · ${x.size[0]}</p><div class="acts"><a href="#/product/${x.id}">مشخصات ${ARR}</a><button class="lk" data-q="${x.id}" data-lbl></button></div></div></div>`}).join('');sync()};
+ $('#ltabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sc=+b.dataset.s;sel=0;$$('#ltabs button').forEach(x=>x.classList.toggle('on',x==b));draw()};
+ $('#scene').onclick=e=>{const b=e.target.closest('.hs');if(b){sel=+b.dataset.k;draw()}};
+ $('#lcards').onclick=e=>{if(e.target.closest('a,[data-q]'))return;const c=e.target.closest('.lcard');if(c){sel=+c.dataset.k;draw()}};draw()}
+document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){e.preventDefault();toggleQ(q.dataset.q);return}
+ const rq=e.target.closest('[data-rq]');if(rq){toggleQ(rq.dataset.rq);route();return}
+ const rc=e.target.closest('[data-rmc]');if(rc){toggleC(rc.dataset.rmc,false);route();return}});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-cmp]');if(c)toggleC(c.dataset.cmp,c.checked)});
+$('#cmc').onclick=()=>{cmp=[];sync()};
+$('#bg').onclick=()=>{$('#dr').classList.add('on');$('#sh').classList.add('on')};
+$('#sh').onclick=()=>{['dr','sh'].forEach(i=>$('#'+i).classList.remove('on'));$('#fl')?.classList.remove('on')};
+$('#nlf').onsubmit=e=>{e.preventDefault();e.target.reset();toast('عضو خبرنامه معماران شدید')};
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

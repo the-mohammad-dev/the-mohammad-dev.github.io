@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کلینیک تخصصی آوا | نوبت‌دهی آنلاین</title>
+<style>
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Regular.ttf);font-weight:300 400}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-SemiBold.ttf);font-weight:500 600}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Bold.ttf);font-weight:700}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-ExtraBold.ttf);font-weight:800}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Black.ttf);font-weight:900}
+:root{--bg:#f4f8fb;--w:#fff;--navy:#0d2b45;--ink:#1d2f3f;--mu:#6b7d8c;--teal:#0e9f8e;--teal2:#0b8578;--mint:#e2f4f1;--sky:#e8f1f8;--line:#e1e9ef;--warn:#e8833a;--r:20px;--sh:0 18px 40px -22px #0d2b4540}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:V,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:15px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1220px,100% - 40px);margin-inline:auto}
+h1,h2,h3,h4{color:var(--navy);line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 24px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn-t{background:var(--teal);color:#fff;box-shadow:0 10px 22px -12px var(--teal)}
+.btn-t:hover{background:var(--teal2)}
+.btn-n{background:var(--navy);color:#fff}
+.btn-n:hover{background:#163d5f}
+.btn-o{background:var(--w);color:var(--navy);border:1.5px solid var(--line)}
+.btn-o:hover{border-color:var(--teal);color:var(--teal)}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:11px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--mint);color:var(--teal2);font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:99px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px #0e9f8e33;animation:bl 1.6s infinite}
+@keyframes bl{50%{box-shadow:0 0 0 6px #0e9f8e10}}
+.sec{padding:90px 0}
+.sh{text-align:center;max-width:620px;margin:0 auto 44px}
+.sh h2{font-size:clamp(26px,3vw,38px);font-weight:800;margin:10px 0 8px}
+.sh p{color:var(--mu)}
+.card{background:var(--w);border-radius:var(--r);border:1px solid var(--line)}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--mint);color:var(--teal);display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px}
+/* header */
+.emg{background:var(--navy);color:#c9d8e6;font-size:13px}
+.emg .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:12px}
+.emg b{color:#fff}
+.emg .r{display:flex;gap:18px}
+header.top{position:sticky;top:0;z-index:50;background:#ffffffee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--navy)}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--teal);position:relative}
+.logo i:before,.logo i:after{content:"";position:absolute;background:#fff;border-radius:2px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.logo i:before{width:18px;height:6px}.logo i:after{width:6px;height:18px}
+.logo small{display:block;font-size:10.5px;font-weight:500;color:var(--mu);margin-top:-5px}
+.menu{display:flex;gap:2px}
+.menu a{padding:8px 13px;border-radius:10px;font-weight:600;font-size:14.5px;color:#3c5266}
+.menu a:hover,.menu a.on{color:var(--teal);background:var(--mint)}
+.tools{display:flex;gap:8px;align-items:center}
+.ico{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--w);display:grid;place-items:center;cursor:pointer;position:relative}
+.ico:hover{border-color:var(--teal);color:var(--teal)}
+.ico svg{width:19px;height:19px}
+.ico .cnt{position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;border-radius:99px;background:var(--warn);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.cnt:empty{display:none}
+.burger{display:none}
+/* hero */
+.hero{padding:46px 0 0;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#0e9f8e1f 1.2px,transparent 1.5px);background-size:26px 26px;mask:linear-gradient(90deg,transparent,#000 60%);-webkit-mask:linear-gradient(90deg,transparent,#000 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:end;position:relative}
+.hero .tx{padding-bottom:110px}
+.hero h1{font-size:clamp(32px,4.4vw,56px);font-weight:900;margin:16px 0 14px;letter-spacing:-.5px}
+.hero h1 span{color:var(--teal)}
+.hero p.l{color:var(--mu);font-size:16.5px;max-width:500px}
+.hero .cta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.avs{display:flex}
+.avs img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-left:-10px;object-position:50% 15%}
+.trust small{font-size:13px;color:var(--mu)}
+.trust b{color:var(--navy)}
+.hph{position:relative;height:560px}
+.hph .doc{position:absolute;inset:0 30px 0 0;border-radius:200px 200px 0 0;overflow:hidden;background:linear-gradient(180deg,var(--sky),#d6e9f3)}
+.hph .doc img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.wid{position:absolute;background:var(--w);border-radius:18px;box-shadow:0 24px 50px -20px #0d2b4566;padding:14px 16px;font-size:13px}
+.wid.w1{right:-10px;bottom:120px;width:250px}
+.wid.w1 .slots{display:flex;gap:6px;margin-top:8px}
+.wid.w1 .slots span{flex:1;text-align:center;background:var(--mint);color:var(--teal2);font-weight:800;border-radius:9px;padding:4px 0;font-size:12.5px}
+.wid.w2{left:0;top:80px;display:flex;gap:10px;align-items:center}
+.wid.w3{left:30px;bottom:40px;display:flex;gap:10px;align-items:center}
+.wid b{color:var(--navy);display:block;font-size:14px}
+.wid small{color:var(--mu)}
+/* finder */
+.finder{position:relative;z-index:3;margin-top:-56px}
+.fbox{background:var(--w);border-radius:24px;box-shadow:0 30px 60px -30px #0d2b4560;padding:18px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;border:1px solid var(--line)}
+.fbox label{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:14px;padding:9px 14px;font-size:12px;color:var(--mu);font-weight:600}
+.fbox select,.fbox input{border:0;background:transparent;outline:0;font-size:14.5px;font-weight:700;color:var(--navy);width:100%}
+.fbox .btn{height:100%;padding-inline:30px}
+/* specialties */
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sp{padding:22px;display:flex;flex-direction:column;gap:10px;transition:.25s;position:relative;overflow:hidden}
+.sp:hover{border-color:var(--teal);transform:translateY(-4px);box-shadow:var(--sh)}
+.sp h3{font-size:17px}
+.sp p{font-size:13.5px;color:var(--mu);flex:1}
+.sp .m{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mu);border-top:1px dashed var(--line);padding-top:10px}
+.sp .m b{color:var(--teal)}
+/* doctors */
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dc{overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.dc:hover{box-shadow:var(--sh);transform:translateY(-4px)}
+.dc .ph{height:270px;background:var(--sky);position:relative;overflow:hidden}
+.dc .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:.6s}
+.dc:hover .ph img{transform:scale(1.04)}
+.dc .av{position:absolute;bottom:12px;right:12px;background:#fffffff0;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--teal2);display:flex;gap:6px;align-items:center}
+.dc .av i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.dc .av.off{color:var(--warn)}.dc .av.off i{background:var(--warn)}
+.dc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.dc h3{font-size:17.5px}
+.dc .sp2{color:var(--teal);font-size:13.5px;font-weight:700}
+.dc .meta{display:flex;gap:14px;font-size:12.5px;color:var(--mu);margin:8px 0 14px;flex-wrap:wrap}
+.dc .ft{display:flex;gap:8px;margin-top:auto}
+.dc .ft .btn{flex:1}
+/* guide */
+.guide{display:grid;grid-template-columns:1fr 1.15fr;gap:0;overflow:hidden}
+.body{background:linear-gradient(160deg,var(--sky),var(--mint));padding:30px;position:relative;display:grid;place-items:center;min-height:460px}
+.body svg{height:400px;width:auto}
+.body .zone{fill:#ffffff;stroke:#9cc3d6;stroke-width:1.5;cursor:pointer;transition:.2s}
+.body .zone:hover{fill:#d4f0eb}
+.body .zone.on{fill:var(--teal);stroke:var(--teal2)}
+.gpan{padding:36px}
+.gpan h3{font-size:22px;font-weight:800;margin:8px 0 6px}
+.syms{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.syms button{border:1.5px solid var(--line);background:var(--w);border-radius:99px;padding:7px 14px;font-size:13.5px;cursor:pointer;transition:.2s}
+.syms button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.gres{background:var(--bg);border-radius:16px;padding:16px;margin-top:8px;min-height:130px}
+.gres .rec{display:flex;gap:12px;align-items:center}
+.gres .dl{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.gres .dl a{display:flex;align-items:center;gap:8px;background:var(--w);border-radius:12px;padding:6px 10px 6px 6px;font-size:13px;font-weight:700;border:1px solid var(--line)}
+.gres .dl img{width:32px;height:32px;border-radius:9px;object-fit:cover;object-position:50% 15%}
+.note{font-size:12px;color:var(--mu);margin-top:10px;display:flex;gap:6px}
+/* insurance */
+.ins{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.ins span{background:var(--w);border:1px solid var(--line);border-radius:14px;padding:12px 20px;font-weight:700;color:#3c5266;font-size:14px}
+/* steps */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.how div{padding:22px;position:relative}
+.how div:before{counter-increment:s;content:"0" counter(s);position:absolute;top:18px;left:20px;font-size:30px;font-weight:900;color:var(--sky)}
+.how h4{font-size:16px;margin:12px 0 4px}
+.how p{font-size:13.5px;color:var(--mu)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv2{padding:24px}
+.rv2 .st{color:#f2b33d;letter-spacing:2px}
+.rv2 p{margin:10px 0 16px;color:#3c5266;font-size:14.5px}
+.rv2 .who{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);border-top:1px solid var(--line);padding-top:12px}
+.rv2 .who b{color:var(--navy)}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--w);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;padding:17px 0;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:22px;color:var(--teal);line-height:1}
+.faq details[open] summary:after{content:"−"}
+.faq p{padding:0 0 18px;color:var(--mu);font-size:14px}
+/* cta */
+.cta2{background:var(--navy);border-radius:28px;padding:50px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden;color:#c9d8e6}
+.cta2:after{content:"";position:absolute;width:300px;height:300px;left:-60px;bottom:-140px;background:radial-gradient(circle,#0e9f8e55,transparent 70%)}
+.cta2 h2{color:#fff;font-size:clamp(24px,3vw,34px)}
+.cta2 .ph{display:flex;gap:14px;justify-content:flex-end;flex-wrap:wrap;position:relative;z-index:1}
+/* footer */
+footer{background:#081c2e;color:#9fb3c5;padding:70px 0 26px;margin-top:90px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer li{list-style:none;margin:7px 0;font-size:14px}
+footer a:hover{color:#fff}
+footer .logo{color:#fff}
+.copy{border-top:1px solid #ffffff1a;margin-top:40px;padding-top:20px;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* inner */
+.ph1{background:linear-gradient(180deg,#fff,var(--bg));padding:46px 0 36px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ph1 h1{font-size:clamp(28px,3.6vw,44px);font-weight:900}
+.ph1 p{color:var(--mu);margin-top:4px;max-width:640px}
+.crumb{font-size:13px;color:var(--mu);margin-bottom:6px}
+.crumb a{color:var(--teal)}
+.two{display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:start}
+.side{position:sticky;top:96px}
+.box{padding:26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{border:1.5px solid var(--line);background:var(--w);border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:13.5px}
+.tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+/* doctor profile */
+.prof{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:start}
+.prof .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--sky)}
+.prof .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.facts div{background:var(--bg);border-radius:14px;padding:12px;text-align:center;font-size:12px;color:var(--mu)}
+.facts b{display:block;font-size:19px;color:var(--navy)}
+.sched{width:100%;border-collapse:collapse;font-size:14px}
+.sched td{padding:10px 0;border-bottom:1px solid var(--line)}
+.sched td:last-child{text-align:left;font-weight:700;color:var(--navy)}
+.sched .off{color:var(--mu);font-weight:400}
+/* booking */
+.stp{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.stp span{flex:1;min-width:0;text-align:center;font-size:12.5px;font-weight:700;color:var(--mu);padding-bottom:8px;border-bottom:3px solid var(--line)}
+.stp span.on{color:var(--teal);border-color:var(--teal)}
+.stp span.ok{color:var(--navy);border-color:var(--navy)}
+.dpick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dpk{display:flex;gap:12px;align-items:center;padding:10px;border:1.5px solid var(--line);border-radius:16px;background:var(--w);cursor:pointer;text-align:right;width:100%;transition:.2s}
+.dpk:hover{border-color:#9ad8cf}
+.dpk.on{border-color:var(--teal);background:#f3fbfa;box-shadow:0 0 0 3px #0e9f8e1c}
+.dpk img{width:56px;height:56px;border-radius:14px;object-fit:cover;object-position:50% 12%;flex:none}
+.dpk b{display:block;color:var(--navy);font-size:14.5px}
+.dpk small{color:var(--mu);font-size:12.5px}
+.week{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.week .dd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;flex:1}
+.wk{border:0;background:var(--bg);width:36px;height:36px;border-radius:10px;cursor:pointer;flex:none;font-size:18px}
+.wk:disabled{opacity:.3;cursor:default}
+.dy{border:1.5px solid var(--line);background:var(--w);border-radius:14px;padding:8px 2px;cursor:pointer;text-align:center;line-height:1.5}
+.dy small{display:block;font-size:11px;color:var(--mu)}
+.dy b{font-size:17px;color:var(--navy)}
+.dy em{display:block;font-style:normal;font-size:10.5px;color:var(--teal);font-weight:700}
+.dy.on{background:var(--navy);border-color:var(--navy)}
+.dy.on b,.dy.on small,.dy.on em{color:#fff}
+.dy:disabled{opacity:.4;cursor:not-allowed;background:var(--bg)}
+.dy:disabled em{color:var(--mu)}
+.half{margin-top:14px}
+.half h5{font-size:13px;color:var(--mu);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.tms{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.tm{border:1.5px solid var(--line);background:var(--w);border-radius:11px;padding:8px 0;cursor:pointer;font-weight:700;font-size:13.5px;direction:ltr}
+.tm:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
+.tm.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tm:disabled{background:var(--bg);color:#b5c3cf;text-decoration:line-through;cursor:not-allowed}
+.vt{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:16px}
+.vt button{flex:1;border:0;background:transparent;border-radius:11px;padding:9px;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--mu)}
+.vt button.on{background:var(--w);color:var(--navy);box-shadow:0 4px 12px -6px #0d2b4540}
+.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.line span:first-child{color:var(--mu)}
+.line b{color:var(--navy);text-align:left}
+.tot{display:flex;justify-content:space-between;margin-top:14px;font-weight:800;color:var(--navy);font-size:16px}
+.nb{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld label{font-size:13px;font-weight:700;color:var(--navy)}
+.fld input,.fld select,.fld textarea{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--w);outline:0;width:100%}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0e9f8e1c}
+.fld .em{display:none;font-size:12px;color:#d0453a}
+.fld.err input,.fld.err select{border-color:#d0453a}
+.fld.err .em{display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+/* ticket */
+.tk{max-width:600px;margin:0 auto;overflow:hidden}
+.tk .hd{background:var(--teal);color:#e6fbf7;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.tk .hd h2{color:#fff;font-size:22px}
+.tk .no{background:#ffffff22;border-radius:14px;padding:8px 14px;text-align:center;font-size:12px}
+.tk .no b{display:block;font-size:24px;color:#fff;line-height:1.2}
+.tk .bd{padding:24px 28px}
+.qr{width:96px;height:96px;background:conic-gradient(from 90deg,#0d2b45 25%,#fff 0 50%,#0d2b45 0 75%,#fff 0) 0 0/16px 16px;border:6px solid #fff;outline:1px solid var(--line);border-radius:8px;flex:none}
+/* list rows */
+.row{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--w);margin-bottom:10px}
+.row .dt{background:var(--mint);color:var(--teal2);border-radius:12px;padding:6px 12px;text-align:center;min-width:70px;font-size:11.5px;font-weight:700}
+.row .dt b{display:block;font-size:20px;line-height:1.2}
+.row .in{flex:1;min-width:0}
+.row .in b{color:var(--navy)}
+.row .in p{font-size:13px;color:var(--mu)}
+.tag{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--mint);color:var(--teal2);white-space:nowrap}
+.tag.o{background:#fdeee2;color:var(--warn)}
+.empty{text-align:center;padding:50px 20px}
+.empty .e{width:76px;height:76px;border-radius:24px;background:var(--mint);display:grid;place-items:center;margin:0 auto 16px;color:var(--teal)}
+.empty h3{font-size:20px}
+.empty p{color:var(--mu);margin:6px 0 18px}
+.otp{display:flex;gap:10px;justify-content:center;direction:ltr;margin:16px 0}
+.otp input{width:52px;height:58px;text-align:center;font-size:22px;font-weight:800;border:1.5px solid var(--line);border-radius:14px;outline:0}
+.otp input:focus{border-color:var(--teal)}
+/* articles */
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ar{overflow:hidden;transition:.25s}
+.ar:hover{box-shadow:var(--sh)}
+.ar img{width:100%;height:200px;object-fit:cover}
+.ar .bd{padding:18px}
+.ar h3{font-size:16.5px;margin:6px 0}
+.ar p{font-size:13.5px;color:var(--mu)}
+.post{max-width:760px;margin:0 auto}
+.post img{width:100%;height:380px;object-fit:cover;border-radius:24px;margin-bottom:26px}
+.post p{margin-bottom:16px;color:#2f4357;font-size:16px}
+.post h2{font-size:22px;margin:24px 0 10px}
+.srch{display:flex;background:var(--w);border:1.5px solid var(--line);border-radius:16px;padding:6px;max-width:640px}
+.srch input{flex:1;min-width:0;border:0;outline:0;padding:0 14px;background:transparent}
+mark{background:#c9eee8;color:inherit;border-radius:4px;padding:0 2px}
+.ri{display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--w);border:1px solid var(--line);margin-top:10px}
+.ri img{width:60px;height:60px;border-radius:14px;object-fit:cover;object-position:50% 15%}
+.ri small{color:var(--teal);font-weight:700;font-size:12px}
+.ri b{display:block;color:var(--navy)}
+.instab{width:100%;border-collapse:collapse;font-size:14px;background:var(--w);border-radius:16px;overflow:hidden}
+.instab th,.instab td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line)}
+.instab th{background:var(--navy);color:#fff;font-weight:600}
+.instab tr:last-child td{border:0}
+.nf{text-align:center;padding:60px 0}
+.nf .n{font-size:clamp(90px,16vw,170px);font-weight:900;color:var(--navy);line-height:1;direction:ltr;display:flex;justify-content:center;align-items:center;gap:8px}
+.nf .n i{width:.62em;height:.62em;border-radius:.16em;background:var(--teal);position:relative;display:inline-block}
+.nf .n i:before,.nf .n i:after{content:"";position:absolute;background:#fff;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:3px}
+.nf .n i:before{width:60%;height:18%}.nf .n i:after{width:18%;height:60%}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,160%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:14px;z-index:200;transition:.35s;font-size:14px;width:max-content;max-width:90vw}
+.toast.on{transform:translate(-50%,0)}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(320px,86vw);background:#fff;z-index:120;transform:translateX(105%);transition:.35s;padding:24px;display:flex;flex-direction:column;gap:4px}
+.drawer.on{transform:none}
+.drawer a{padding:12px 14px;border-radius:12px;font-weight:700}
+.drawer a:hover{background:var(--mint)}
+.shade{position:fixed;inset:0;background:#0d2b4555;z-index:110;display:none}
+.shade.on{display:block}
+.rv{opacity:0;transform:translateY(22px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:1040px){
+ .menu{display:none}.burger{display:grid}
+ .hero .wrap,.guide,.cta2,.prof,.two{grid-template-columns:1fr}
+ .hero .tx{padding-bottom:30px}
+ .hph{height:480px;max-width:520px;width:100%;margin:0 auto}
+ .finder{margin-top:0;padding-top:20px}
+ .fbox{grid-template-columns:1fr 1fr}
+ .fbox .btn{grid-column:1/-1;padding:14px}
+ .specs{grid-template-columns:repeat(2,1fr)}
+ .docs,.arts,.revs{grid-template-columns:repeat(2,1fr)}
+ .how{grid-template-columns:repeat(2,1fr)}
+ .fg{grid-template-columns:1fr 1fr}
+ .side{position:static}
+ .cta2 .ph{justify-content:flex-start}
+ .prof .ph{max-width:340px}
+}
+@media(max-width:700px){
+ body{font-size:14.5px}
+ .wrap{width:calc(100% - 32px)}
+ .emg .r span:first-child{display:none}
+ .emg{font-size:12px}
+ .nav{height:64px}
+ .nav .btn{display:none}
+ .sec{padding:64px 0}
+ .hph{height:400px}
+ .hph .doc{inset:0 10px 0 10px}
+ .wid.w1{right:0;bottom:70px;width:210px}
+ .wid.w2{top:30px;left:0}
+ .wid.w3{display:none}
+ .fbox{grid-template-columns:1fr;padding:12px}
+ .specs{grid-template-columns:1fr 1fr;gap:10px}
+ .sp{padding:16px}
+ .sp p{display:none}
+ .docs,.arts,.revs,.how{grid-template-columns:1fr}
+ .body{min-height:320px}.body svg{height:280px}
+ .gpan{padding:22px}
+ .cta2{padding:28px 22px}
+ .fg{grid-template-columns:1fr;gap:26px}
+ .facts{grid-template-columns:1fr 1fr}
+ .dpick{grid-template-columns:1fr}
+ .tms{grid-template-columns:repeat(4,1fr)}
+ .week .dd{gap:4px}
+ .dy b{font-size:15px}
+ .dy em{font-size:9.5px}
+ .wk{width:28px}
+ .g2{grid-template-columns:1fr}
+ .box{padding:18px}
+ .tk .hd,.tk .bd{padding:20px}
+ .tk .hd{flex-wrap:wrap}
+ .row{flex-wrap:wrap}
+ .post img{height:240px}
+ .instab{font-size:12.5px}.instab th,.instab td{padding:10px 8px}
+}
+</style>
+</head>
+<body>
+<div class="emg"><div class="wrap"><span>اورژانس دندانپزشکی و پزشک عمومی تا ساعت ۲۲ · <b dir="ltr">۰۲۱-۴۴۰۰۵۵۶۶</b></span><span class="r"><span>شنبه تا پنجشنبه ۸ تا ۲۲</span><a href="#/insurance">بیمه‌های طرف قرارداد</a></span></div></div>
+<header class="top"><div class="wrap nav">
+ <a href="#/" class="logo"><i></i><span>کلینیک آوا<small>تخصصی و فوق‌تخصصی</small></span></a>
+ <nav class="menu"><a href="#/specialties">تخصص‌ها</a><a href="#/doctors">پزشکان</a><a href="#/guide">راهنمای انتخاب پزشک</a><a href="#/insurance">بیمه و تعرفه</a><a href="#/articles">مجله سلامت</a><a href="#/contact">تماس</a></nav>
+ <div class="tools">
+  <a class="ico" href="#/search" aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  <a class="ico" href="#/account" aria-label="پرونده من"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="cnt" id="ca"></span></a>
+  <a class="btn btn-t" href="#/book">نوبت‌دهی آنلاین</a>
+  <button class="ico burger" id="bg" aria-label="منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+ </div>
+</div></header>
+<div class="shade" id="sh"></div>
+<aside class="drawer" id="dr"><a href="#/" class="logo" style="margin-bottom:12px"><i></i><span>کلینیک آوا</span></a><a href="#/">خانه</a><a href="#/book">نوبت‌دهی آنلاین</a><a href="#/specialties">تخصص‌ها</a><a href="#/doctors">پزشکان</a><a href="#/guide">راهنمای انتخاب پزشک</a><a href="#/insurance">بیمه و تعرفه</a><a href="#/articles">مجله سلامت</a><a href="#/account">پرونده من</a><a href="#/about">درباره ما</a><a href="#/contact">تماس</a></aside>
+<main id="app"></main>
+<footer><div class="wrap">
+ <div class="fg">
+  <div><a href="#/" class="logo"><i></i><span>کلینیک آوا</span></a><p style="margin-top:14px;font-size:14px;max-width:320px">کلینیک تخصصی با ۹ تخصص، ۱۸ پزشک و پرونده الکترونیک سلامت. دارای مجوز وزارت بهداشت به شماره ۱۲۳۴۵/پ.</p></div>
+  <div><h4>خدمات</h4><ul><li><a href="#/book">نوبت‌دهی آنلاین</a></li><li><a href="#/guide">راهنمای انتخاب پزشک</a></li><li><a href="#/account">جواب آزمایش و نسخه</a></li><li><a href="#/insurance">بیمه و تعرفه</a></li></ul></div>
+  <div><h4>کلینیک</h4><ul><li><a href="#/about">درباره ما</a></li><li><a href="#/doctors">پزشکان</a></li><li><a href="#/articles">مجله سلامت</a></li><li><a href="#/contact">تماس و مسیر</a></li></ul></div>
+  <div><h4>نشانی</h4><p style="font-size:14px">تهران، شهرک غرب، بلوار دادمان، ساختمان پزشکان آوا، طبقات ۲ تا ۴</p><p style="font-size:14px;margin-top:8px" dir="ltr">۰۲۱-۴۴۰۰۵۵۶۶</p></div>
+ </div>
+ <div class="copy"><span>© ۱۴۰۵ کلینیک آوا — نمونه طراحی</span><span><a href="clinic-admin.html" target="_blank" style="text-decoration:underline">ورود کارکنان</a> · عکس‌ها: Pexels (لایسنس آزاد)</span></div>
+</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const en=s=>String(s).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+const money=n=>fa(n.toLocaleString('en-US'))+' تومان';
+const C='clinic-files/',im=f=>C+f+'.jpg';
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const I={
+ tooth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 2.5 6.5s1.5-5 4.5-5 3 5 4.5 5 2-3.5 2.5-6.5c.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>',
+ skin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="9" r="5"/><path d="M5 21c1-4 3.5-6 7-6s6 2 7 6M10 8h.01M14 8h.01M10 11c1 1 3 1 4 0"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-8-4.5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.5 12 20 12 20z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg>',
+ kid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="7" r="3.5"/><path d="M6 21v-3a6 6 0 0 1 12 0v3M9 13l-3-2m9 2 3-2"/></svg>',
+ bone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 3a3 3 0 0 0-2.8 4L7 14.2A3 3 0 1 0 9.8 18 3 3 0 1 0 14.2 14L17 7.8A3 3 0 1 0 17 3z"/></svg>',
+ apple:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 7c-2-2-7-1.5-7 4 0 5 3.5 10 7 8 3.5 2 7-3 7-8 0-5.5-5-6-7-4zM12 7c0-2 1-4 3-4"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zm6 0a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></svg>',
+ steth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5L20 7"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>',
+ sun:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>',
+ moon:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 15A8 8 0 1 1 9 4a7 7 0 0 0 11 11z"/></svg>',
+ video:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>'};
+const SP=[{id:'dent',n:'دندانپزشکی',ic:'tooth',d:'ایمپلنت، ارتودنسی، عصب‌کشی و زیبایی لبخند',img:'7422520'},{id:'derm',n:'پوست، مو و زیبایی',ic:'skin',d:'آکنه، لک، ریزش مو، لیزر و جوانسازی',img:'14267573'},{id:'card',n:'قلب و عروق',ic:'heart',d:'نوار قلب، اکو، تست ورزش و فشار خون',img:'7789616'},{id:'ped',n:'کودکان و نوزادان',ic:'kid',d:'چکاپ رشد، واکسن و بیماری‌های کودکان',img:'6129107'},{id:'orth',n:'ارتوپدی و فیزیوتراپی',ic:'bone',d:'زانو، کمر، شانه و آسیب‌های ورزشی',img:'5619462'},{id:'nut',n:'تغذیه و رژیم',ic:'apple',d:'کاهش وزن، دیابت و رژیم‌های درمانی',img:'7578798'},{id:'eye',n:'چشم‌پزشکی',ic:'eye',d:'معاینه، عینک، تنبلی چشم و لیزیک',img:'7580254'},{id:'int',n:'داخلی و عمومی',ic:'steth',d:'چکاپ کامل، دیابت، تیروئید و گوارش',img:'6129444'}];
+const DR=[
+ {id:'rahimi',n:'دکتر آرش رحیمی',s:'dent',t:'متخصص پروتزهای دندانی و ایمپلنت',img:'28516280',nz:'۱۲۴۵۶۷',y:14,rt:4.9,rv:412,fee:450000,days:[0,1,3,6],online:false},
+ {id:'kazemi',n:'دکتر مریم کاظمی',s:'derm',t:'متخصص پوست، مو و زیبایی',img:'32254667',nz:'۱۵۸۹۰۲',y:11,rt:4.8,rv:356,fee:520000,days:[0,2,4],online:true},
+ {id:'saberi',n:'دکتر کامران صابری',s:'card',t:'فوق‌تخصص قلب و عروق، اکوکاردیوگرافی',img:'6129497',nz:'۹۸۷۶۵',y:24,rt:4.9,rv:520,fee:680000,days:[1,3,6],online:true},
+ {id:'nouri',n:'دکتر لیلا نوری',s:'ped',t:'متخصص کودکان و نوزادان',img:'8459997',nz:'۱۱۲۳۴۵',y:19,rt:5.0,rv:603,fee:480000,days:[0,1,2,3,4],online:true},
+ {id:'ahmadi',n:'دکتر سینا احمدی',s:'orth',t:'جراح و متخصص ارتوپدی، طب ورزشی',img:'6129500',nz:'۱۴۴۵۶۷',y:12,rt:4.7,rv:288,fee:600000,days:[2,4,6],online:false},
+ {id:'farahani',n:'دکتر نیلوفر فراهانی',s:'nut',t:'متخصص تغذیه و رژیم درمانی',img:'7904457',nz:'۱۶۷۸۹۰',y:9,rt:4.8,rv:241,fee:400000,days:[0,3,4],online:true},
+ {id:'tehrani',n:'دکتر امید تهرانی',s:'eye',t:'متخصص چشم و جراح قرنیه',img:'27298085',nz:'۱۰۹۸۷۶',y:16,rt:4.8,rv:330,fee:550000,days:[1,2,6],online:false},
+ {id:'jafari',n:'دکتر رضا جعفری',s:'int',t:'متخصص داخلی، دیابت و غدد',img:'32160037',nz:'۱۳۳۳۴۴',y:10,rt:4.7,rv:198,fee:500000,days:[0,1,2,3,4,6],online:true}];
+const INS=[['آزاد',0],['تأمین اجتماعی',.7],['سلامت',.7],['نیروهای مسلح',.7],['تکمیلی دی',.9],['تکمیلی ایران',.9]];
+const ART=[{id:'a1',t:'۵ نشانه که باید زودتر به متخصص قلب سر بزنید',c:'card',img:'7789616',r:6,b:['تپش قلب ناگهانی، تنگی نفس هنگام فعالیت سبک، درد قفسه سینه که به بازو یا فک کشیده می‌شود، تورم پاها و سرگیجه‌های مکرر از نشانه‌هایی هستند که نباید نادیده گرفته شوند.','اگر سابقه خانوادگی بیماری قلبی، دیابت یا فشار خون دارید، انجام چکاپ سالانه شامل نوار قلب و آزمایش چربی خون توصیه می‌شود.']},{id:'a2',t:'ایمپلنت یا بریج؛ کدام برای شما مناسب‌تر است؟',c:'dent',img:'7422520',r:5,b:['ایمپلنت جایگزین ریشه دندان است و به دندان‌های کناری آسیبی نمی‌زند، اما به استخوان کافی و زمان ترمیم نیاز دارد.','بریج سریع‌تر است ولی دو دندان سالم کناری باید تراش بخورند. انتخاب نهایی پس از عکس رادیوگرافی و معاینه انجام می‌شود.']},{id:'a3',t:'برنامه واکسیناسیون کودکان تا ۶ سالگی',c:'ped',img:'6129107',r:4,b:['واکسن‌های بدو تولد، ۲، ۴، ۶، ۱۲ و ۱۸ ماهگی و ۶ سالگی در برنامه کشوری قرار دارند.','در کلینیک آوا علاوه بر واکسن‌های کشوری، واکسن‌های تکمیلی مانند روتاویروس و آنفلوآنزا نیز تزریق می‌شود.']},{id:'a4',t:'روتین ساده پوست برای پاییز و زمستان',c:'derm',img:'14267573',r:4,b:['شستشوی ملایم، مرطوب‌کننده مناسب نوع پوست و ضدآفتاب حتی در روزهای ابری سه پایه اصلی مراقبت پوست هستند.','در صورت خشکی شدید یا قرمزی، پیش از استفاده از محصولات لایه‌بردار با متخصص پوست مشورت کنید.']}];
+const GUIDE={head:{n:'سر و صورت',s:[['سردرد مکرر','int'],['دندان‌درد','dent'],['تاری دید','eye'],['جوش و لک صورت','derm'],['ریزش مو','derm'],['درد فک','dent']]},chest:{n:'قفسه سینه',s:[['تپش قلب','card'],['درد قفسه سینه','card'],['تنگی نفس','card'],['فشار خون بالا','card'],['سرفه طولانی','int']]},belly:{n:'شکم',s:[['دل‌درد و نفخ','int'],['اضافه وزن','nut'],['قند خون بالا','int'],['رژیم بارداری','nut']]},limbs:{n:'دست و پا',s:[['زانو درد','orth'],['درد شانه','orth'],['آسیب ورزشی','orth'],['خارش پوست','derm']]},back:{n:'کمر و ستون فقرات',s:[['کمردرد','orth'],['گردن درد','orth'],['دیسک','orth']]},kid:{n:'کودک',s:[['تب کودک','ped'],['واکسن','ped'],['چکاپ رشد','ped'],['دندان شیری','dent']]}};
+let appts=ls.get('av_appts',[]),user=ls.get('av_user',null);
+const ST={pending:['در انتظار تأیید','o'],confirmed:['تأیید شده',''],arrived:['پذیرش شد',''],done:['ویزیت انجام شد',''],cancelled:['لغو شده','o'],noshow:['غیبت','o']};
+const regUser=u=>{const l=ls.get('av_users',[]);const o=l.find(x=>x.tel==u.tel);if(o){o.last=Date.now();if(u.name&&u.name!='بیمار گرامی')o.name=u.name}else l.unshift({name:u.name,tel:u.tel,t:Date.now(),last:Date.now()});ls.set('av_users',l)};
+const smsLog=(to,ev,text)=>{const cfg=ls.get('av_smscfg',{});if(cfg[ev]===false)return;const l=ls.get('av_sms',[]);l.unshift({t:Date.now(),to,ev,text,ok:Math.random()>.06});ls.set('av_sms',l.slice(0,300))};
+const sp=id=>SP.find(x=>x.id==id),dr=id=>DR.find(x=>x.id==id);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2300)};
+const syncA=()=>{$('#ca').textContent=user&&appts.filter(a=>a.tel==user.tel).length?fa(appts.filter(a=>a.tel==user.tel).length):''};
+const DN=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+const jsDayToSat=d=>(d+1)%7; // Sat=0
+const pd=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric'}).format(d),pm=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long'}).format(d);
+const dfull=d=>DN[d.getDay()]+' '+pd(d)+' '+pm(d);
+const works=(doc,d)=>d.getDay()!=5&&doc.days.includes(jsDayToSat(d.getDay()));
+const AM=['08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00'],PMT=['16:00','16:30','17:00','17:30','18:00','18:30','19:00','19:30'];
+const taken=(doc,d,t)=>{const k=(d.getDate()*13+t.charCodeAt(1)*7+t.charCodeAt(3)*3+doc.id.length*5)%5;return k<2||appts.some(a=>a.doc==doc.id&&a.day==d.toDateString()&&a.time==t&&a.status!='cancelled')};
+const freeCount=(doc,d)=>works(doc,d)?[...AM,...PMT].filter(t=>!taken(doc,d,t)).length:0;
+const nextFree=doc=>{for(let i=0;i<21;i++){const d=new Date();d.setDate(d.getDate()+i);if(freeCount(doc,d)){const t=[...AM,...PMT].find(t=>!taken(doc,d,t));return{d,t,i}}}};
+const nf=doc=>{const n=nextFree(doc);return n?(n.i==0?'امروز':n.i==1?'فردا':DN[n.d.getDay()]+' '+pd(n.d))+' · '+fa(n.t):'—'};
+const docCard=d=>{const n=nextFree(d);return `<div class="card dc rv"><a class="ph" href="#/doctor/${d.id}"><img src="${im(d.img)}" alt="${d.n}" loading="lazy"><span class="av ${n&&n.i<2?'':'off'}"><i></i>اولین نوبت: ${nf(d)}</span></a><div class="bd"><a href="#/doctor/${d.id}"><h3>${d.n}</h3></a><span class="sp2">${sp(d.s).n}</span><div class="meta"><span>★ ${fa(d.rt)} (${fa(d.rv)} نظر)</span><span>${fa(d.y)} سال سابقه</span>${d.online?'<span style="color:var(--teal)">● ویزیت آنلاین</span>':''}</div><div class="ft"><a class="btn btn-t sm" href="#/book/${d.id}">دریافت نوبت</a><a class="btn btn-o sm" href="#/doctor/${d.id}">پروفایل</a></div></div></div>`};
+const head=(t,s,c)=>`<section class="ph1"><div class="wrap"><div class="crumb"><a href="#/">خانه</a> / ${c||t}</div><h1>${t}</h1>${s?`<p>${s}</p>`:''}</div></section>`;
+const empty=(h,p,a,l)=>`<div class="empty"><div class="e">${I.cal}</div><h3>${h}</h3><p>${p}</p><a class="btn btn-t" href="${a}">${l}</a></div>`;
+
+const R={};
+R['']=()=>`
+<section class="hero"><div class="wrap">
+ <div class="tx rv"><span class="pill"><i></i>${fa(DR.filter(d=>freeCount(d,new Date())).length)} پزشک امروز نوبت خالی دارند</span>
+ <h1>سلامت شما،<br>با <span>نوبت دقیق</span> و بدون انتظار</h1>
+ <p class="l">۸ تخصص و ۱۸ پزشک در یک ساختمان؛ نوبت آنلاین با ساعت دقیق، پرونده الکترونیک، جواب آزمایش در پنل و پوشش بیمه‌های پایه و تکمیلی.</p>
+ <div class="cta"><a class="btn btn-t" href="#/book">رزرو نوبت آنلاین</a><a class="btn btn-o" href="#/guide">نمی‌دونم پیش کدوم دکتر برم</a></div>
+ <div class="trust"><div class="avs">${DR.slice(0,4).map(d=>`<img src="${im(d.img)}" alt="">`).join('')}</div><small><b>+۴۸٬۰۰۰ بیمار</b> در سال گذشته<br>رضایت ۴.۸ از ۵</small></div></div>
+ <div class="hph rv"><div class="doc"><img src="${im('28516280')}" alt="پزشک کلینیک آوا"></div>
+  <div class="wid w1"><b>دکتر آرش رحیمی</b><small>دندانپزشکی · نزدیک‌ترین نوبت‌ها</small><div class="slots" id="hsl"></div></div>
+  <div class="wid w2"><span class="ic">${I.check}</span><div><b>پذیرش بدون صف</b><small>سر ساعت نوبت</small></div></div>
+  <div class="wid w3"><span class="ic" style="background:#fdeee2;color:var(--warn)">${I.video}</span><div><b>ویزیت آنلاین</b><small>از خانه، با تصویر</small></div></div></div>
+</div></section>
+<section class="finder"><div class="wrap"><form class="fbox" id="ff"><label>تخصص<select name="s"><option value="">همه تخصص‌ها</option>${SP.map(s=>`<option value="${s.id}">${s.n}</option>`).join('')}</select></label><label>پزشک<select name="d"><option value="">فرقی نمی‌کند</option>${DR.map(d=>`<option value="${d.id}">${d.n}</option>`).join('')}</select></label><label>نوع ویزیت<select name="v"><option value="in">حضوری در کلینیک</option><option value="on">آنلاین (تصویری)</option></select></label><button class="btn btn-n">جستجوی نوبت</button></form></div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><span class="pill">تخصص‌ها</span><h2>هر چیزی که خانواده‌تان لازم دارد</h2><p>از چکاپ ساده تا درمان تخصصی؛ پرونده همه اعضای خانواده در یک جا.</p></div>
+ <div class="specs">${SP.map(s=>`<a class="card sp rv" href="#/specialty/${s.id}"><span class="ic">${I[s.ic]}</span><h3>${s.n}</h3><p>${s.d}</p><div class="m"><span>${fa(DR.filter(d=>d.s==s.id).length)} پزشک</span><b>مشاهده ←</b></div></a>`).join('')}</div></div></section>
+<section class="wrap"><div class="card guide rv"><div class="body" id="body"></div><div class="gpan" id="gpan"></div></div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><span class="pill">پزشکان</span><h2>پزشکانی که وقت می‌گذارند</h2><p>نزدیک‌ترین نوبت خالی هر پزشک به‌صورت زنده نمایش داده می‌شود.</p></div><div class="docs">${DR.slice(0,6).map(docCard).join('')}</div><div style="text-align:center;margin-top:28px"><a class="btn btn-o" href="#/doctors">همه ${fa(DR.length)} پزشک</a></div></div></section>
+<section class="wrap"><div class="how">${[['انتخاب پزشک','بر اساس تخصص، علائم یا نام پزشک'],['انتخاب ساعت','روز و ساعت دقیق از نوبت‌های خالی'],['تأیید پیامکی','کد پیگیری و یادآوری ۲۴ ساعت قبل'],['پذیرش بدون صف','سر ساعت؛ نسخه و جواب در پنل']].map((h,i)=>`<div class="card rv"><span class="ic">${[I.steth,I.cal,I.check,I.heart][i]}</span><h4>${h[0]}</h4><p>${h[1]}</p></div>`).join('')}</div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><span class="pill">بیمه‌ها</span><h2>طرف قرارداد با بیمه‌های پایه و تکمیلی</h2></div><div class="ins rv">${INS.slice(1).map(i=>`<span>${i[0]}</span>`).join('')}<span>آتیه‌سازان</span><span>البرز</span></div><p style="text-align:center;margin-top:16px"><a href="#/insurance" style="color:var(--teal);font-weight:700">سهم پرداختی خود را حساب کنید ←</a></p></div></section>
+<section class="wrap"><div class="sh rv"><span class="pill">نظر بیماران</span><h2>تجربه بیماران آوا</h2></div><div class="revs">${[['نوبت ساعت ۱۰ داشتم و ساعت ۱۰:۰۵ داخل مطب بودم. دکتر نوری با حوصله همه سؤال‌هام درباره بچه رو جواب داد.','سمیرا ک.','کودکان'],['جواب آزمایش رو همون روز توی پنل دیدم و دکتر جعفری آنلاین تفسیرش کرد. دیگه لازم نبود دوباره برم.','محمد ر.','داخلی'],['ایمپلنت‌هام رو اینجا کاشتم. همه مراحل و هزینه از اول شفاف گفته شد و قسط‌بندی هم داشتن.','پروین الف.','دندانپزشکی']].map(r=>`<div class="card rv2 rv"><div class="st">★★★★★</div><p>${r[0]}</p><div class="who"><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><span class="pill">سؤالات رایج</span><h2>قبل از مراجعه بدانید</h2></div><div class="faq">${[['چطور نوبتم را لغو یا جابه‌جا کنم؟','از بخش «پرونده من» تا ۶ ساعت قبل از نوبت می‌توانید بدون هزینه لغو کنید یا زمان دیگری بگیرید.'],['ویزیت آنلاین چطور انجام می‌شود؟','۱۰ دقیقه قبل از نوبت لینک تماس تصویری پیامک می‌شود. نسخه الکترونیک در پایان ویزیت در پنل شما ثبت می‌شود.'],['هزینه ویزیت را کجا پرداخت کنم؟','هنگام پذیرش در کلینیک؛ برای ویزیت آنلاین پرداخت پیش از نوبت از درگاه انجام می‌شود. سهم بیمه همان‌جا کسر می‌شود.'],['برای اولین مراجعه چه همراه داشته باشم؟','کارت ملی، دفترچه یا کد ملی بیمه، و جواب آزمایش‌ها یا عکس‌های قبلی در صورت وجود.']].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></section>
+<section class="wrap"><div class="cta2 rv"><div><h2>یک نوبت، بدون تلفن و بدون صف</h2><p style="margin-top:8px">کمتر از یک دقیقه طول می‌کشد. پیامک تأیید و یادآوری برایتان ارسال می‌شود.</p></div><div class="ph"><a class="btn btn-t" href="#/book">رزرو نوبت آنلاین</a><a class="btn btn-o" href="tel:02144005566" style="background:transparent;color:#fff;border-color:#ffffff40">تماس با پذیرش</a></div></div></section>`;
+
+function guideBind(){
+ const zones={head:'<ellipse class="zone" data-z="head" cx="100" cy="38" rx="24" ry="28"/>',back:'<rect class="zone" data-z="back" x="91" y="64" width="18" height="12" rx="4"/>',chest:'<path class="zone" data-z="chest" d="M64 94 Q68 78 100 76 Q132 78 136 94 L132 150 L68 150 Z"/>',belly:'<path class="zone" data-z="belly" d="M68 154 L132 154 L128 204 Q100 214 72 204 Z"/>',limbs:'<path class="zone" data-z="limbs" d="M60 94 Q50 100 47 128 L37 194 Q38 204 47 202 L58 142 L64 114 Z M140 94 Q150 100 153 128 L163 194 Q162 204 153 202 L142 142 L136 114 Z M72 210 Q86 218 98 216 L96 300 L92 358 Q84 366 76 358 L74 300 Z M128 210 Q114 218 102 216 L104 300 L108 358 Q116 366 124 358 L126 300 Z"/>'};
+ let z='chest',sel=0;
+ const draw=()=>{$('#body').innerHTML=`<svg viewBox="0 0 200 380">${Object.values(zones).join('')}<circle cx="166" cy="34" r="24" class="zone ${z=='kid'?'on':''}" data-z="kid"/><text x="166" y="39" text-anchor="middle" font-size="13" fill="${z=='kid'?'#fff':'#0d2b45'}" style="pointer-events:none;font-family:V">کودک</text></svg>`;$$('#body .zone').forEach(e=>e.classList.toggle('on',e.dataset.z==z));
+  const g=GUIDE[z],s=g.s[sel],spc=sp(s[1]),ds=DR.filter(d=>d.s==s[1]);
+  $('#gpan').innerHTML=`<span class="pill">راهنمای انتخاب پزشک</span><h3>کجای بدن ناراحتی دارد؟</h3><p style="color:var(--mu);font-size:14px">روی شکل بزنید یا یک ناحیه را انتخاب کنید: <b style="color:var(--navy)">${g.n}</b></p><div class="tabs" style="margin:14px 0 0">${Object.entries(GUIDE).map(([k,v])=>`<button class="${k==z?'on':''}" data-gz="${k}">${v.n}</button>`).join('')}</div><div class="syms">${g.s.map((x,i)=>`<button class="${i==sel?'on':''}" data-gs="${i}">${x[0]}</button>`).join('')}</div><div class="gres"><div class="rec"><span class="ic">${I[spc.ic]}</span><div><small style="color:var(--mu)">برای «${s[0]}» پیشنهاد ما:</small><b style="display:block;color:var(--navy);font-size:16px">${spc.n}</b></div></div><div class="dl">${ds.map(d=>`<a href="#/book/${d.id}"><img src="${im(d.img)}" alt="">${d.n} <small style="color:var(--teal);font-weight:600">· ${nf(d)}</small></a>`).join('')}</div></div><p class="note">ⓘ این راهنما جایگزین تشخیص پزشک نیست. در موارد اورژانسی با ۱۱۵ تماس بگیرید.</p>`};
+ const wrap=$('.guide');wrap.onclick=e=>{const a=e.target.closest('[data-z]'),b=e.target.closest('[data-gz]'),c=e.target.closest('[data-gs]');if(a||b){z=(a||b).dataset[a?'z':'gz'];sel=0;draw()}else if(c){sel=+c.dataset.gs;draw()}};draw()}
+
+R['specialties']=()=>head('تخصص‌ها','۸ بخش تخصصی با پزشکان ثابت و تجهیزات کامل.')+`<section class="wrap"><div class="specs">${SP.map(s=>`<a class="card sp rv" href="#/specialty/${s.id}"><span class="ic">${I[s.ic]}</span><h3>${s.n}</h3><p style="display:block">${s.d}</p><div class="m"><span>${fa(DR.filter(d=>d.s==s.id).length)} پزشک</span><b>مشاهده ←</b></div></a>`).join('')}</div></section>`;
+R['specialty']=(q,id)=>{const s=sp(id);if(!s)return R['404']();const ds=DR.filter(d=>d.s==id);return head(s.n,s.d,`<a href="#/specialties">تخصص‌ها</a> / ${s.n}`)+`<section class="wrap"><div class="two"><div><img src="${im(s.img)}" alt="" style="width:100%;height:340px;object-fit:cover;border-radius:24px"><div class="card box" style="margin-top:20px"><h3 style="font-size:19px;margin-bottom:10px">خدمات این بخش</h3><div class="syms" style="margin:0">${s.d.split('،').map(x=>`<button>${x.trim()}</button>`).join('')}<button>مشاوره پیش از درمان</button><button>پیگیری آنلاین</button></div></div><h3 style="font-size:20px;margin:30px 0 16px">پزشکان ${s.n}</h3><div class="docs" style="grid-template-columns:repeat(2,1fr)">${ds.map(docCard).join('')}</div></div><aside class="card box side"><h3 style="font-size:17px;margin-bottom:12px">اطلاعات بخش</h3><div class="line"><span>طبقه</span><b>${fa(2+SP.indexOf(s)%3)}</b></div><div class="line"><span>ساعات</span><b>۸ تا ۲۰</b></div><div class="line"><span>ویزیت از</span><b>${money(Math.min(...ds.map(d=>d.fee)))}</b></div><div class="line"><span>بیمه</span><b>پایه و تکمیلی</b></div><a class="btn btn-t" style="width:100%;margin-top:18px" href="#/book/${ds[0].id}">نوبت ${s.n}</a></aside></div></section>`};
+R['doctors']=()=>head('پزشکان کلینیک','بر اساس تخصص، ویزیت آنلاین یا نزدیک‌ترین نوبت فیلتر کنید.')+`<section class="wrap"><div class="tabs" id="dtab"><button class="on" data-f="">همه</button>${SP.map(s=>`<button data-f="${s.id}">${s.n}</button>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer"><input type="checkbox" id="onl" style="accent-color:var(--teal);width:17px;height:17px">فقط ویزیت آنلاین</label><select id="dso" style="border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff"><option value="">مرتب‌سازی: نزدیک‌ترین نوبت</option><option value="rt">بیشترین امتیاز</option><option value="y">بیشترین سابقه</option></select></div><div class="docs" id="dg"></div></section>`;
+function docsBind(){let f='';const r=()=>{let l=DR.filter(d=>(!f||d.s==f)&&(!$('#onl').checked||d.online));const so=$('#dso').value;l=[...l].sort(so=='rt'?(a,b)=>b.rt-a.rt:so=='y'?(a,b)=>b.y-a.y:(a,b)=>(nextFree(a)?.i??99)-(nextFree(b)?.i??99));$('#dg').innerHTML=l.length?l.map(docCard).join(''):`<div class="card" style="grid-column:1/-1">${empty('پزشکی با این فیلتر نیست','فیلتر ویزیت آنلاین را بردارید.','#/doctors','همه پزشکان')}</div>`;$$('#dg .rv').forEach(e=>e.classList.add('in'))};
+ $('#dtab').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;$$('#dtab button').forEach(x=>x.classList.toggle('on',x==b));r()};$('#onl').onchange=r;$('#dso').onchange=r;r()}
+R['doctor']=(q,id)=>{const d=dr(id);if(!d)return R['404']();return `<section class="wrap" style="padding-top:36px"><div class="crumb"><a href="#/">خانه</a> / <a href="#/doctors">پزشکان</a> / ${d.n}</div><div class="two" style="margin-top:14px"><div class="card box"><div class="prof"><div class="ph"><img src="${im(d.img)}" alt="${d.n}"></div><div><span class="pill">${sp(d.s).n}</span><h1 style="font-size:clamp(24px,3vw,34px);margin:8px 0 2px">${d.n}</h1><p style="color:var(--mu)">${d.t}</p><p style="font-size:13px;color:var(--mu);margin-top:4px">شماره نظام پزشکی: ${d.nz}</p><div class="facts"><div><b>★ ${fa(d.rt)}</b>امتیاز</div><div><b>${fa(d.rv)}</b>نظر</div><div><b>${fa(d.y)}</b>سال سابقه</div><div><b>${d.online?'دارد':'ندارد'}</b>ویزیت آنلاین</div></div><p style="color:#3c5266">دانش‌آموخته دانشگاه علوم پزشکی تهران با ${fa(d.y)} سال سابقه بالینی. عضو انجمن تخصصی ${sp(d.s).n} ایران. تمرکز اصلی: ${sp(d.s).d}.</p></div></div>
+<h3 style="font-size:18px;margin:28px 0 10px">برنامه حضور</h3><table class="sched">${['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه'].map((n,i)=>`<tr><td>${n}</td><td class="${d.days.includes(i)?'':'off'}">${d.days.includes(i)?'۸:۳۰ تا ۱۲ · ۱۶ تا ۲۰':'حضور ندارند'}</td></tr>`).join('')}</table>
+<h3 style="font-size:18px;margin:28px 0 10px">نظرات بیماران</h3>${[['خیلی دقیق معاینه کردند و همه چیز رو توضیح دادند.','نرگس'],['سر وقت ویزیت شدم، برخورد عالی.','حامد']].map(r=>`<div class="row"><div class="in"><b>${r[1]}</b> <span style="color:#f2b33d">★★★★★</span><p>${r[0]}</p></div></div>`).join('')}</div>
+<aside class="card box side"><h3 style="font-size:17px">نزدیک‌ترین نوبت</h3><p style="font-size:22px;font-weight:900;color:var(--teal);margin:6px 0 12px">${nf(d)}</p><div class="line"><span>هزینه ویزیت</span><b>${money(d.fee)}</b></div><div class="line"><span>مدت ویزیت</span><b>۱۵ دقیقه</b></div><div class="line"><span>بیمه</span><b>پایه و تکمیلی</b></div><a class="btn btn-t" style="width:100%;margin-top:18px" href="#/book/${d.id}">دریافت نوبت</a></aside></div></section>`};
+
+/* booking */
+let B={};
+R['book']=(q,id)=>{B={step:id&&dr(id)?2:1,doc:id&&dr(id)?id:null,type:'in',wk:0,day:null,time:null,ins:0};return head('نوبت‌دهی آنلاین','پزشک، زمان و بیمه را انتخاب کنید؛ پیامک تأیید فوراً ارسال می‌شود.','نوبت‌دهی')+`<section class="wrap"><div class="two"><div class="card box" id="bk"></div><aside class="card box side" id="bs"></aside></div></section>`};
+function bk(){const d=B.doc&&dr(B.doc),s=B.step;let h=`<div class="stp">${['پزشک','زمان','اطلاعات بیمار'].map((n,i)=>`<span class="${i+1<s?'ok':i+1==s?'on':''}">${fa(i+1)}. ${n}</span>`).join('')}</div>`;
+ if(s==1)h+=`<h3 style="font-size:18px;margin-bottom:14px">پزشک خود را انتخاب کنید</h3><div class="tabs" id="bst"><button class="on" data-f="">همه</button>${SP.map(x=>`<button data-f="${x.id}">${x.n}</button>`).join('')}</div><div class="dpick" id="dpk">${DR.map(x=>`<button class="dpk ${B.doc==x.id?'on':''}" data-d="${x.id}" data-s="${x.s}"><img src="${im(x.img)}" alt=""><span><b>${x.n}</b><small>${sp(x.s).n} · نزدیک‌ترین: ${nf(x)}</small></span></button>`).join('')}</div>`;
+ if(s==2){const base=new Date();base.setDate(base.getDate()+B.wk*7);const days=[...Array(7)].map((_,i)=>{const x=new Date(base);x.setDate(base.getDate()+i);return x});
+  h+=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:16px"><img src="${im(d.img)}" style="width:52px;height:52px;border-radius:14px;object-fit:cover;object-position:50% 12%" alt=""><div><b style="color:var(--navy)">${d.n}</b><small style="display:block;color:var(--mu)">${sp(d.s).n}</small></div></div>`+
+  (d.online?`<div class="vt"><button class="${B.type=='in'?'on':''}" data-vt="in">حضوری در کلینیک</button><button class="${B.type=='on'?'on':''}" data-vt="on">${I.video} ویزیت آنلاین</button></div>`:'')+
+  `<div class="week"><button class="wk" data-wk="-1" ${B.wk<=0?'disabled':''} aria-label="هفته قبل">›</button><div class="dd">${days.map(x=>{const c=freeCount(d,x);return `<button class="dy ${B.day==x.toDateString()?'on':''}" data-day="${x.toDateString()}" ${c?'':'disabled'}><small>${B.wk==0&&x.toDateString()==new Date().toDateString()?'امروز':DN[x.getDay()].replace('شنبه','ش').replace('یک','۱').replace('دو','۲').replace('سه‌','۳').replace('چهار','۴').replace('پنج','۵')}</small><b>${pd(x)}</b><em>${c?fa(c)+' خالی':x.getDay()==5?'تعطیل':'ندارد'}</em></button>`}).join('')}</div><button class="wk" data-wk="1" ${B.wk>=2?'disabled':''} aria-label="هفته بعد">‹</button></div><p style="font-size:12.5px;color:var(--mu);text-align:center">${pm(days[0])} · هفته ${B.wk==0?'جاری':B.wk==1?'بعد':'دو هفته بعد'}</p>`;
+  if(B.day){const x=new Date(B.day);h+=[[I.sun+' صبح',AM],[I.moon+' عصر',PMT]].map(([t,l])=>`<div class="half"><h5>${t}</h5><div class="tms">${l.map(tt=>`<button class="tm ${B.time==tt?'on':''}" data-t="${tt}" ${taken(d,x,tt)?'disabled':''}>${fa(tt)}</button>`).join('')}</div></div>`).join('')}else h+=`<p style="text-align:center;color:var(--mu);padding:26px 0 6px">یک روز را انتخاب کنید.</p>`}
+ if(s==3)h+=`<h3 style="font-size:18px;margin-bottom:14px">اطلاعات بیمار</h3><form id="bf" novalidate><div class="g2"><div class="fld"><label>نام و نام خانوادگی بیمار</label><input name="name" value="${user?.name||''}"><span class="em">نام را وارد کنید</span></div><div class="fld"><label>کد ملی</label><input name="nid" inputmode="numeric" maxlength="10"><span class="em">کد ملی ۱۰ رقمی معتبر نیست</span></div><div class="fld"><label>موبایل</label><input name="tel" inputmode="numeric" placeholder="09123456789" value="${user?.tel||''}"><span class="em">شماره ۱۱ رقمی معتبر</span></div><div class="fld"><label>بیمه</label><select name="ins">${INS.map((x,i)=>`<option value="${i}" ${B.ins==i?'selected':''}>${x[0]}</option>`).join('')}</select></div></div><div class="fld"><label>شرح مختصر مشکل (اختیاری)</label><textarea name="note" rows="3"></textarea></div><label style="display:flex;gap:8px;font-size:13.5px;align-items:center"><input type="checkbox" name="first" style="accent-color:var(--teal)">اولین مراجعه به این پزشک است</label></form>`;
+ h+=`<div class="nb">${s>1?'<button class="btn btn-o" id="bb">مرحله قبل</button>':'<span></span>'}<button class="btn btn-t" id="bn">${s==3?'ثبت نهایی نوبت':'ادامه'}</button></div>`;
+ $('#bk').innerHTML=h;
+ const fee=d?d.fee:0,share=Math.round(fee*(1-INS[B.ins][1]));
+ $('#bs').innerHTML=`<h3 style="font-size:17px;margin-bottom:10px">خلاصه نوبت</h3><div class="line"><span>پزشک</span><b>${d?d.n:'—'}</b></div><div class="line"><span>نوع</span><b>${B.type=='on'?'آنلاین':'حضوری'}</b></div><div class="line"><span>زمان</span><b>${B.day?dfull(new Date(B.day)):'—'}${B.time?' · '+fa(B.time):''}</b></div><div class="line"><span>بیمه</span><b>${INS[B.ins][0]}</b></div><div class="line"><span>تعرفه ویزیت</span><b>${d?money(fee):'—'}</b></div><div class="tot"><span>سهم شما</span><span>${d?money(share):'—'}</span></div><p style="font-size:12px;color:var(--mu);margin-top:10px">پرداخت هنگام پذیرش · لغو رایگان تا ۶ ساعت قبل</p>`;
+ if(s==3)$('#bf').ins.onchange=e=>{B.ins=+e.target.value;bk()}}
+function bkClick(e){const t=e.target;
+ const f=t.closest('#bst button');if(f){$$('#bst button').forEach(x=>x.classList.toggle('on',x==f));$$('#dpk .dpk').forEach(x=>x.style.display=!f.dataset.f||x.dataset.s==f.dataset.f?'':'none');return}
+ const dp=t.closest('.dpk');if(dp){B.doc=dp.dataset.d;B.type='in';B.day=B.time=null;B.wk=0;bk();return}
+ const vt=t.closest('[data-vt]');if(vt){B.type=vt.dataset.vt;bk();return}
+ const wk=t.closest('[data-wk]');if(wk&&!wk.disabled){B.wk+= +wk.dataset.wk;B.day=B.time=null;bk();return}
+ const dy=t.closest('.dy');if(dy&&!dy.disabled){B.day=dy.dataset.day;B.time=null;bk();return}
+ const tm=t.closest('.tm');if(tm&&!tm.disabled){B.time=tm.dataset.t;bk();return}
+ if(t.closest('#bb')){if(B.step==3){const f=$('#bf');B.ins=+f.ins.value}B.step--;bk();return}
+ if(t.closest('#bn')){if(B.step==1&&!B.doc)return toast('لطفاً یک پزشک انتخاب کنید');if(B.step==2&&!(B.day&&B.time))return toast('روز و ساعت نوبت را انتخاب کنید');
+  if(B.step==3){const f=$('#bf');let ok=true;const ck=(el,c)=>{el.parentNode.classList.toggle('err',!c);if(!c)ok=false};const nid=en(f.nid.value),tel=en(f.tel.value);ck(f.name,f.name.value.trim());ck(f.nid,nidOk(nid));ck(f.tel,/^09\d{9}$/.test(tel));if(!ok)return;
+   const a={code:fa(Math.floor(100000+Math.random()*899999)),q:Math.floor(3+Math.random()*12),doc:B.doc,type:B.type,day:B.day,time:B.time,name:f.name.value.trim(),tel,ins:+f.ins.value,nid,note:f.note.value.trim(),first:f.first.checked,status:'pending',created:Date.now()};appts.push(a);smsLog(tel,'book',`${a.name} عزیز، نوبت شما نزد ${dr(a.doc).n} در ${dfull(new Date(a.day))} ساعت ${fa(a.time)} ثبت شد. کد پیگیری: ${a.code} — کلینیک آوا`);smsLog('منشی','staff',`نوبت جدید: ${a.name} — ${dr(a.doc).n} — ${dfull(new Date(a.day))} ${fa(a.time)}`);ls.set('av_appts',appts);if(!user){user={name:a.name,tel};ls.set('av_user',user)}regUser({name:a.name,tel});syncA();location.hash='#/booked/'+en(a.code);return}
+  B.step++;bk();scrollTo({top:$('#bk').offsetTop-100,behavior:'smooth'})}}
+const nidOk=c=>{if(!/^\d{10}$/.test(c)||/^(\d)\1{9}$/.test(c))return false;const s=[...c].slice(0,9).reduce((a,d,i)=>a+ +d*(10-i),0)%11,k=+c[9];return s<2?k==s:k==11-s};
+R['booked']=(q,code)=>{const a=appts.find(x=>en(x.code)==code);if(!a)return R['404']();const d=dr(a.doc),x=new Date(a.day);return `<section class="sec"><div class="wrap"><div class="card tk"><div class="hd"><div><h2>نوبت شما ثبت شد</h2><p>پیامک تأیید به ${fa(a.tel)} ارسال شد.</p></div><div class="no">نوبت شماره<b>${fa(a.q)}</b></div></div><div class="bd"><div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:220px"><div class="line"><span>پزشک</span><b>${d.n}</b></div><div class="line"><span>زمان</span><b>${dfull(x)} · ${fa(a.time)}</b></div><div class="line"><span>نوع</span><b>${a.type=='on'?'ویزیت آنلاین (لینک پیامک می‌شود)':'حضوری · طبقه '+fa(2+SP.findIndex(s=>s.id==d.s)%3)}</b></div><div class="line"><span>بیمار</span><b>${a.name}</b></div><div class="line"><span>کد پیگیری</span><b>${a.code}</b></div></div><div style="text-align:center"><div class="qr"></div><small style="color:var(--mu);font-size:11.5px">کد پذیرش سریع</small></div></div><p style="font-size:13px;color:var(--mu);margin-top:16px">لطفاً ۱۰ دقیقه زودتر با کارت ملی مراجعه کنید.</p><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn btn-t" href="#/account">مدیریت نوبت‌ها</a><button class="btn btn-o" id="cal">افزودن به تقویم</button></div></div></div></div></section>`};
+
+R['guide']=()=>head('راهنمای انتخاب پزشک','نمی‌دانید به کدام متخصص مراجعه کنید؟ ناحیه و علامت را انتخاب کنید.','راهنما')+`<section class="wrap"><div class="card guide"><div class="body" id="body"></div><div class="gpan" id="gpan"></div></div></section>`;
+R['insurance']=()=>head('بیمه و تعرفه','تعرفه ویزیت هر پزشک و سهم پرداختی شما با هر بیمه.','بیمه')+`<section class="wrap"><div class="two"><div class="card box"><h3 style="font-size:18px;margin-bottom:14px">محاسبه سهم پرداختی</h3><div class="g2"><div class="fld"><label>پزشک</label><select id="ipd">${DR.map(d=>`<option value="${d.id}">${d.n} — ${sp(d.s).n}</option>`).join('')}</select></div><div class="fld"><label>بیمه</label><select id="ipi">${INS.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px" id="ipr"></div>
+<h3 style="font-size:18px;margin:30px 0 12px">جدول پوشش</h3><div style="overflow-x:auto"><table class="instab"><tr><th>بیمه</th><th>نوع</th><th>سهم بیمه از ویزیت</th></tr>${INS.map(x=>`<tr><td>${x[0]}</td><td>${x[1]==0?'—':x[1]>.8?'تکمیلی':'پایه'}</td><td>${x[1]?fa(Math.round(x[1]*100))+'٪':'بدون پوشش'}</td></tr>`).join('')}</table></div></div><aside class="card box side"><h3 style="font-size:17px;margin-bottom:8px">مدارک لازم</h3><div class="line"><span>بیمه پایه</span><b>کد ملی</b></div><div class="line"><span>بیمه تکمیلی</span><b>معرفی‌نامه یا کارت</b></div><div class="line"><span>آزاد</span><b>کارت ملی</b></div><p style="font-size:13px;color:var(--mu);margin-top:14px">تعرفه‌ها بر اساس مصوبه سال ۱۴۰۵ وزارت بهداشت است.</p></aside></div></section>`;
+R['articles']=()=>head('مجله سلامت','مقالات کوتاه و کاربردی، نوشته پزشکان کلینیک.')+`<section class="wrap"><div class="arts">${ART.map(a=>`<a class="card ar rv" href="#/article/${a.id}"><img src="${im(a.img)}" alt="" loading="lazy"><div class="bd"><span class="pill">${sp(a.c).n}</span><h3>${a.t}</h3><p>${a.b[0].slice(0,90)}…</p><small style="color:var(--mu)">${fa(a.r)} دقیقه مطالعه</small></div></a>`).join('')}</div></section>`;
+R['article']=(q,id)=>{const a=ART.find(x=>x.id==id);if(!a)return R['404']();const d=DR.find(x=>x.s==a.c);return head(a.t,'',`<a href="#/articles">مجله</a> / ${sp(a.c).n}`)+`<section class="wrap"><article class="post"><img src="${im(a.img)}" alt=""><div style="display:flex;gap:10px;align-items:center;margin-bottom:20px"><img src="${im(d.img)}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 12%;margin:0" alt=""><div><b style="color:var(--navy)">${d.n}</b><small style="display:block;color:var(--mu)">${fa(a.r)} دقیقه مطالعه</small></div></div>${a.b.map((p,i)=>(i?'<h2>چه زمانی مراجعه کنیم؟</h2>':'')+`<p>${p}</p>`).join('')}<div class="cta2" style="margin-top:30px;padding:28px"><div><h2 style="font-size:22px">سؤالی دارید؟</h2><p>با ${d.n} نوبت بگیرید.</p></div><div class="ph"><a class="btn btn-t" href="#/book/${d.id}">دریافت نوبت</a></div></div></article></section>`};
+R['search']=q=>head('جستجو','پزشک، تخصص، علامت بیماری یا مقاله.')+`<section class="wrap"><form class="srch" id="sf"><input id="si" placeholder="مثلاً قلب، دکتر نوری، کمردرد…" value="${q||''}"><button class="btn btn-t">جستجو</button></form><div id="sr" style="max-width:760px"></div></section>`;
+function doSearch(q){q=(q||'').trim();const box=$('#sr');if(!q){box.innerHTML=`<div class="syms">${['دندان','پوست','کمردرد','کودک','دکتر کاظمی'].map(t=>`<button data-sq="${t}">${t}</button>`).join('')}</div>`;return}
+ const hl=s=>s.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g'),'<mark>$1</mark>');
+ const sym=Object.values(GUIDE).flatMap(g=>g.s).filter(s=>s[0].includes(q));
+ const r=[...DR.filter(d=>(d.n+d.t+sp(d.s).n).includes(q)).map(d=>({k:'پزشک',n:d.n,d:d.t,i:im(d.img),h:'#/doctor/'+d.id})),...SP.filter(s=>(s.n+s.d).includes(q)).map(s=>({k:'تخصص',n:s.n,d:s.d,i:im(s.img),h:'#/specialty/'+s.id})),...sym.map(s=>({k:'علامت → '+sp(s[1]).n,n:s[0],d:'پیشنهاد: مراجعه به '+sp(s[1]).n,i:im(sp(s[1]).img),h:'#/specialty/'+s[1]})),...ART.filter(a=>a.t.includes(q)).map(a=>({k:'مقاله',n:a.t,d:sp(a.c).n,i:im(a.img),h:'#/article/'+a.id}))];
+ box.innerHTML=r.length?`<p style="color:var(--mu);margin-top:18px">${fa(r.length)} نتیجه برای «${q}»</p>${r.map(x=>`<a class="ri" href="${x.h}"><img src="${x.i}" alt=""><div><small>${x.k}</small><b>${hl(x.n)}</b><span style="font-size:13px;color:var(--mu)">${hl(x.d)}</span></div></a>`).join('')}`:`<div class="card" style="margin-top:20px">${empty('نتیجه‌ای پیدا نشد',`برای «${q}» چیزی نداریم. از راهنمای انتخاب پزشک کمک بگیرید.`,'#/guide','راهنمای انتخاب پزشک')}</div>`}
+R['account']=()=>{if(!user)return head('پرونده من','ورود با شماره موبایل؛ نوبت‌ها، نسخه‌ها و جواب آزمایش‌ها.')+`<section class="wrap" style="max-width:480px"><div class="card box" id="lg"><form id="lf" novalidate><div class="fld"><label>شماره موبایل</label><input name="tel" inputmode="numeric" placeholder="09123456789"><span class="em">شماره ۱۱ رقمی معتبر وارد کنید</span></div><button class="btn btn-t" style="width:100%">دریافت کد ورود</button></form></div></section>`;
+ const my=appts.filter(a=>a.tel==user.tel);return head('سلام، '+user.name,'پرونده الکترونیک سلامت شما','پرونده من')+`<section class="wrap"><div class="two"><div><div class="tabs" id="atab"><button class="on" data-t="ap">نوبت‌ها (${fa(my.length)})</button><button data-t="rx">نسخه‌ها</button><button data-t="lab">جواب آزمایش</button></div><div id="apn"></div></div><aside class="card box side"><h3 style="font-size:17px;margin-bottom:8px">پروفایل</h3><div class="line"><span>نام</span><b>${user.name}</b></div><div class="line"><span>موبایل</span><b>${fa(user.tel)}</b></div><div class="line"><span>پرونده</span><b>AV-${fa(user.tel.slice(-5))}</b></div><a class="btn btn-t" href="#/book" style="width:100%;margin-top:16px">نوبت جدید</a><button class="btn btn-o" id="lo" style="width:100%;margin-top:8px">خروج</button></aside></div></section>`};
+function accPane(t){const my=appts.filter(a=>a.tel==user.tel);let h='';
+ if(t=='ap')h=my.length?my.map(a=>{const d=dr(a.doc),x=new Date(a.day);return `<div class="row"><div class="dt"><b>${pd(x)}</b>${pm(x)}</div><div class="in"><b>${d.n}</b> <span class="tag ${a.type=='on'?'o':''}">${a.type=='on'?'آنلاین':'حضوری'}</span><p>${DN[x.getDay()]} · ساعت ${fa(a.time)} · نوبت ${fa(a.q)} · کد ${a.code}</p></div><span class="tag ${(ST[a.status||'pending']||ST.pending)[1]}">${(ST[a.status||'pending']||ST.pending)[0]}</span>${['pending','confirmed'].includes(a.status||'pending')?`<button class="btn btn-o sm" data-cx="${a.code}">لغو نوبت</button>`:''}</div>`}).join(''):`<div class="card">${empty('نوبت فعالی ندارید','اولین نوبت خود را آنلاین بگیرید.','#/book','نوبت‌دهی آنلاین')}</div>`;
+ if(t=='rx'){const l=ls.get('av_rx',[]).filter(r=>r.tel==user.tel);h=l.length?l.map(r=>`<div class="row"><div class="dt" style="background:var(--sky);color:var(--navy)">نسخه</div><div class="in"><b>${r.text}</b><p>${r.doc} · ${r.date}</p></div><span class="tag">ثبت شده</span></div>`).join(''):`<div class="card">${empty('نسخه‌ای ثبت نشده','نسخه‌هایی که پزشک ثبت کند اینجا نمایش داده می‌شود.','#/book','نوبت‌دهی')}</div>`}
+ if(t=='lab'){const l=ls.get('av_labs',[]).filter(r=>r.tel==user.tel);const LS={normal:['طبیعی',''],follow:['نیاز به پیگیری','o'],urgent:['فوری — تماس بگیرید','o']};h=l.length?l.map(r=>`<div class="row"><div class="dt" style="background:var(--sky);color:var(--navy)">LAB</div><div class="in"><b>${r.title}</b><p>${r.date}${r.note?' · '+r.note:''}</p></div><span class="tag ${LS[r.status][1]}">${LS[r.status][0]}</span>${r.status!='normal'?`<a class="btn btn-t sm" href="#/book/${r.docId||''}">نوبت پیگیری</a>`:''}${r.req?`<span class="tag">${r.reqDone?'کلینیک تماس گرفت ✓':'درخواست تماس ارسال شد'}</span>`:`<button class="btn btn-o sm" data-req="${r.id}">درخواست تماس پزشک</button>`}<button class="btn btn-o sm" data-pdf>دانلود PDF</button></div>`).join(''):`<div class="card">${empty('جواب آزمایشی ثبت نشده','وقتی کلینیک جواب را بارگذاری کند، اینجا نمایش داده می‌شود و پیامک می‌گیرید.','#/book','نوبت‌دهی')}</div>`}
+ $('#apn').innerHTML=h}
+
+R['about']=()=>head('درباره کلینیک آوا','از یک مطب کوچک در ۱۳۸۹ تا کلینیک ۸ تخصصه.')+`<section class="wrap"><div class="two" style="grid-template-columns:1fr 1fr"><img src="${im('6129107')}" alt="" style="width:100%;height:420px;object-fit:cover;border-radius:24px"><div><span class="pill">ماموریت ما</span><h2 style="font-size:clamp(24px,3vw,34px);margin:10px 0 14px">پزشکی دقیق، وقت کافی، بدون انتظار</h2><p style="color:#3c5266">در کلینیک آوا هر بیمار نوبت با ساعت دقیق دارد و پزشک حداقل ۱۵ دقیقه برای او وقت می‌گذارد. پرونده الکترونیک باعث می‌شود سابقه، نسخه‌ها و آزمایش‌های شما بین همه پزشکان کلینیک مشترک باشد و چیزی تکرار نشود.</p><div class="facts" style="margin-top:20px"><div><b>۸</b>تخصص</div><div><b>۱۸</b>پزشک</div><div><b>۴۸K</b>بیمار در سال</div><div><b>۴.۸</b>رضایت</div></div></div></div><h2 style="font-size:24px;margin:50px 0 18px">پزشکان ما</h2><div class="docs">${DR.slice(0,3).map(docCard).join('')}</div></section>`;
+R['contact']=()=>head('تماس و مسیر','پذیرش: شنبه تا پنجشنبه ۸ تا ۲۲')+`<section class="wrap"><div class="two" style="grid-template-columns:1fr 1fr"><div><div class="card" style="height:300px;overflow:hidden;position:relative;background:linear-gradient(#e6eef4 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,#e6eef4 1px,transparent 1px) 0 0/30px 30px,#fff"><div style="position:absolute;top:58%;left:-5%;right:-5%;height:24px;background:#dbe7f0;transform:rotate(-8deg)"></div><div style="position:absolute;left:35%;top:-5%;bottom:-5%;width:18px;background:#dbe7f0;transform:rotate(14deg)"></div><span class="btn btn-t sm" style="position:absolute;left:40%;top:36%">کلینیک آوا</span></div>${[['نشانی','شهرک غرب، بلوار دادمان، ساختمان پزشکان آوا'],['تلفن پذیرش','۰۲۱-۴۴۰۰۵۵۶۶'],['پارکینگ','پارکینگ اختصاصی بیماران در زیرزمین'],['مترو','ایستگاه شهید چمران، ۱۰ دقیقه پیاده']].map(x=>`<div class="line"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div><form class="card box" id="ctf" novalidate><h3 style="font-size:18px;margin-bottom:14px">ارسال پیام</h3><div class="fld"><label>نام</label><input name="name"><span class="em">نام را وارد کنید</span></div><div class="fld"><label>موبایل</label><input name="c" inputmode="numeric"><span class="em">موبایل را وارد کنید</span></div><div class="fld"><label>موضوع</label><select><option>سؤال درباره نوبت</option><option>انتقاد و پیشنهاد</option><option>همکاری پزشکان</option></select></div><div class="fld"><label>پیام</label><textarea name="m" rows="4"></textarea><span class="em">پیام را بنویسید</span></div><button class="btn btn-t" style="width:100%">ارسال</button></form></div></section>`;
+R['404']=()=>`<section class="nf wrap"><div class="n">4<i></i>4</div><h1 style="font-size:28px;margin-top:10px">این صفحه پیدا نشد</h1><p style="color:var(--mu);margin:6px 0 24px">شاید آدرس اشتباه است؛ ولی نوبت گرفتن همیشه ممکن است.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-t" href="#/book">نوبت‌دهی</a><a class="btn btn-o" href="#/">صفحه اصلی</a></div></section>`;
+
+function route(){appts=ls.get('av_appts',[]);user=ls.get('av_user',null);const h=location.hash.replace(/^#\/?/,''),[path,qs]=h.split('?'),[name,id]=path.split('/');
+ $('#app').innerHTML=(R[name]||R['404'])(new URLSearchParams(qs||'').get('q')||'',id&&decodeURIComponent(id));
+ $$('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+name));['dr','sh'].forEach(i=>$('#'+i).classList.remove('on'));scrollTo(0,0);
+ document.title=(name?(($('h1')||$('h2'))?.textContent+' | '):'')+'کلینیک تخصصی آوا';bind(name,qs||'');syncA()}
+function bind(name,qs){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
+ if(name==''){guideBind();const d=dr('rahimi'),out=[];for(let i=0;i<10&&out.length<3;i++){const x=new Date();x.setDate(x.getDate()+i);if(works(d,x))[...AM,...PMT].filter(t=>!taken(d,x,t)).slice(0,3-out.length).forEach(t=>out.push((i==0?'امروز ':i==1?'فردا ':'')+fa(t)))}$('#hsl').innerHTML=out.map(s=>`<span>${s}</span>`).join('');
+  $('#ff').onsubmit=e=>{e.preventDefault();const f=e.target;if(f.d.value)location.hash='#/book/'+f.d.value;else if(f.s.value)location.hash='#/specialty/'+f.s.value;else location.hash='#/doctors'};
+  $('#ff').s.onchange=e=>{const v=e.target.value;$('#ff').d.innerHTML='<option value="">فرقی نمی‌کند</option>'+DR.filter(d=>!v||d.s==v).map(d=>`<option value="${d.id}">${d.n}</option>`).join('')}}
+ if(name=='guide')guideBind();
+ if(name=='doctors')docsBind();
+ if(name=='book'){bk();$('#bk').onclick=bkClick}
+ if(name=='booked'&&$('#cal'))$('#cal').onclick=()=>toast('رویداد تقویم ساخته شد');
+ if(name=='insurance'){const r=()=>{const d=dr($('#ipd').value),c=INS[+$('#ipi').value][1];$('#ipr').innerHTML=[['تعرفه',d.fee],['سهم بیمه',Math.round(d.fee*c)],['سهم شما',Math.round(d.fee*(1-c))]].map((x,i)=>`<div style="background:${i==2?'var(--mint)':'var(--bg)'};border-radius:14px;padding:14px;text-align:center"><small style="color:var(--mu)">${x[0]}</small><b style="display:block;color:var(--navy);font-size:17px">${money(x[1])}</b></div>`).join('')};$('#ipd').onchange=r;$('#ipi').onchange=r;r()}
+ if(name=='search'){doSearch(new URLSearchParams(qs).get('q'));$('#sf').onsubmit=e=>{e.preventDefault();doSearch($('#si').value)};$('#sr').onclick=e=>{const b=e.target.closest('[data-sq]');if(b){$('#si').value=b.dataset.sq;doSearch(b.dataset.sq)}}}
+ if(name=='account'){if($('#lf'))$('#lf').onsubmit=e=>{e.preventDefault();const i=e.target.tel,tel=en(i.value);if(!/^09\d{9}$/.test(tel)){i.parentNode.classList.add('err');return}
+   $('#lg').innerHTML=`<h3 style="text-align:center">کد تأیید</h3><p style="text-align:center;color:var(--mu);font-size:13.5px">کد ۴ رقمی به ${fa(tel)} پیامک شد (نمونه: ۱۲۳۴)</p><div class="otp">${'<input maxlength="1" inputmode="numeric">'.repeat(4)}</div><div class="fld"><input id="nm" placeholder="نام و نام خانوادگی (اولین ورود)"></div><button class="btn btn-t" id="vf" style="width:100%">ورود</button>`;
+   smsLog(tel,'otp','کد ورود شما به کلینیک آوا: ۱۲۳۴');const os=$$('.otp input');os[0].focus();os.forEach((o,k)=>o.oninput=()=>{if(o.value&&os[k+1])os[k+1].focus()});
+   $('#vf').onclick=()=>{if(en(os.map(o=>o.value).join(''))!='1234')return toast('کد اشتباه است (۱۲۳۴)');user={name:$('#nm').value.trim()||'بیمار گرامی',tel};ls.set('av_user',user);regUser(user);toast('خوش آمدید');route()}};
+  if(user){accPane('ap');$('#atab').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#atab button').forEach(x=>x.classList.toggle('on',x==b));accPane(b.dataset.t)};
+   $('#apn').onclick=e=>{const c=e.target.closest('[data-cx]');if(c&&confirm('این نوبت لغو شود؟')){const ap=appts.find(a=>a.code==c.dataset.cx);ap.status='cancelled';ap.log=(ap.log||[]).concat({t:Date.now(),s:'cancelled',by:'بیمار'});ls.set('av_appts',appts);smsLog(ap.tel,'status',`نوبت شما نزد ${dr(ap.doc).n} لغو شد. — کلینیک آوا`);toast('نوبت لغو شد');route()}const rq=e.target.closest('[data-req]');if(rq){const n=prompt('سؤال یا توضیح شما برای پزشک (اختیاری):','');if(n===null)return;const L=ls.get('av_labs',[]);const x=L.find(l=>l.id==rq.dataset.req);if(x){x.req=true;x.reqT=Date.now();x.reqNote=n.trim();x.reqDone=false;ls.set('av_labs',L);smsLog('منشی','staff',`درخواست تماس: ${user.name} — ${x.title}`);toast('درخواست شما ثبت شد؛ کلینیک با شما تماس می‌گیرد');accPane('lab')}return}if(e.target.closest('[data-pdf]'))toast('فایل جواب آزمایش دانلود شد')};
+   $('#lo').onclick=()=>{user=null;ls.set('av_user',null);route()}}}
+ if(name=='contact'){const f=$('#ctf');f.onsubmit=e=>{e.preventDefault();let ok=true;[f.name,f.c,f.m].forEach(el=>{const c=el.value.trim();el.parentNode.classList.toggle('err',!c);if(!c)ok=false});if(ok){f.reset();toast('پیام شما ارسال شد')}}}
+}
+$('#bg').onclick=()=>{$('#dr').classList.add('on');$('#sh').classList.add('on')};
+$('#sh').onclick=()=>['dr','sh'].forEach(i=>$('#'+i).classList.remove('on'));
+addEventListener('hashchange',route);addEventListener('storage',e=>{if(['av_appts','av_labs','av_rx','av_reqs'].includes(e.key)&&/account/.test(location.hash))route();else{appts=ls.get('av_appts',[]);syncA()}});route();
+</script>
+</body>
+</html>
