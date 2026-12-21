@@ -1,302 +1,544 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نوا ترید | معامله هوشمند ارز دیجیتال</title>
-<meta name="description" content="خرید و فروش سریع و امن رمزارز با نوا ترید.">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://api.coingecko.com https://data-api.binance.vision https://api.nobitex.ir https://api.coincap.io; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نوا ترید | بازار خرید و فروش امن ارز دیجیتال</title>
+<meta name="description" content="نوا ترید؛ خرید و فروش سریع و امن بیت‌کوین، تتر و صدها رمزارز با قیمت لحظه‌ای تومانی و کارمزد رقابتی.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d9ff7a'/%3E%3Cstop offset='1' stop-color='%233ddc97'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='11' fill='%2307080c'/%3E%3Cpath d='M11 29V11l18 18V11' fill='none' stroke='url(%23g)' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.coingecko.com">
+<link rel="preconnect" href="https://data-api.binance.vision">
 <style>
-@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Regular.ttf);font-weight:400}
-@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-SemiBold.ttf);font-weight:600}
-@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Bold.ttf);font-weight:700}
-@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-ExtraBold.ttf);font-weight:800}
-:root{--bg:#07080c;--s1:#0e1016;--s2:#151821;--ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.14);--ink:#f4f5f8;--mut:#8b90a0;--ac:#c8f560;--g:#3ddc97;--r:#ff6b7a;--e:cubic-bezier(.2,.8,.2,1)}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-ExtraBold.ttf);font-weight:800;font-display:swap}
+:root{--bg:#07080c;--s1:#0e1016;--s2:#151821;--s3:#1c2030;--ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.14);--ink:#f4f5f8;--mut:#8b90a0;--ac:#c8f560;--g:#3ddc97;--r:#ff6b7a;--e:cubic-bezier(.2,.8,.2,1);--rad:16px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:V,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:V,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.w{width:min(1160px,calc(100% - 32px));margin-inline:auto}
-.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w{width:min(1200px,calc(100% - 32px));margin-inline:auto}
+.num{font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .up{color:var(--g)}.dn{color:var(--r)}
-.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 50% -10%,rgba(200,245,96,.10),transparent 70%),radial-gradient(40% 40% at 90% 30%,rgba(120,140,255,.06),transparent 70%)}
-.grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:64px 64px;-webkit-mask:radial-gradient(70% 60% at 50% 0,#000 20%,transparent 75%);mask:radial-gradient(70% 60% at 50% 0,#000 20%,transparent 75%);opacity:.5}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,8,12,.72);border-bottom:1px solid var(--ln)}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem}
-.logo i{width:26px;height:26px;border-radius:8px;background:var(--ac);display:grid;place-items:center}
-.logo i::after{content:"";width:10px;height:10px;border-radius:3px;background:var(--bg);transform:rotate(45deg)}
-.menu{display:flex;gap:32px;font-size:.92rem;color:var(--mut);margin-inline-start:auto}
-.menu a{transition:color .25s}.menu a:hover{color:var(--ink)}
-.acts{display:flex;gap:8px;margin-inline-start:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:12px;font-weight:700;font-size:.92rem;transition:transform .25s var(--e),background .25s,box-shadow .25s;white-space:nowrap}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 50% -8%,rgba(200,245,96,.11),transparent 70%),radial-gradient(35% 35% at 92% 25%,rgba(61,220,151,.07),transparent 70%),radial-gradient(30% 30% at 5% 60%,rgba(110,130,255,.05),transparent 70%)}
+header{position:sticky;top:0;z-index:30;background:rgba(7,8,12,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;justify-self:start}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font-size:.62rem;color:var(--mut);font-weight:600;letter-spacing:.18em;line-height:1;font-family:system-ui,sans-serif;direction:ltr;text-align:right}
+.logo span{line-height:1.2}
+.menu{display:flex;gap:4px;font-size:.9rem;color:var(--mut);background:rgba(255,255,255,.025);border:1px solid var(--ln);border-radius:14px;padding:4px}
+.menu a{padding:7px 13px;border-radius:10px;transition:color .2s,background .2s;white-space:nowrap}
+.menu a:hover,.menu a.on{color:var(--ink);background:rgba(255,255,255,.06)}
+.acts{display:flex;gap:8px;justify-self:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;font-weight:700;font-size:.9rem;transition:transform .25s var(--e),background .25s,box-shadow .25s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
 .btn-p{background:var(--ac);color:#0b0d06}.btn-p:hover{box-shadow:0 8px 30px -8px rgba(200,245,96,.6);transform:translateY(-1px)}
-.btn-g{border:1px solid var(--ln2);background:rgba(255,255,255,.02)}.btn-g:hover{background:rgba(255,255,255,.06)}
-.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--ln2);align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
-.burger i{display:block;width:18px;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .3s var(--e),opacity .2s}
-.burger i:nth-child(2){width:12px;transform:translateX(3px)}
-.mo .burger i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.mo .burger i:nth-child(2){opacity:0}.mo .burger i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.mnav{position:fixed;inset:68px 0 0;z-index:19;background:rgba(7,8,12,.97);padding:24px 16px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.mnav a:not(.btn){padding:16px 4px;border-bottom:1px solid var(--ln);font-size:1.15rem;font-weight:700;display:flex;justify-content:space-between}
-.mnav a{transform:translateX(16px);opacity:0;transition:transform .45s var(--e),opacity .45s}
-.mnav a small{color:var(--mut);font-weight:400}
-.mo .mnav{opacity:1;visibility:visible}.mo .mnav a{transform:none;opacity:1}
-.mnav .btn{margin-top:24px;height:52px}
-.hero{position:relative;padding:96px 0 0;text-align:center}
-.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1px solid var(--ln2);border-radius:99px;font-size:.82rem;color:var(--mut)}
+.btn-g{border:1px solid var(--ln2);background:rgba(255,255,255,.02)}.btn-g:hover{background:rgba(255,255,255,.07)}
+.btn-sm{height:36px;padding:0 14px;font-size:.82rem;border-radius:10px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--ln2);place-items:center}
+.mnav{position:fixed;inset:72px 0 0;z-index:29;background:rgba(7,8,12,.98);padding:16px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;overflow:auto}
+.mnav a:not(.btn){padding:14px 4px;border-bottom:1px solid var(--ln);font-size:1.05rem;font-weight:700}
+.mnav .btn{margin-top:14px;height:50px}
+.mo .mnav{opacity:1;visibility:visible}
+.tick{contain:paint;border-bottom:1px solid var(--ln);background:var(--s1);overflow:hidden;height:40px}
+.tick-in{display:flex;gap:36px;width:max-content;animation:mq 70s linear infinite;height:40px;align-items:center;font-size:.82rem}
+.tick:hover .tick-in{animation-play-state:paused}
+.tick-in>span{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+@keyframes mq{to{transform:translateX(50%)}}
+.hero{padding:72px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border:1px solid var(--ln2);border-radius:99px;font-size:.8rem;color:var(--mut)}
 .tag b{background:rgba(200,245,96,.12);color:var(--ac);padding:2px 10px;border-radius:99px;font-weight:700}
-h1{font-size:clamp(2.2rem,5.6vw,4.4rem);font-weight:800;line-height:1.25;margin:24px auto 20px;max-width:14ch}
-h1 span{color:var(--ac)}
-.lead{color:var(--mut);font-size:clamp(1rem,1.4vw,1.12rem);max-width:540px;margin:0 auto}
-.cta{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
-.shot{margin:72px auto 0;border:1px solid var(--ln2);border-radius:20px;background:linear-gradient(180deg,var(--s1),rgba(14,16,22,.6));padding:8px;box-shadow:0 40px 120px -40px rgba(200,245,96,.18);text-align:right}
-.app{display:grid;grid-template-columns:300px 1fr 300px;gap:8px}
-.card{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:20px;min-width:0}
-.ch-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.pair{display:flex;align-items:center;gap:10px;font-weight:700}
-.coin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.9rem;flex:none}
-.pair small{display:block;color:var(--mut);font-weight:400;font-size:.78rem;line-height:1.3}
-.px{font-size:1.6rem;font-weight:800;line-height:1.2;text-align:left}
-.px small{display:block;font-size:.85rem;font-weight:600}
-.tfs{display:flex;gap:4px;margin-top:16px}
-.tfs button{padding:4px 12px;border-radius:8px;font-size:.78rem;color:var(--mut);transition:.2s}
-.tfs button.on,.tfs button:hover{background:var(--s2);color:var(--ink)}
-#chart{width:100%;height:280px;display:block;margin-top:8px}
-.ob h4{font-size:.85rem;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between}
-.ob h4 small{color:var(--mut);font-weight:400}
-.row{display:grid;grid-template-columns:1fr 1fr;font-size:.8rem;padding:3px 6px;position:relative;border-radius:4px;line-height:1.7}
-.row span:last-child{text-align:left;color:var(--mut)}
-.row i{position:absolute;inset:0 auto 0 0;border-radius:4px;opacity:.12}
-.mid{padding:8px 6px;font-weight:800;font-size:1rem;border-block:1px solid var(--ln);margin:6px 0;text-align:center}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border-radius:10px;padding:4px;margin-bottom:12px}
-.seg button{height:36px;border-radius:8px;font-weight:700;font-size:.85rem;color:var(--mut);transition:.25s}
+h1{font-size:clamp(2.1rem,4.6vw,3.7rem);font-weight:800;line-height:1.3;margin:22px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:1.05rem;max-width:520px}
+.cta{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.cta .btn{height:52px;padding:0 26px;font-size:.98rem}
+.trust{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:28px;margin-top:40px}
+.trust b{display:block;font-size:1.4rem;font-weight:800;line-height:1.3}
+.trust span{font-size:.8rem;color:var(--mut)}
+.hcard{background:linear-gradient(180deg,var(--s1),rgba(14,16,22,.7));border:1px solid var(--ln2);border-radius:22px;padding:20px;box-shadow:0 40px 120px -40px rgba(200,245,96,.2)}
+.hc-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:.85rem;color:var(--mut)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;color:var(--g)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--g);animation:pl 2s infinite}
+@keyframes pl{50%{opacity:.35}}
+.hrow{display:grid;grid-template-columns:auto 1fr auto 70px;gap:12px;align-items:center;padding:10px 8px;border-radius:12px;transition:background .2s;min-height:58px}
+.hrow:hover{background:var(--s2)}
+.hrow .p{text-align:left;font-weight:700;font-size:.9rem;line-height:1.5}
+.hrow .p small{display:block;font-size:.75rem;font-weight:600}
+.coin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:.62rem;flex:none;overflow:hidden;font-family:system-ui,sans-serif}
+.coin img{width:100%;height:100%;object-fit:cover}
+.nm{font-weight:700;font-size:.92rem;line-height:1.35}
+.nm small{display:block;color:var(--mut);font-weight:400;font-size:.75rem;font-family:system-ui,sans-serif}
+.spk{width:70px;height:28px;display:block}
+.src{font-size:.72rem;color:var(--mut);margin-top:10px;text-align:center}
+.pop{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:24px}
+.pc{background:var(--s1);border:1px solid var(--ln);border-radius:var(--rad);padding:14px;transition:border-color .25s,transform .25s var(--e)}
+.pc:hover{border-color:var(--ln2);transform:translateY(-2px)}
+.pc-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem}
+.pc-h .coin{width:26px;height:26px}
+.pc b{display:block;font-size:1rem;margin-top:8px;line-height:1.4}
+.pc>span:last-child{font-size:.78rem;font-weight:600}
+section{padding:96px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.ey{color:var(--ac);font-weight:700;font-size:.82rem;display:block;margin-bottom:6px}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;line-height:1.4}
+.sh p{color:var(--mut);max-width:440px}
+.tabs{display:flex;gap:4px;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:4px;flex-wrap:wrap}
+.tabs button{padding:7px 16px;border-radius:9px;font-size:.85rem;color:var(--mut);font-weight:600;transition:.2s}
+.tabs button.on{background:var(--s3);color:var(--ink)}
+.mtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mk{border:1px solid var(--ln);border-radius:var(--rad);overflow:hidden;background:var(--s1)}
+.mk table{width:100%;border-collapse:collapse;font-size:.9rem}
+.mk th{font-weight:600;color:var(--mut);font-size:.78rem;text-align:right;padding:13px 18px;border-bottom:1px solid var(--ln)}
+.mk td{padding:12px 18px;border-bottom:1px solid var(--ln);vertical-align:middle;height:64px}
+.mk tr:last-child td{border-bottom:0}
+.mk tbody tr{transition:background .2s}.mk tbody tr:hover{background:rgba(255,255,255,.025)}
+.mk .cn{display:flex;align-items:center;gap:12px}
+.mk .pr{font-weight:700}
+.mk .pr small{display:block;color:var(--mut);font-weight:400;font-size:.74rem}
+.chg{display:inline-block;padding:2px 8px;border-radius:7px;font-weight:700;font-size:.82rem;min-width:70px;text-align:center;direction:ltr}
+.chg.up{background:rgba(61,220,151,.1)}.chg.dn{background:rgba(255,107,122,.1)}
+.mk .spk{width:110px;height:34px}
+.buy{text-align:left}
+.mnote{font-size:.75rem;color:var(--mut);margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qt{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.box{background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{height:40px;border-radius:9px;font-weight:700;font-size:.9rem;color:var(--mut);transition:.25s}
 .seg button.on{background:var(--g);color:#06140d}
 .seg.sell button.on{background:var(--r);color:#1a0508}
-.fld{display:flex;justify-content:space-between;align-items:center;background:var(--s2);border:1px solid transparent;border-radius:10px;padding:0 14px;height:46px;margin-bottom:8px;font-size:.85rem;color:var(--mut);transition:border-color .2s}
+.fld{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--s2);border:1px solid transparent;border-radius:12px;padding:0 14px;height:56px;margin-bottom:10px;font-size:.85rem;color:var(--mut);transition:border-color .2s}
 .fld:focus-within{border-color:var(--ln2)}
-.fld input{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;text-align:left;width:60%;outline:0;direction:ltr}
-.pcts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 12px}
-.pcts button{height:30px;border:1px solid var(--ln);border-radius:8px;font-size:.75rem;color:var(--mut);transition:.2s}
-.pcts button:hover,.pcts button.on{border-color:var(--ln2);color:var(--ink);background:var(--s2)}
-.side .btn{width:100%;height:48px}
-.fee{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut);margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ln);margin-top:96px}
-.st{padding:32px 16px;text-align:center}
-.st+.st{border-inline-start:1px solid var(--ln)}
-.st b{display:block;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:800;line-height:1.3}
-.st span{color:var(--mut);font-size:.88rem}
-section{padding:112px 0 0}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
-.ey{color:var(--ac);font-weight:700;font-size:.82rem;display:block;margin-bottom:8px}
-h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;line-height:1.35}
-.sh p{color:var(--mut);max-width:420px}
-.mk{border:1px solid var(--ln);border-radius:16px;overflow:hidden}
-.mk table{width:100%;border-collapse:collapse;font-size:.92rem}
-.mk th{font-weight:600;color:var(--mut);font-size:.8rem;text-align:right;padding:14px 20px;border-bottom:1px solid var(--ln);background:var(--s1)}
-.mk td{padding:16px 20px;border-bottom:1px solid var(--ln);transition:background .2s}
-.mk tr:last-child td{border-bottom:0}
-.mk tbody tr:hover td{background:rgba(255,255,255,.025)}
-.mk td:nth-child(n+2),.mk th:nth-child(n+2){text-align:left}
-.spark{width:96px;height:32px;display:block;margin-inline-start:auto}
-.flash-up{animation:fu .8s}.flash-dn{animation:fd .8s}
-@keyframes fu{from{color:var(--g)}}@keyframes fd{from{color:var(--r)}}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
-.ft{background:var(--bg);padding:36px 32px;transition:background .3s}
-.ft:hover{background:var(--s1)}
-.ft svg{width:22px;height:22px;stroke:var(--ac);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
-.ft h3{font-size:1.08rem;font-weight:700;margin:20px 0 8px}
-.ft p{color:var(--mut);font-size:.92rem}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.sp{border-top:1px solid var(--ln2);padding-top:24px;position:relative}
-.sp::before{content:"";position:absolute;top:-1px;right:0;width:40px;height:1px;background:var(--ac)}
-.sp b{color:var(--ac);font-size:.85rem;font-weight:700}
-.sp h3{font-size:1.05rem;margin:8px 0 6px}
-.sp p{color:var(--mut);font-size:.9rem}
-.faq-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:48px}
+.fld input{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;font-size:1.05rem;text-align:left;flex:1;min-width:0;outline:0;direction:ltr}
+.fld select{background:var(--s3);color:var(--ink);border:0;border-radius:8px;padding:6px 8px;font:inherit;font-weight:700}
+.qrow{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);margin:6px 2px}
+.box .btn{width:100%;height:52px;margin-top:12px}
+.box .btn.sell{background:var(--r)}
+.ck{list-style:none;display:grid;gap:12px;margin-top:22px}
+.ck li{display:flex;gap:10px;align-items:center;color:var(--mut)}
+.ck svg{color:var(--g)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.f{background:var(--s1);border:1px solid var(--ln);border-radius:var(--rad);padding:26px;transition:border-color .25s,transform .25s var(--e);height:100%}
+.f:hover{border-color:var(--ln2)}
+.ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(200,245,96,.1);color:var(--ac);margin-bottom:16px}
+.ic svg{width:22px;height:22px}
+.f h3{font-size:1.05rem;font-weight:800;margin-bottom:6px}
+.f p{color:var(--mut);font-size:.9rem}
+.sec{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;background:linear-gradient(135deg,var(--s1),rgba(61,220,151,.05));border:1px solid var(--ln);border-radius:24px;padding:44px}
+.shield{aspect-ratio:1;width:100%;max-width:300px;margin-inline:auto;display:grid;place-items:center;position:relative}
+.shield::before{content:"";position:absolute;inset:6%;border-radius:50%;border:1px dashed var(--ln2);animation:rot 40s linear infinite}
+.shield::after{content:"";position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle,rgba(200,245,96,.14),transparent 70%)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.shield svg{width:56%;height:56%;position:relative;z-index:1}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.sl>div{display:flex;gap:12px;align-items:flex-start}
+.sl .ic{margin:0;width:40px;height:40px;flex:none}
+.sl b{display:block;font-size:.95rem}
+.sl span{font-size:.82rem;color:var(--mut)}
+.step .n{font-size:2.4rem;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(200,245,96,.5);margin-bottom:14px;display:block}
+.fees{border:1px solid var(--ln);border-radius:var(--rad);overflow:hidden}
+.fees table{width:100%;border-collapse:collapse;font-size:.9rem}
+.fees th,.fees td{padding:14px 18px;border-bottom:1px solid var(--ln);text-align:right}
+.fees th{color:var(--mut);font-weight:600;font-size:.8rem;background:var(--s1)}
+.fees tr:last-child td{border-bottom:0}
+.lv{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.lv i{width:10px;height:10px;border-radius:50%}
+.app{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;background:var(--s1);border:1px solid var(--ln);border-radius:24px;padding:44px;overflow:hidden}
+.stores{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.store{display:flex;align-items:center;gap:10px;height:54px;padding:0 18px;border:1px solid var(--ln2);border-radius:14px;transition:background .2s}
+.store:hover{background:rgba(255,255,255,.05)}
+.store small{display:block;font-size:.68rem;color:var(--mut);line-height:1.2}
+.store b{font-size:.9rem;line-height:1.3}
+.phone{width:240px;height:440px;margin-inline:auto;border-radius:36px;border:8px solid #1d2130;background:var(--bg);padding:20px 12px;box-shadow:0 40px 80px -30px rgba(200,245,96,.25)}
+.phone .pt{font-size:.7rem;color:var(--mut)}
+.phone .pb{font-size:1.25rem;font-weight:800;margin:2px 0 10px}
+.phone .hrow{grid-template-columns:auto 1fr auto;padding:8px 4px;gap:8px;min-height:50px}
+.phone .coin{width:26px;height:26px}
+.phone .nm{font-size:.78rem}.phone .p{font-size:.75rem}
+.faq{max-width:860px;margin-inline:auto}
 details{border-bottom:1px solid var(--ln)}
-details:first-child{border-top:1px solid var(--ln)}
-summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary{list-style:none;cursor:pointer;padding:20px 4px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary i{width:28px;height:28px;border-radius:50%;border:1px solid var(--ln2);flex:none;position:relative;transition:border-color .3s}
-summary:hover i{border-color:var(--ac)}
-summary i::before,summary i::after{content:"";position:absolute;top:50%;left:50%;width:10px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
-summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s var(--e)}
-details.op summary i::after{transform:translate(-50%,-50%) rotate(0)}
-.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--e)}
-.ans>div{overflow:hidden;color:var(--mut);opacity:0;transition:opacity .4s}
-details.op .ans{grid-template-rows:1fr}details.op .ans>div{opacity:1}
-.ans p{padding-bottom:22px}
-.end{margin-top:112px;border:1px solid var(--ln2);border-radius:24px;padding:72px 32px;text-align:center;background:radial-gradient(60% 80% at 50% 120%,rgba(200,245,96,.14),transparent 70%),var(--s1)}
-.end p{color:var(--mut);margin:12px auto 32px;max-width:440px}
-.end form{display:flex;gap:8px;max-width:420px;margin:0 auto}
-.end input{flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid var(--ln2);background:var(--bg);color:var(--ink);font:inherit;padding:0 16px;outline:0;transition:border-color .2s}
-.end input:focus{border-color:var(--ac)}
-.end .btn{height:48px}
-footer{margin-top:96px;border-top:1px solid var(--ln);padding:48px 0 32px}
-.ft-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
-.ft-g p{color:var(--mut);font-size:.88rem;margin-top:14px;max-width:280px}
-.ft-g h4{font-size:.85rem;margin-bottom:14px}
-.ft-g ul{list-style:none;display:grid;gap:10px;font-size:.88rem;color:var(--mut)}
-.ft-g a{transition:color .2s}.ft-g a:hover{color:var(--ink)}
-.copy{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--ln);font-size:.8rem;color:var(--mut)}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--e),transform .8s var(--e)}
+summary svg{transition:transform .3s var(--e);color:var(--mut)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{color:var(--mut);padding:0 4px 20px;font-size:.93rem}
+.post{background:var(--s1);border:1px solid var(--ln);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;height:100%;transition:border-color .25s,transform .25s var(--e)}
+.post:hover{border-color:var(--ln2);transform:translateY(-3px)}
+.pv{aspect-ratio:16/9;display:grid;place-items:center;position:relative}
+.pv svg{width:56px;height:56px;color:rgba(255,255,255,.9)}
+.post>div{padding:18px 20px;flex:1;display:flex;flex-direction:column}
+.post small{color:var(--ac);font-weight:700;font-size:.75rem}
+.post h3{font-size:1rem;font-weight:800;line-height:1.6;margin:6px 0}
+.post p{color:var(--mut);font-size:.85rem;flex:1}
+.post time{color:var(--mut);font-size:.75rem;margin-top:12px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform{position:relative;display:grid;gap:10px;align-content:start}
+.cform input,.cform textarea{width:100%;background:var(--s2);border:1px solid transparent;border-radius:12px;padding:13px 14px;color:var(--ink);font:inherit;outline:0;transition:border-color .2s}
+.cform input:focus,.cform textarea:focus{border-color:var(--ln2)}
+.cform textarea{min-height:110px;resize:vertical}
+.cinfo{display:grid;gap:12px;margin-top:16px}
+.cinfo>*{display:flex;gap:10px;align-items:center;color:var(--mut)}
+.cinfo svg{color:var(--ac)}
+.ok{display:none;color:var(--g);font-size:.85rem}
+.hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+footer{margin-top:110px;border-top:1px solid var(--ln);background:var(--s1)}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.4fr;gap:32px;padding:56px 0 40px}
+.ft h4{font-size:.92rem;font-weight:800;margin-bottom:14px}
+.ft ul{list-style:none;display:grid;gap:9px;font-size:.88rem;color:var(--mut)}
+.ft ul a:hover{color:var(--ink)}
+.ft p{color:var(--mut);font-size:.86rem;margin-top:12px}
+.soc{display:flex;gap:8px;margin-top:18px}
+.soc a{width:38px;height:38px;border-radius:11px;border:1px solid var(--ln2);display:grid;place-items:center;color:var(--mut);transition:.2s}
+.soc a:hover{color:var(--ac);border-color:var(--ac)}
+.nl{display:flex;gap:6px;margin-top:10px}
+.nl input{flex:1;min-width:0;background:var(--s2);border:1px solid var(--ln);border-radius:11px;padding:0 12px;height:44px;color:var(--ink);font:inherit;outline:0}
+.badges{display:flex;gap:10px;margin-top:16px}
+.badges span{width:64px;height:64px;border:1px solid var(--ln2);border-radius:12px;display:grid;place-items:center;font-size:.62rem;color:var(--mut);text-align:center;line-height:1.5}
+.fb{border-top:1px solid var(--ln);padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mut)}
+.credit{display:inline-flex;align-items:center;gap:6px}
+.credit>svg{width:12px;height:12px;color:var(--r)}
+.credit a{display:inline-flex;align-items:center;gap:6px;font-weight:700;direction:ltr}
+.credit a b{background:linear-gradient(90deg,var(--ac),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.credit a i{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,var(--ac),var(--g));display:grid;place-items:center;color:#0b0d06;font-style:normal;font-size:.6rem;font-weight:800;font-family:system-ui,sans-serif}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--e),transform .7s var(--e)}
 .rv.in{opacity:1;transform:none}
-@media (max-width:1100px){.app{grid-template-columns:1fr 300px}.ob{display:none}}
-@media (max-width:980px){
- .menu,.acts .btn-g{display:none}.burger{display:flex}
- .nav{display:grid;grid-template-columns:1fr auto 1fr}.burger{justify-self:start}.logo{justify-self:center}.acts{justify-self:end;margin:0}
- .app{grid-template-columns:1fr}
- .feats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr;gap:32px 24px}
- .faq-wrap{grid-template-columns:1fr;gap:24px}.ft-g{grid-template-columns:1fr 1fr 1fr}.ft-g>div:first-child{grid-column:1/-1}
- section{padding-top:88px}.end{margin-top:88px}
-}
-@media (max-width:640px){
- .hero{padding-top:56px}.shot{margin-top:48px;border-radius:16px;padding:6px}.card{padding:16px}#chart{height:200px}.px{font-size:1.3rem}
- .stats{grid-template-columns:1fr 1fr;margin-top:64px}.st:nth-child(3){border-inline-start:0}.st:nth-child(n+3){border-top:1px solid var(--ln)}.st{padding:24px 8px}
- section{padding-top:64px}.sh{margin-bottom:28px}.feats,.steps{grid-template-columns:1fr}.ft{padding:28px 22px}
- .mk th,.mk td{padding:14px 12px}.hide-s{display:none}
- .end{margin-top:64px;padding:48px 20px}.end form{flex-direction:column}.ft-g{grid-template-columns:1fr 1fr;gap:32px}
- .acts .btn-p{padding:0 16px;font-size:.85rem}footer{margin-top:64px}
-}
+@media (max-width:1180px){.menu a{padding:7px 9px;font-size:.84rem}.acts .btn-g{display:none}}
+@media (max-width:1020px){.nav{grid-template-columns:1fr auto}.menu,.acts{display:none}.burger{display:grid}
+.hero,.qt,.sec,.app{grid-template-columns:1fr}.pop{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.ft{grid-template-columns:1fr 1fr 1fr}.ft>div:first-child,.ft>div:last-child{grid-column:1/-1}.mk .hm{display:none}.trust{grid-template-columns:repeat(2,auto)}}
+@media (max-width:640px){.hero{padding-top:44px}.pop{grid-template-columns:repeat(2,1fr)}.g3,.g4,.ab,.sl{grid-template-columns:1fr}.sec,.app{padding:24px}.mk th,.mk td{padding:10px}.mk .hs,.mk .buy,.fees .hs{display:none}.ft{grid-template-columns:1fr 1fr}.hrow{grid-template-columns:auto 1fr auto}.hrow .spk{display:none}section{padding-top:72px}.tabs button{padding:6px 11px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="glow"></div>
-<header><div class="w nav">
-  <button class="burger" id="bg" aria-label="منو" aria-expanded="false"><i></i><i></i><i></i></button>
-  <a href="#" class="logo"><i></i>نوا ترید</a>
-  <nav class="menu"><a href="#market">بازار</a><a href="#features">امکانات</a><a href="#steps">شروع</a><a href="#faq">سوالات</a></nav>
-  <div class="acts"><a href="#" class="btn btn-g">ورود</a><a href="#join" class="btn btn-p">ثبت‌نام</a></div>
-</div></header>
-<nav class="mnav" id="mn"><a href="#market">بازار <small>۰۱</small></a><a href="#features">امکانات <small>۰۲</small></a><a href="#steps">شروع <small>۰۳</small></a><a href="#faq">سوالات <small>۰۴</small></a><a href="#" class="btn btn-g">ورود به حساب</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ff7a"/><stop offset="1" stop-color="#3ddc97"/></linearGradient></defs>
+<symbol id="logo" viewBox="0 0 40 40"><rect x=".5" y=".5" width="39" height="39" rx="11" fill="#11141c" stroke="rgba(255,255,255,.12)"/><path d="M11 29V11l18 18V11" fill="none" stroke="url(#lg)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="11" r="2.6" fill="#c8f560"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<header id="top">
+ <div class="w nav">
+  <a href="#top" class="logo" aria-label="نوا ترید"><svg><use href="#logo"/></svg><span>نوا ترید<small>NOVA TRADE</small></span></a>
+  <nav class="menu" aria-label="منوی اصلی">
+   <a href="#top" class="on">خانه</a><a href="#market">بازار</a><a href="#quick">خرید و فروش سریع</a><a href="#fees">کارمزدها</a><a href="#blog">آموزش و بلاگ</a><a href="#about">درباره ما</a><a href="#contact">تماس با ما</a>
+  </nav>
+  <div class="acts"><a href="#contact" class="btn btn-g">ورود</a><a href="#contact" class="btn btn-p">ثبت‌نام</a></div>
+  <button class="burger" aria-label="منو" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+ </div>
+</header>
+<nav class="mnav" aria-label="منوی موبایل">
+ <a href="#top">خانه</a><a href="#market">بازار</a><a href="#quick">خرید و فروش سریع</a><a href="#fees">کارمزدها</a><a href="#blog">آموزش و بلاگ</a><a href="#about">درباره ما</a><a href="#contact">تماس با ما</a>
+ <a href="#contact" class="btn btn-p">ثبت‌نام رایگان</a><a href="#contact" class="btn btn-g">ورود به حساب</a>
+</nav>
+
+<div class="tick" aria-label="قیمت لحظه‌ای"><div class="tick-in" id="tick"></div></div>
 
 <main>
-<div class="hero w">
-  <div class="grid"></div>
-  <span class="tag rv"><b>جدید</b>معامله‌ی آنی با کارمزد ۰٫۱٪</span>
-  <h1 class="rv">خرید و فروش رمزارز، <span>ساده و امن</span></h1>
-  <p class="lead rv">قیمت لحظه‌ای، اجرای سریع سفارش و کیف پول سرد؛ همه‌چیز در یک پلتفرم شفاف.</p>
-  <div class="cta rv"><a href="#join" class="btn btn-p">شروع رایگان</a><a href="#market" class="btn btn-g">مشاهده‌ی بازار</a></div>
-
-  <div class="shot rv"><div class="app">
-    <div class="card ob"><h4>دفتر سفارش <small>BTC/USDT</small></h4><div id="asks"></div><div class="mid num up" id="mid">96,420.18</div><div id="bids"></div></div>
-    <div class="card">
-      <div class="ch-h">
-        <div class="pair"><span class="coin" style="background:#f7931a">₿</span><div>بیت‌کوین<small>BTC / USDT</small></div></div>
-        <div class="px"><span class="num" id="px">$96,420.18</span><small class="num up">+2.41%</small></div>
-      </div>
-      <div class="tfs" id="tfs"><button>1H</button><button class="on">1D</button><button>1W</button><button>1M</button></div>
-      <canvas id="chart"></canvas>
-    </div>
-    <div class="card side">
-      <div class="seg" id="seg"><button class="on" data-s="b">خرید</button><button data-s="s">فروش</button></div>
-      <label class="fld">قیمت<input id="ip" value="96,420.18" inputmode="decimal"></label>
-      <label class="fld">مقدار<input id="iq" value="0.0250" inputmode="decimal"></label>
-      <div class="pcts" id="pcts"><button>۲۵٪</button><button class="on">۵۰٪</button><button>۷۵٪</button><button>۱۰۰٪</button></div>
-      <div class="fld">مبلغ کل<b class="num" style="color:var(--ink)" id="tot">$2,410.50</b></div>
-      <a href="#join" class="btn" id="go" style="background:var(--g);color:#06140d">خرید بیت‌کوین</a>
-      <div class="fee"><span>کارمزد ۰٫۱٪</span><span class="num">$12,480.00</span></div>
-    </div>
-  </div></div>
+<div class="w">
+ <div class="hero">
+  <div>
+   <span class="tag"><b>جدید</b> معامله تتر با کارمزد صفر تا پایان ماه</span>
+   <h1>خرید و فروش رمزارز،<br><em>سریع، امن و تومانی</em></h1>
+   <p class="lead">در نوا ترید بیت‌کوین، تتر و بیش از ۱۵۰ رمزارز دیگر را با قیمت لحظه‌ای بازار، تسویه آنی ریالی و امنیت در سطح بانکی معامله کنید.</p>
+   <div class="cta"><a href="#contact" class="btn btn-p">شروع معامله <svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a><a href="#market" class="btn btn-g">مشاهده قیمت‌ها</a></div>
+   <div class="trust">
+    <div><b>۲٫۴ میلیون+</b><span>کاربر احراز‌شده</span></div>
+    <div><b>۱۸۰ همت</b><span>حجم معاملات سالانه</span></div>
+    <div><b>۱۵۰+</b><span>رمزارز قابل معامله</span></div>
+    <div><b>۲۴/۷</b><span>پشتیبانی آنلاین</span></div>
+   </div>
+  </div>
+  <div class="hcard" aria-live="polite">
+   <div class="hc-h"><span>بازارهای داغ امروز</span><span class="live"><i></i>زنده</span></div>
+   <div id="hlist"></div>
+   <div class="src" id="hsrc"></div>
+  </div>
+ </div>
+ <div class="pop" id="pop" aria-label="محبوب‌ترین رمزارزها"></div>
 </div>
 
-<div class="w"><div class="stats rv">
-  <div class="st"><b class="num" data-c="320" data-s="K+">0</b><span>کاربر فعال</span></div>
-  <div class="st"><b class="num" data-c="48" data-p="$" data-s="B">0</b><span>حجم معاملات</span></div>
-  <div class="st"><b class="num" data-c="120" data-s="+">0</b><span>رمزارز</span></div>
-  <div class="st"><b class="num" data-c="12" data-s="ms">0</b><span>اجرای سفارش</span></div>
-</div></div>
-
 <section id="market" class="w">
-  <div class="sh rv"><div><span class="ey">بازار</span><h2>قیمت لحظه‌ای رمزارزها</h2></div><p>قیمت‌ها هر چند ثانیه به‌روز می‌شوند. اعداد نمایشی هستند.</p></div>
-  <div class="mk rv"><table><thead><tr><th>نام</th><th>قیمت</th><th>تغییر ۲۴ساعته</th><th class="hide-s">حجم</th><th class="hide-s">۷ روز</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div class="sh">
+  <div><span class="ey">قیمت لحظه‌ای</span><h2>بازار رمزارزها</h2></div>
+  <div class="mtools">
+   <div class="tabs" role="tablist"><button class="on" data-t="pop">محبوب</button><button data-t="gain">بیشترین رشد</button><button data-t="lose">بیشترین افت</button><button data-t="new">جدیدترین</button></div>
+   <div class="tabs"><button class="on" data-c="irt">تومان</button><button data-c="usd">تتر</button></div>
+  </div>
+ </div>
+ <div class="mk"><table>
+  <thead><tr><th>نام رمزارز</th><th>آخرین قیمت</th><th>تغییر ۲۴ ساعت</th><th class="hs">حجم ۲۴ ساعت</th><th class="hm">نمودار ۷ روز</th><th class="buy"></th></tr></thead>
+  <tbody id="mbody"></tbody>
+ </table></div>
+ <div class="mnote"><span id="mnote"></span><span id="mtime"></span></div>
+</section>
+
+<section id="quick" class="w">
+ <div class="qt">
+  <div class="rv">
+   <span class="ey">خرید و فروش سریع</span><h2>در کمتر از ۱۰ ثانیه<br>معامله‌تان را ثبت کنید</h2>
+   <p class="lead" style="margin-top:12px">بدون نیاز به دانش تخصصی و دفتر سفارش؛ مبلغ را وارد کنید، قیمت نهایی را ببینید و با یک کلیک خرید کنید.</p>
+   <ul class="ck">
+    <li><svg class="i"><use href="#chk"/></svg>قیمت تضمینی تا ۱۵ ثانیه پس از استعلام</li>
+    <li><svg class="i"><use href="#chk"/></svg>واریز آنی به کیف پول نوا ترید</li>
+    <li><svg class="i"><use href="#chk"/></svg>بدون کارمزد پنهان؛ هزینه نهایی پیش از تأیید</li>
+   </ul>
+  </div>
+  <form class="box rv" id="qform" onsubmit="return false">
+   <div class="seg" id="qseg"><button type="button" class="on" data-s="buy">خرید</button><button type="button" data-s="sell">فروش</button></div>
+   <label class="fld"><span id="qpay">پرداخت می‌کنید (تومان)</span><input id="qin" inputmode="decimal" value="۱۰٬۰۰۰٬۰۰۰" aria-label="مبلغ" maxlength="20"></label>
+   <label class="fld"><select id="qcoin" aria-label="انتخاب رمزارز"></select><input id="qout" readonly aria-label="مقدار دریافتی"></label>
+   <div class="qrow"><span>نرخ لحظه‌ای</span><span class="num" id="qrate">—</span></div>
+   <div class="qrow"><span>کارمزد معامله (۰٫۲۵٪)</span><span class="num" id="qfee">—</span></div>
+   <button type="button" class="btn btn-p" id="qbtn">خرید آنی</button>
+  </form>
+ </div>
 </section>
 
 <section id="features" class="w">
-  <div class="sh rv"><div><span class="ey">امکانات</span><h2>هرچه یک معامله‌گر لازم دارد</h2></div><p>بدون پیچیدگی؛ ابزارهای حرفه‌ای در رابطی که همه بفهمند.</p></div>
-  <div class="feats rv">
-    <div class="ft"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><h3>اجرای فوق‌سریع</h3><p>سفارش‌ها به‌طور میانگین در ۱۲ میلی‌ثانیه اجرا می‌شوند.</p></div>
-    <div class="ft"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><h3>امنیت چندلایه</h3><p>۹۸٪ دارایی‌ها در کیف پول سرد و ورود دومرحله‌ای.</p></div>
-    <div class="ft"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg><h3>نمودار حرفه‌ای</h3><p>بیش از ۸۰ اندیکاتور و ابزار رسم در همه‌ی تایم‌فریم‌ها.</p></div>
-    <div class="ft"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>بازار ۲۴ ساعته</h3><p>هر ساعت از شبانه‌روز، هفت روز هفته معامله کن.</p></div>
-    <div class="ft"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><h3>هشدار قیمت</h3><p>وقتی قیمت به عدد دلخواهت رسید، فوراً خبردار شو.</p></div>
-    <div class="ft"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h3>پشتیبانی واقعی</h3><p>پاسخ‌گویی انسانی و فارسی، در تمام ساعات.</p></div>
+ <div class="sh rv"><div><span class="ey">چرا نوا ترید</span><h2>هرآنچه یک معامله‌گر حرفه‌ای لازم دارد</h2></div><p>از اولین خرید تا معاملات پیشرفته، ابزارهای نوا ترید همراه شماست.</p></div>
+ <div class="g3">
+  <div class="f rv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div><h3>تسویه آنی ریالی</h3><p>برداشت تومانی در کمتر از یک ساعت کاری با پشتیبانی همه بانک‌ها و شبا.</p></div>
+  <div class="f rv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>معامله پیشرفته</h3><p>دفتر سفارش، نمودار حرفه‌ای، سفارش حد ضرر و حد سود برای تریدرها.</p></div>
+  <div class="f rv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>خرید دوره‌ای</h3><p>سرمایه‌گذاری خودکار هفتگی یا ماهانه با هر مبلغ؛ بدون نگرانی از نوسان.</p></div>
+  <div class="f rv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>کارمزد رقابتی</h3><p>کارمزد پلکانی از ۰٫۱۰٪ و تخفیف ویژه برای حجم معاملات بالا.</p></div>
+  <div class="f rv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 13h2M3 10h18"/></svg></div><h3>کیف پول چندارزی</h3><p>نگهداری امن بیش از ۱۵۰ رمزارز با واریز و برداشت روی شبکه‌های مختلف.</p></div>
+  <div class="f rv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>پشتیبانی شبانه‌روزی</h3><p>تیم پشتیبانی فارسی‌زبان در تمام ساعات شبانه‌روز از طریق چت و تلفن.</p></div>
+ </div>
+</section>
+
+<section id="security" class="w">
+ <div class="sec rv">
+  <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+  <div>
+   <span class="ey">امنیت</span><h2>دارایی شما، اولویت اول ما</h2>
+   <p class="lead" style="margin-top:10px">زیرساخت نوا ترید بر پایه استانداردهای امنیتی بین‌المللی طراحی شده و به‌صورت مستمر ممیزی می‌شود.</p>
+   <div class="sl">
+    <div><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><p><b>کیف پول سرد</b><span>نگهداری ۹۵٪ دارایی‌ها به‌صورت آفلاین</span></p></div>
+    <div><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><p><b>ورود دومرحله‌ای</b><span>تأیید هر برداشت با کد یکبارمصرف</span></p></div>
+    <div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><p><b>ذخایر شفاف</b><span>گزارش ماهانه اثبات دارایی‌ها</span></p></div>
+    <div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><p><b>پایش ۲۴ ساعته</b><span>تشخیص خودکار فعالیت مشکوک</span></p></div>
+   </div>
   </div>
+ </div>
 </section>
 
 <section id="steps" class="w">
-  <div class="sh rv"><div><span class="ey">شروع</span><h2>چهار قدم تا اولین معامله</h2></div><p>کل مسیر کمتر از پنج دقیقه طول می‌کشد.</p></div>
-  <div class="steps">
-    <div class="sp rv"><b>۰۱</b><h3>ثبت‌نام</h3><p>با شماره موبایل، رایگان و سریع حساب بساز.</p></div>
-    <div class="sp rv"><b>۰۲</b><h3>احراز هویت</h3><p>مدارک را بارگذاری کن تا سقف معاملات باز شود.</p></div>
-    <div class="sp rv"><b>۰۳</b><h3>واریز</h3><p>با درگاه بانکی یا رمزارز حسابت را شارژ کن.</p></div>
-    <div class="sp rv"><b>۰۴</b><h3>معامله</h3><p>اولین سفارشت را در چند ثانیه ثبت کن.</p></div>
-  </div>
+ <div class="sh rv"><div><span class="ey">شروع کار</span><h2>در سه قدم معامله کنید</h2></div></div>
+ <div class="g3">
+  <div class="f step rv"><span class="n">۰۱</span><h3>ثبت‌نام و احراز هویت</h3><p>با شماره موبایل ثبت‌نام کنید و احراز هویت را در چند دقیقه آنلاین انجام دهید.</p></div>
+  <div class="f step rv"><span class="n">۰۲</span><h3>واریز تومان یا رمزارز</h3><p>از درگاه بانکی، واریز شناسه‌دار یا انتقال رمزارز حساب خود را شارژ کنید.</p></div>
+  <div class="f step rv"><span class="n">۰۳</span><h3>خرید و فروش</h3><p>با خرید سریع یا بازار حرفه‌ای، اولین معامله خود را ثبت کنید.</p></div>
+ </div>
 </section>
 
-<section id="faq" class="w"><div class="faq-wrap">
-  <div class="rv"><span class="ey">سوالات</span><h2>پرسش‌های رایج</h2><p style="color:var(--mut);margin-top:12px">جوابت اینجا نیست؟ پشتیبانی همیشه در دسترس است.</p></div>
-  <div class="rv" id="faqs"></div>
-</div></section>
+<section id="fees" class="w">
+ <div class="sh rv"><div><span class="ey">کارمزدها</span><h2>شفاف و پلکانی</h2></div><p>کارمزد هر معامله بر اساس حجم معاملات ۳۰ روز اخیر شما محاسبه می‌شود.</p></div>
+ <div class="fees rv"><table>
+  <thead><tr><th>سطح کاربری</th><th>حجم معاملات ۳۰ روزه</th><th>میکر</th><th>تیکر</th><th class="hs">تخفیف برداشت</th></tr></thead>
+  <tbody>
+   <tr><td><span class="lv"><i style="background:#c98b5a"></i>برنزی</span></td><td>تا ۱ میلیارد تومان</td><td class="num">۰٫۲۵٪</td><td class="num">۰٫۳۰٪</td><td class="hs">—</td></tr>
+   <tr><td><span class="lv"><i style="background:#b8c0cc"></i>نقره‌ای</span></td><td>۱ تا ۵ میلیارد تومان</td><td class="num">۰٫۲۰٪</td><td class="num">۰٫۲۵٪</td><td class="hs">۱۰٪</td></tr>
+   <tr><td><span class="lv"><i style="background:#f2c94c"></i>طلایی</span></td><td>۵ تا ۲۰ میلیارد تومان</td><td class="num">۰٫۱۵٪</td><td class="num">۰٫۲۰٪</td><td class="hs">۲۵٪</td></tr>
+   <tr><td><span class="lv"><i style="background:#7fe7ff"></i>الماس</span></td><td>بیش از ۲۰ میلیارد تومان</td><td class="num">۰٫۱۰٪</td><td class="num">۰٫۱۵٪</td><td class="hs">۵۰٪</td></tr>
+  </tbody></table></div>
+</section>
 
-<div class="w"><div class="end rv" id="join">
-  <h2>همین حالا شروع کن</h2><p>ثبت‌نام رایگان است و کمتر از دو دقیقه طول می‌کشد.</p>
-  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='ثبت شد ✓'"><input type="tel" placeholder="شماره موبایل" aria-label="شماره موبایل"><button class="btn btn-p">ثبت‌نام</button></form>
-</div></div>
+<section id="app" class="w">
+ <div class="app rv">
+  <div>
+   <span class="ey">اپلیکیشن نوا ترید</span><h2>بازار همیشه در جیب شما</h2>
+   <p class="lead" style="margin-top:10px">هشدار قیمت، خرید سریع و مدیریت کیف پول در اپلیکیشن اندروید و iOS؛ سبک، سریع و امن.</p>
+   <div class="stores">
+    <a href="#app" class="store"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg><span><small>دریافت از</small><b>گوگل‌پلی</b></span></a>
+    <a href="#app" class="store"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span><small>دانلود مستقیم</small><b>فایل APK</b></span></a>
+    <a href="#app" class="store"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><small>نسخه وب‌اپ</small><b>iOS</b></span></a>
+   </div>
+  </div>
+  <div class="phone" aria-hidden="true"><div class="pt">موجودی کل</div><div class="pb num">۴۸۲٬۶۵۰٬۰۰۰ <small style="font-size:.7rem;color:var(--mut)">تومان</small></div><div id="plist"></div></div>
+ </div>
+</section>
+
+<section id="faq" class="w">
+ <div class="sh rv" style="justify-content:center;text-align:center"><div><span class="ey">سؤالات متداول</span><h2>پاسخ پرسش‌های پرتکرار</h2></div></div>
+ <div class="faq rv">
+  <details><summary>احراز هویت چقدر زمان می‌برد؟<svg class="i"><use href="#plus"/></svg></summary><p>احراز هویت پایه به‌صورت خودکار و معمولاً در کمتر از ۱۰ دقیقه انجام می‌شود.</p></details>
+  <details><summary>حداقل مبلغ خرید چقدر است؟<svg class="i"><use href="#plus"/></svg></summary><p>از ۱۰۰ هزار تومان می‌توانید هر رمزارزی را خریداری کنید.</p></details>
+  <details><summary>برداشت تومانی چه زمانی به حسابم می‌نشیند؟<svg class="i"><use href="#plus"/></svg></summary><p>برداشت‌ها در چرخه‌های پایا تسویه می‌شوند؛ در ساعات کاری معمولاً کمتر از یک ساعت.</p></details>
+  <details><summary>دارایی من چگونه محافظت می‌شود؟<svg class="i"><use href="#plus"/></svg></summary><p>بخش عمده دارایی‌ها در کیف پول سرد چندامضایی نگهداری می‌شود و همه برداشت‌ها با تأیید دومرحله‌ای انجام می‌شوند.</p></details>
+  <details><summary>قیمت‌های سایت از کجا می‌آیند؟<svg class="i"><use href="#plus"/></svg></summary><p>قیمت‌ها به‌صورت لحظه‌ای از چند منبع معتبر بازار دریافت و هر ۴۵ ثانیه به‌روزرسانی می‌شوند.</p></details>
+ </div>
+</section>
+
+<section id="blog" class="w">
+ <div class="sh rv"><div><span class="ey">آموزش و بلاگ</span><h2>یاد بگیرید، بعد معامله کنید</h2></div><a href="#blog" class="btn btn-g btn-sm">همه مقالات</a></div>
+ <div class="g3">
+  <a href="#blog" class="post rv"><span class="pv" style="background:linear-gradient(135deg,#f7931a,#5a2e00)"><svg class="i" viewBox="0 0 24 24"><path d="M9 7h5a2.5 2.5 0 0 1 0 5H9zM9 12h6a2.5 2.5 0 0 1 0 5H9zM9 5v14M12 5V3M12 21v-2"/></svg></span><div><small>آموزش مبتدی</small><h3>بیت‌کوین چیست و چطور اولین خرید را انجام دهیم؟</h3><p>راهنمای قدم‌به‌قدم خرید امن بیت‌کوین برای تازه‌واردها.</p><time>۲۵ آذر ۱۴۰۵ · ۶ دقیقه مطالعه</time></div></a>
+  <a href="#blog" class="post rv"><span class="pv" style="background:linear-gradient(135deg,#26a17b,#0b3d2e)"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span><div><small>تحلیل بازار</small><h3>مرور هفتگی بازار: مسیر تتر و آلت‌کوین‌ها</h3><p>نگاهی به مهم‌ترین رویدادهای هفته و سطوح کلیدی قیمت.</p><time>۲۷ آذر ۱۴۰۵ · ۸ دقیقه مطالعه</time></div></a>
+  <a href="#blog" class="post rv"><span class="pv" style="background:linear-gradient(135deg,#627eea,#1b2350)"><svg class="i" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/></svg></span><div><small>امنیت</small><h3>۷ نکته طلایی برای حفاظت از حساب کاربری</h3><p>از رمز قوی تا تشخیص سایت‌های جعلی؛ چک‌لیست امنیت شما.</p><time>۲۸ آذر ۱۴۰۵ · ۵ دقیقه مطالعه</time></div></a>
+ </div>
+</section>
+
+<section id="about" class="w">
+ <div class="sh rv"><div><span class="ey">درباره ما</span><h2>نوا ترید؛ پلی امن به دنیای رمزارز</h2></div><p>نوا ترید با هدف ساده‌سازی معاملات رمزارز برای همه ایرانیان راه‌اندازی شد. تیم ما متشکل از متخصصان امنیت، مالی و فناوری است.</p></div>
+ <div class="g4">
+  <div class="f rv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>از ۱۳۹۸</h3><p>شش سال فعالیت مستمر در بازار رمزارز.</p></div>
+  <div class="f rv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.8"/></svg></div><h3>۱۲۰ متخصص</h3><p>در تیم‌های فنی، امنیت و پشتیبانی.</p></div>
+  <div class="f rv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/></svg></div><h3>امنیت پایدار</h3><p>ممیزی امنیتی منظم توسط تیم‌های مستقل.</p></div>
+  <div class="f rv"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 17.3 18.2 21l-1.6-7 5.4-4.7-7.2-.6L12 2 9.2 8.7 2 9.3 7.4 14l-1.6 7z"/></svg></div><h3>۴٫۸ از ۵</h3><p>میانگین رضایت کاربران در فروشگاه‌ها.</p></div>
+ </div>
+</section>
+
+<section id="contact" class="w">
+ <div class="ab">
+  <div class="f rv">
+   <span class="ey">تماس با ما</span><h2>با ما در ارتباط باشید</h2>
+   <p style="margin-top:8px">پیش از ثبت‌نام سؤالی دارید؟ کارشناسان ما پاسخگوی شما هستند.</p>
+   <div class="cinfo">
+    <a href="tel:02100000000"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="ltr">۰۲۱-۰۰۰۰-۰۰۰۰</span></a>
+    <a href="mailto:support@novatrade.example"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="ltr">support@novatrade.example</span></a>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>تهران، خیابان ولیعصر، برج نوا، طبقه ۱۲</div>
+   </div>
+  </div>
+  <form class="f cform rv" id="cform" novalidate>
+   <input name="n" placeholder="نام و نام خانوادگی" required maxlength="80" autocomplete="name" aria-label="نام">
+   <input name="m" placeholder="شماره موبایل (۰۹…)" required inputmode="tel" maxlength="11" pattern="09[0-9]{9}" autocomplete="tel" aria-label="موبایل">
+   <input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <textarea name="t" placeholder="پیام شما" required maxlength="1000" aria-label="پیام"></textarea>
+   <button class="btn btn-p">ارسال پیام</button>
+   <span class="ok" id="cok" role="status">پیام شما ثبت شد؛ به‌زودی با شما تماس می‌گیریم.</span>
+  </form>
+ </div>
+</section>
 </main>
 
-<footer><div class="w">
-  <div class="ft-g">
-    <div><a href="#" class="logo"><i></i>نوا ترید</a><p>پلتفرم معامله‌ی رمزارز با تمرکز بر سرعت، امنیت و سادگی.</p></div>
-    <div><h4>محصولات</h4><ul><li><a href="#">معامله سریع</a></li><li><a href="#">کیف پول</a></li><li><a href="#">اپلیکیشن</a></li></ul></div>
-    <div><h4>آموزش</h4><ul><li><a href="#">راهنمای شروع</a></li><li><a href="#">وبلاگ</a></li><li><a href="#faq">سوالات</a></li></ul></div>
-    <div><h4>شرکت</h4><ul><li><a href="#">درباره ما</a></li><li><a href="#">کارمزدها</a></li><li><a href="#">تماس</a></li></ul></div>
+<footer>
+ <div class="w ft">
+  <div>
+   <a href="#top" class="logo"><svg><use href="#logo"/></svg><span>نوا ترید<small>NOVA TRADE</small></span></a>
+   <p>بازار امن خرید و فروش رمزارز با قیمت لحظه‌ای تومانی، تسویه آنی و پشتیبانی شبانه‌روزی.</p>
+   <div class="soc">
+    <a href="#top" aria-label="تلگرام"><svg class="i" viewBox="0 0 24 24"><path d="m22 3-20 8 7 2 2 7 4-5 5 4z"/></svg></a>
+    <a href="#top" aria-label="اینستاگرام"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+    <a href="#top" aria-label="ایکس"><svg class="i" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+    <a href="#top" aria-label="لینکدین"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+   </div>
   </div>
-  <div class="copy"><span>© ۱۴۰۵ نوا ترید · طرح نمایشی</span><span>معامله‌ی رمزارز ریسک دارد؛ آگاهانه سرمایه‌گذاری کنید.</span></div>
-</div></footer>
+  <div><h4>بازار</h4><ul><li><a href="#market">قیمت لحظه‌ای</a></li><li><a href="#quick">خرید و فروش سریع</a></li><li><a href="#fees">کارمزدها</a></li><li><a href="#app">اپلیکیشن</a></li></ul></div>
+  <div><h4>نوا ترید</h4><ul><li><a href="#about">درباره ما</a></li><li><a href="#contact">تماس با ما</a></li><li><a href="#blog">آموزش و بلاگ</a></li><li><a href="#security">امنیت</a></li></ul></div>
+  <div><h4>پشتیبانی</h4><ul><li><a href="#faq">سؤالات متداول</a></li><li><a href="#contact">ثبت تیکت</a></li><li><a href="#faq">قوانین و مقررات</a></li><li><a href="#faq">حریم خصوصی</a></li></ul></div>
+  <div><h4>خبرنامه</h4><p style="margin-top:0">تحلیل هفتگی بازار را در ایمیل خود دریافت کنید.</p>
+   <form class="nl" id="nl"><input type="email" placeholder="ایمیل شما" required aria-label="ایمیل" maxlength="120"><button class="btn btn-p btn-sm" style="height:44px">عضویت</button></form>
+   <div class="badges"><span>پشتیبانی<br>۲۴/۷</span><span>کیف پول<br>سرد</span><span>اتصال<br>امن</span></div>
+  </div>
+ </div>
+ <div class="w fb">
+  <span>© ۱۴۰۵ نوا ترید — تمامی حقوق مادی و معنوی این وب‌سایت محفوظ است.</span>
+  <span class="credit">طراحی و توسعه با <svg viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="عشق"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg> توسط <a href="https://the-mohammad-dev.github.io/" target="_blank" rel="noopener"><i>M</i><b>mohammad.dev</b></a></span>
+ </div>
+</footer>
 
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],H=document.documentElement;
-const usd=(v,d=2)=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-$('#bg').onclick=()=>{const o=H.classList.toggle('mo');$('#bg').setAttribute('aria-expanded',o)};
-$$('#mn a').forEach((a,i)=>{a.style.transitionDelay=(.05+i*.05)+'s';a.onclick=()=>H.classList.remove('mo')});
-addEventListener('keydown',e=>e.key=='Escape'&&H.classList.remove('mo'));
-addEventListener('resize',()=>innerWidth>980&&H.classList.remove('mo'));
+(()=>{'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const faN=(n,d=0)=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:d}).format(n);
+const FA={BTC:'بیت‌کوین',ETH:'اتریوم',USDT:'تتر',BNB:'بی‌ان‌بی',SOL:'سولانا',XRP:'ریپل',DOGE:'دوج‌کوین',TON:'تون‌کوین',ADA:'کاردانو',TRX:'ترون',AVAX:'آوالانچ',SHIB:'شیبا',LINK:'چین‌لینک',DOT:'پولکادات',LTC:'لایت‌کوین',NOT:'نات‌کوین',PEPE:'پپه',SUI:'سویی',NEAR:'نیر',APT:'اپتوس',UNI:'یونی‌سواپ',ARB:'آربیتروم',OP:'اپتیمیزم',FIL:'فایل‌کوین'};
+const COL={BTC:'#f7931a',ETH:'#627eea',USDT:'#26a17b',BNB:'#f3ba2f',SOL:'#9945ff',XRP:'#2b3240',DOGE:'#c2a633',TON:'#0098ea',ADA:'#0033ad',TRX:'#ef0027',AVAX:'#e84142',SHIB:'#e0301e',LINK:'#2a5ada',DOT:'#e6007a',LTC:'#345d9d',NOT:'#333',PEPE:'#3d8b37',SUI:'#4da2ff',NEAR:'#00a07a',APT:'#2a2a2a',UNI:'#ff007a',ARB:'#28a0f0',OP:'#ff0420',FIL:'#0090ff'};
+const SYMS=Object.keys(FA),NEWS=['NOT','SUI','APT','ARB','OP','PEPE','TON','NEAR'];
+/* offline snapshot (USD) used until live data arrives or if every source fails */
+const FALLBACK=[['BTC',96500,1.8,38e9],['ETH',3420,2.4,19e9],['USDT',1,0.01,72e9],['BNB',690,-0.6,1.9e9],['SOL',192,3.9,4.1e9],['XRP',2.31,-1.2,6.2e9],['DOGE',0.38,4.6,3.4e9],['TON',5.6,-2.1,4.2e8],['ADA',0.98,1.1,1.2e9],['TRX',0.26,0.7,9e8],['AVAX',41,-3.4,7e8],['SHIB',0.000024,2.2,8e8],['LINK',24.5,5.1,1.1e9],['DOT',7.9,-1.7,4e8],['LTC',108,0.4,8.5e8],['NOT',0.0071,-4.8,1.3e8],['PEPE',0.000019,7.3,2.1e9],['SUI',4.3,6.2,1.5e9],['NEAR',5.9,-2.6,4.4e8],['APT',10.8,1.5,3.1e8],['UNI',14.2,3.3,5e8],['ARB',0.82,-0.9,4e8],['OP',2.05,-1.4,2.6e8],['FIL',5.7,0.8,2.9e8]].map(([s,p,c,v])=>({s,p,c,v}));
+const EST_RATE=82000; /* toman per USDT; only used when no Iranian source answers */
+const ST={coins:[],rate:EST_RATE,irLive:false,tab:'pop',cur:'irt',spark:{},logos:{},t:0};
+
+const get=(url,ms=4000)=>{const c=new AbortController(),id=setTimeout(()=>c.abort(),ms);return fetch(url,{signal:c.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).finally(()=>clearTimeout(id))};
+/* Iranian sources: toman prices, reachable inside Iran */
+async function nobitex(){const j=await get('https://api.nobitex.ir/market/stats?srcCurrency='+SYMS.map(s=>s.toLowerCase()).join(',')+'&dstCurrency=rls');const st=j.stats||{},u=st['usdt-rls'];if(!u||!+u.latest)throw 0;const rate=+u.latest/10,coins=[];
+ for(const s of SYMS){const o=st[s.toLowerCase()+'-rls'];if(!o||!+o.latest)continue;const irt=+o.latest/10;coins.push({s,irt,p:irt/rate,c:+o.dayChange||0,v:(+o.volumeDst||0)/10/rate})}return{rate,coins}}
+/* international sources: USD prices */
+async function gecko(){const j=await get('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=120&page=1&sparkline=true&price_change_percentage=24h',5000);const coins=[];
+ for(const o of j){const s=String(o.symbol).toUpperCase();if(!FA[s]||coins.some(c=>c.s===s))continue;coins.push({s,p:+o.current_price,c:+o.price_change_percentage_24h||0,v:+o.total_volume||0});
+  if(/^https:\/\//.test(o.image))ST.logos[s]=o.image;const sp=o.sparkline_in_7d&&o.sparkline_in_7d.price;if(sp&&sp.length)ST.spark[s]=sp.filter((_,i)=>i%4===0)}return{coins}}
+async function binance(){const list=SYMS.filter(s=>s!=='USDT').map(s=>'"'+s+'USDT"').join(',');const j=await get('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent('['+list+']'));
+ const coins=j.map(o=>({s:String(o.symbol).replace(/USDT$/,''),p:+o.lastPrice,c:+o.priceChangePercent,v:+o.quoteVolume})).filter(c=>FA[c.s]);coins.push({s:'USDT',p:1,c:0,v:7.2e10});return{coins}}
+async function coincap(){const j=await get('https://api.coincap.io/v2/assets?limit=120');const coins=[];for(const o of j.data||[]){if(FA[o.symbol])coins.push({s:o.symbol,p:+o.priceUsd,c:+o.changePercent24Hr||0,v:+o.volumeUsd24Hr||0})}return{coins}}
+async function klines(s){if(s==='USDT'||ST.spark[s])return;try{const j=await get('https://data-api.binance.vision/api/v3/klines?symbol='+s+'USDT&interval=4h&limit=42');ST.spark[s]=j.map(k=>+k[4])}catch(e){}}
+async function firstOk(fns){for(const f of fns){try{const r=await f();if(r&&r.coins&&r.coins.length>4)return r}catch(e){}}return null}
+
+async function load(){
+ const [ir,intl]=await Promise.all([firstOk([nobitex]),firstOk([gecko,binance,coincap])]);
+ if(ir||intl){const by={};(intl?intl.coins:[]).forEach(c=>by[c.s]={...c});if(ir){ST.rate=ir.rate;ST.irLive=true;ir.coins.forEach(c=>by[c.s]=Object.assign(by[c.s]||{},c))}
+  ST.coins=SYMS.filter(s=>by[s]).map(s=>by[s]);ST.t=Date.now();
+  try{localStorage.setItem('nt-snap-v1',JSON.stringify({coins:ST.coins,rate:ST.rate,irLive:ST.irLive,spark:ST.spark,logos:ST.logos,t:ST.t}))}catch(e){}
+ }else if(!ST.t){try{const sn=JSON.parse(localStorage.getItem('nt-snap-v1')||'null');const sc=sn&&Array.isArray(sn.coins)?sn.coins.filter(c=>c&&Object.hasOwn(FA,c.s)&&isFinite(c.p)&&isFinite(c.irt)).map(c=>({s:c.s,p:+c.p,irt:+c.irt,c:+c.c||0,v:+c.v||0})):[];if(sc.length){ST.coins=sc;ST.rate=+sn.rate||EST_RATE;ST.irLive=!!sn.irLive;for(const[k,v]of Object.entries(sn.spark||{}))if(Object.hasOwn(FA,k)&&Array.isArray(v)&&v.every(isFinite))ST.spark[k]=v.map(Number);for(const[k,v]of Object.entries(sn.logos||{}))if(Object.hasOwn(FA,k)&&/^https:\/\//.test(v))ST.logos[k]=v;ST.t=+sn.t||0}}catch(e){}}
+ ST.coins.forEach(c=>{if(!ST.irLive||!c.irt)c.irt=c.p*ST.rate});
+ render();
+ Promise.all(ST.coins.slice(0,14).map(c=>klines(c.s))).then(render);
+}
+
+/* Iranian-exchange number conventions: Persian digits, ٬ thousands, toman rounding */
+const irt=v=>v>=1000?faN(Math.round(v)):v>=1?faN(v,1):v>=0.01?faN(v,3):faN(v,6);
+const usd=v=>v>=1000?faN(v,2):v>=1?faN(v,3):v>=0.01?faN(v,4):faN(v,8);
+function vol(v,cur){if(cur==='irt'){const x=v*ST.rate;if(x>=1e12)return faN(x/1e12,1)+' همت';if(x>=1e9)return faN(x/1e9,1)+' میلیارد ت';return faN(x/1e6,1)+' میلیون ت'}if(v>=1e9)return faN(v/1e9,2)+' میلیارد $';return faN(v/1e6,1)+' میلیون $'}
+const pct=c=>'\u200E'+(c>=0?'+':'-')+faN(Math.abs(c),2)+'٪';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls=c=>c>=0?'up':'dn';
+function coin(s){const l=ST.logos[s];return '<span class="coin" style="background:'+(COL[s]||'#333')+'">'+(l?'<img src="'+esc(l)+'" alt="" width="34" height="34" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':esc(s.slice(0,4)))+'</span>'}
+function spark(s,c,w=110,h=34){const d=ST.spark[s];if(!d||d.length<3)return '<span class="spk" aria-hidden="true"></span>';
+ const mn=Math.min(...d),r=(Math.max(...d)-mn)||1;const pts=d.map((v,i)=>(i/(d.length-1)*w).toFixed(1)+','+(h-3-(v-mn)/r*(h-6)).toFixed(1)).join(' ');
+ const col=d[d.length-1]>=d[0]?'#3ddc97':'#ff6b7a';return '<svg class="spk" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'}
+function rows(){const a=ST.coins.filter(c=>c.s!=='USDT');if(ST.tab==='gain')return[...a].sort((x,y)=>y.c-x.c).slice(0,10);if(ST.tab==='lose')return[...a].sort((x,y)=>x.c-y.c).slice(0,10);if(ST.tab==='new')return NEWS.map(s=>a.find(c=>c.s===s)).filter(Boolean);return ST.coins.slice(0,12)}
+function renderTable(){const cur=ST.cur,est=cur==='irt'&&!ST.irLive;
+ $('#mbody').innerHTML=rows().map(c=>'<tr><td><div class="cn">'+coin(c.s)+'<span class="nm">'+esc(FA[c.s])+'<small>'+esc(c.s)+'</small></span></div></td><td class="pr num">'+(cur==='irt'?irt(c.irt):usd(c.p))+'<small>'+(cur==='irt'?(est?'تومان (تخمینی)':'تومان'):'USDT')+'</small></td><td><span class="chg num '+cls(c.c)+'">'+pct(c.c)+'</span></td><td class="hs num">'+vol(c.v,cur)+'</td><td class="hm">'+spark(c.s,c.c)+'</td><td class="buy"><a href="#quick" class="btn btn-g btn-sm" data-b="'+esc(c.s)+'">خرید</a></td></tr>').join('')}
+function render(){const by=s=>ST.coins.find(c=>c.s===s),est=!ST.irLive;
+ const hot=['BTC','ETH','USDT','SOL','TON'].map(by).filter(Boolean);
+ $('#hlist').innerHTML=hot.map(c=>'<div class="hrow">'+coin(c.s)+'<span class="nm">'+esc(FA[c.s])+'<small>'+esc(c.s)+' / IRT</small></span><span class="p num">'+irt(c.irt)+'<small class="'+cls(c.c)+'">'+pct(c.c)+'</small></span>'+spark(c.s,c.c,70,28)+'</div>').join('');
+ $('#plist').innerHTML=hot.map(c=>'<div class="hrow">'+coin(c.s)+'<span class="nm">'+FA[c.s]+'</span><span class="p num '+cls(c.c)+'">'+pct(c.c)+'</span></div>').join('');
+ $('#pop').innerHTML=['BTC','ETH','USDT','SOL','DOGE','XRP'].map(by).filter(Boolean).map(c=>'<a href="#market" class="pc"><span class="pc-h">'+coin(c.s)+FA[c.s]+'</span><b class="num">'+irt(c.irt)+' <small style="font-size:.7rem;color:var(--mut)">تومان</small></b><span class="num '+cls(c.c)+'">'+pct(c.c)+'</span></a>').join('');
+ const tk=ST.coins.slice(0,16).map(c=>'<span><b>'+FA[c.s]+'</b><span class="num">'+irt(c.irt)+' ت</span><span class="num '+cls(c.c)+'">'+pct(c.c)+'</span></span>').join('');$('#tick').innerHTML=tk+tk;
+ renderTable();
+ const r=faN(Math.round(ST.rate));
+ $('#hsrc').textContent=est?'قیمت تومانی تخمینی؛ بر پایه نرخ تتر '+r+' تومان':'قیمت‌ها به تومان و لحظه‌ای · تتر '+r+' تومان';
+ $('#mnote').textContent=(est?'قیمت‌های تومانی تخمینی‌اند و بر پایه نرخ تتر '+r+' تومان محاسبه شده‌اند · ':'')+'به‌روزرسانی خودکار هر ۴۵ ثانیه';
+ $('#mtime').textContent=ST.t?'آخرین به‌روزرسانی '+new Date(ST.t).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'';
+ fillSel();quote()}
+
+$$('[data-t]').forEach(b=>b.onclick=()=>{$$('[data-t]').forEach(x=>x.classList.toggle('on',x===b));ST.tab=b.dataset.t;renderTable()});
+$$('[data-c]').forEach(b=>b.onclick=()=>{$$('[data-c]').forEach(x=>x.classList.toggle('on',x===b));ST.cur=b.dataset.c;renderTable()});
+/* quick trade widget (visual only) */
+let side='buy';
+const toEn=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g,'.').replace(/[^0-9.]/g,'');
+function fillSel(){const sel=$('#qcoin'),cur=sel.value||'USDT';sel.innerHTML=ST.coins.slice(0,12).map(c=>'<option value="'+esc(c.s)+'">'+esc(c.s)+'</option>').join('');sel.value=ST.coins.some(c=>c.s===cur)?cur:'USDT'}
+function quote(){const c=ST.coins.find(x=>x.s===$('#qcoin').value);if(!c)return;const a=+toEn($('#qin').value)||0,fee=a*.0025;
+ $('#qout').value=side==='buy'?faN((a-fee)/c.irt,c.irt>1e5?6:2):faN((a-fee)*c.irt);
+ $('#qrate').textContent=irt(c.irt)+' تومان';$('#qfee').textContent=side==='buy'?faN(Math.round(fee))+' تومان':faN(fee,6)+' '+c.s}
+$('#qin').addEventListener('input',e=>{const v=toEn(e.target.value);const [i,d]=v.split('.');e.target.value=v?faN(+i||0)+(d!==undefined?'٫'+d.replace(/[0-9]/g,x=>'۰۱۲۳۴۵۶۷۸۹'[x]):''):'';quote()});
+$('#qcoin').addEventListener('change',quote);
+$$('#qseg button').forEach(b=>b.onclick=()=>{side=b.dataset.s;$$('#qseg button').forEach(x=>x.classList.toggle('on',x===b));$('#qseg').classList.toggle('sell',side==='sell');
+ $('#qpay').textContent=side==='buy'?'پرداخت می‌کنید (تومان)':'فروش می‌کنید (مقدار)';$('#qbtn').textContent=side==='buy'?'خرید آنی':'فروش آنی';$('#qbtn').classList.toggle('sell',side==='sell');$('#qin').value=side==='buy'?'۱۰٬۰۰۰٬۰۰۰':'۱';quote()});
+$('#qbtn').onclick=()=>{location.hash='#contact'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){$('#qcoin').value=b.dataset.b;quote()}});
+/* menus */
+const burger=$('.burger');burger.onclick=()=>{const o=document.body.classList.toggle('mo');burger.setAttribute('aria-expanded',o)};
+$$('.mnav a').forEach(a=>a.onclick=()=>{document.body.classList.remove('mo');burger.setAttribute('aria-expanded','false')});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['market','quick','fees','blog','about','contact'].forEach(id=>io2.observe(document.getElementById(id)));
+addEventListener('scroll',()=>{if(scrollY<300)$$('.menu a').forEach((a,i)=>a.classList.toggle('on',i===0))},{passive:true});
+/* forms: client-side validation + honeypot (demo, nothing is sent) */
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const ok=()=>{f.reset();const k=$('#cok');k.style.display='block';clearTimeout(k._t);k._t=setTimeout(()=>k.style.display='none',5000)};if(f.hp.value)return ok();if(!f.checkValidity()){f.reportValidity();return}ok()});
+$('#nl').addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input');if(!i.checkValidity()){i.reportValidity();return}i.value='';i.placeholder='عضویت شما ثبت شد'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-$$('.rv').forEach((e,i)=>{if(e.closest('.hero'))e.style.transitionDelay=i*.08+'s';io.observe(e)});
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.c,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=(el.dataset.p||'')+v+(el.dataset.s||'');k<1&&requestAnimationFrame(f)})(t0)}));
-$$('[data-c]').forEach(e=>co.observe(e));
-/* chart */
-const cv=$('#chart'),cx=cv.getContext('2d');let pts=[];
-function gen(n){let v=94000;pts=[];for(let i=0;i<n;i++){v+=(Math.random()-.46)*420;pts.push(v)}}
-function draw(){const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=w*r;cv.height=h*r;cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,w,h);
- const mn=Math.min(...pts),mx=Math.max(...pts),X=i=>i/(pts.length-1)*(w-6),Y=v=>10+(1-(v-mn)/(mx-mn||1))*(h-24);
- cx.strokeStyle='rgba(255,255,255,.05)';cx.lineWidth=1;for(let i=1;i<4;i++){cx.beginPath();cx.moveTo(0,h*i/4);cx.lineTo(w,h*i/4);cx.stroke()}
- cx.beginPath();pts.forEach((v,i)=>i?cx.lineTo(X(i),Y(v)):cx.moveTo(0,Y(v)));cx.strokeStyle='#c8f560';cx.lineWidth=2;cx.lineJoin='round';cx.stroke();
- cx.lineTo(X(pts.length-1),h);cx.lineTo(0,h);cx.closePath();const g=cx.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(200,245,96,.18)');g.addColorStop(1,'rgba(200,245,96,0)');cx.fillStyle=g;cx.fill();
- cx.beginPath();cx.arc(X(pts.length-1),Y(pts.at(-1)),4,0,7);cx.fillStyle='#c8f560';cx.fill()}
-gen(90);draw();addEventListener('resize',draw);
-$$('#tfs button').forEach(b=>b.onclick=()=>{$$('#tfs button').forEach(x=>x.classList.toggle('on',x==b));gen(60+Math.random()*60|0);draw()});
-/* order book */
-function book(p){const mk=(s)=>Array.from({length:7},(_,i)=>{const pr=p+(s*(i+1)*(4+Math.random()*6)),q=(Math.random()*1.4+.05),w=Math.random()*90+10;return`<div class="row"><i style="width:${w}%;background:${s>0?'var(--r)':'var(--g)'}"></i><span class="num ${s>0?'dn':'up'}">${pr.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2})}</span><span class="num">${q.toFixed(4)}</span></div>`});
- $('#asks').innerHTML=mk(1).reverse().join('');$('#bids').innerHTML=mk(-1).join('');$('#mid').textContent=p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-/* trade box */
-function tot(){const p=parseFloat($('#ip').value.replace(/,/g,''))||0,q=parseFloat($('#iq').value)||0;$('#tot').textContent=usd(p*q)}
-$('#ip').oninput=$('#iq').oninput=tot;
-$$('#seg button').forEach(b=>b.onclick=()=>{const s=b.dataset.s=='s';$$('#seg button').forEach(x=>x.classList.toggle('on',x==b));$('#seg').classList.toggle('sell',s);const go=$('#go');go.textContent=s?'فروش بیت‌کوین':'خرید بیت‌کوین';go.style.background=s?'var(--r)':'var(--g)';go.style.color=s?'#1a0508':'#06140d'});
-$$('#pcts button').forEach((b,i)=>b.onclick=()=>{$$('#pcts button').forEach(x=>x.classList.toggle('on',x==b));$('#iq').value=(0.0125*(i+1)).toFixed(4);tot()});
-/* market */
-const M=[['بیت‌کوین','BTC','₿',96420.18,2.41,'#f7931a','28.4B'],['اتریوم','ETH','Ξ',3412,1.86,'#627eea','14.2B'],['تتر','USDT','₮',1,0.01,'#26a17b','61.0B'],['سولانا','SOL','◎',182.4,-1.32,'#9945ff','3.9B'],['بی‌ان‌بی','BNB','B',612.7,0.74,'#e0a91f','1.8B'],['ریپل','XRP','X',2.31,-0.62,'#3a3f4b','2.6B']];
-const fp=p=>usd(p,p<10?4:2);
-const spark=up=>{let v=16,d='';for(let i=0;i<=12;i++){v+=(Math.random()-(up?.62:.38))*6;v=Math.max(3,Math.min(29,v));d+=(i?'L':'M')+(i*8)+' '+v.toFixed(1)}return`<svg class="spark" viewBox="0 0 96 32"><path d="${d}" fill="none" stroke="${up?'#3ddc97':'#ff6b7a'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`};
-$('#rows').innerHTML=M.map((m,i)=>`<tr><td><div class="pair"><span class="coin" style="background:${m[5]}">${m[2]}</span><div>${m[0]}<small>${m[1]}</small></div></div></td><td class="num" id="p${i}">${fp(m[3])}</td><td class="num ${m[4]>=0?'up':'dn'}">${m[4]>=0?'+':''}${m[4]}%</td><td class="num hide-s">$${m[6]}</td><td class="hide-s">${spark(m[4]>=0)}</td></tr>`).join('');
-book(M[0][3]);
-setInterval(()=>{const i=Math.random()*M.length|0;if(M[i][1]=='USDT')return;const d=(Math.random()-.48)*M[i][3]*.0015;M[i][3]+=d;const el=$('#p'+i);el.textContent=fp(M[i][3]);el.className='num';void el.offsetWidth;el.className='num '+(d>=0?'flash-up':'flash-dn');
- if(i==0){$('#px').textContent=fp(M[0][3]);pts.push(M[0][3]);pts.shift();draw();book(M[0][3])}},1600);
-/* faq */
-const F=[['آیا ثبت‌نام هزینه دارد؟','خیر؛ ساخت حساب کاملاً رایگان است و فقط روی معاملات کارمزد ۰٫۱٪ دریافت می‌شود.'],['دارایی‌های من کجا نگهداری می‌شود؟','۹۸٪ دارایی‌ها در کیف پول سرد و آفلاین نگهداری می‌شود و باقی برای برداشت سریع در دسترس است.'],['برداشت چقدر طول می‌کشد؟','برداشت ریالی در اولین سیکل پایا و برداشت رمزارز معمولاً کمتر از ۳۰ دقیقه انجام می‌شود.'],['حداقل مبلغ معامله چقدر است؟','می‌توانی با مبلغی بسیار کم شروع کنی؛ حداقل سفارش معادل ۵ دلار است.']];
-$('#faqs').innerHTML=F.map(f=>`<details><summary>${f[0]}<i></i></summary><div class="ans"><div><p>${f[1]}</p></div></div></details>`).join('');
-$$('#faqs details').forEach(d=>d.querySelector('summary').onclick=e=>{e.preventDefault();if(d.classList.contains('op')){d.classList.remove('op');setTimeout(()=>d.open=false,400)}else{d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('op')))}});
+$$('.rv').forEach(el=>io.observe(el));
+/* boot: render snapshot instantly (no empty table), then live data every 45 s */
+ST.coins=FALLBACK.map(c=>({...c,irt:c.p*EST_RATE}));render();
+load();setInterval(()=>{if(!document.hidden)load()},45000);
+})();
 </script>
 </body>
 </html>

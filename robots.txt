@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /ava-clinic/clinic-admin.html
 
 Sitemap: https://the-mohammad-dev.github.io/sitemap.xml

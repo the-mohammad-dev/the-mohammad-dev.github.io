@@ -2,8 +2,12 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رُزلین | استودیو کاشت ناخن</title>
+<meta name="description" content="رُزلین؛ استودیو کاشت، ژلیش و طراحی ناخن در زعفرانیه تهران. رزرو آنلاین نوبت، اتاق امتحان طرح و فروشگاه محصولات مراقبتی.">
+<meta name="theme-color" content="#3d1027">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'><defs><linearGradient id='lgR' x1='.15' y1='0' x2='.85' y2='1'><stop offset='0' stop-color='%23f9c0d0'/><stop offset='.5' stop-color='%23d6336c'/><stop offset='1' stop-color='%233d1027'/></linearGradient></defs><path d='M20 2.5c8.6 0 13.5 10 13.5 21.5S27.6 45.5 20 45.5 6.5 35.5 6.5 24 11.4 2.5 20 2.5Z' fill='url(%23lgR)'/><path d='M13.6 11.5c-1.6 3.6-2.4 7.6-2.4 11.6' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='2.2' stroke-linecap='round'/><path d='M20.4 35.6c-3.6.2-6-2.4-5-5.2.9-2.6 4.4-3.2 6.2-1.4 1.5 1.5.8 4-1.2 4.2-1.7.2-2.5-1.6-1.4-2.6' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round'/><path d='M21.3 36.2c3.2-.8 5.2-3.6 5-7' fill='none' stroke='%23fff' stroke-opacity='.8' stroke-width='1.5' stroke-linecap='round'/><path d='M34 3.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z' fill='%23e7a33c'/></svg>">
 <style>
 @font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Regular.ttf);font-weight:400}
 @font-face{font-family:V;src:url(trade-home-files/Vazirmatn-SemiBold.ttf);font-weight:500 600}
@@ -39,8 +43,12 @@ h1,h2,h3{line-height:1.35;color:var(--plum)}
 header.top{position:sticky;top:0;z-index:50;background:#fbf3f4e6;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:18px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--plum)}
-.logo i{width:20px;height:30px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:linear-gradient(160deg,#fff 5%,#f08fac 45%,#d6336c 100%);box-shadow:inset -3px -4px 6px #ffffff70,0 4px 10px -4px #d6336c}
-.logo small{display:block;font-size:10.5px;font-weight:500;color:var(--mu);margin-top:-6px}
+.logo .mk{width:34px;height:42px;flex:none;filter:drop-shadow(0 6px 10px #d6336c40)}
+.logo>span{line-height:1.25}
+.logo b{display:block;font-weight:900;letter-spacing:-.3px}
+.logo small{display:block;font-size:10px;font-weight:600;color:var(--mu);letter-spacing:.4px;margin-top:2px}
+footer .logo small{color:#d7a9b8}
+.si{width:1em;height:1em;vertical-align:-.15em;flex:none}
 .menu{display:flex;gap:4px}
 .menu a{padding:8px 14px;border-radius:999px;font-size:14.5px;font-weight:600;color:#5a3a48;transition:.2s}
 .menu a:hover,.menu a.on{background:var(--bl);color:var(--hot)}
@@ -78,10 +86,15 @@ header.top{position:sticky;top:0;z-index:50;background:#fbf3f4e6;backdrop-filter
 .slot{width:40px;height:40px;border-radius:12px;background:var(--bl);display:grid;place-items:center;color:var(--hot);font-weight:900}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);z-index:-1}
 /* marquee of colours */
-.shades{background:var(--plum);padding:22px 0;overflow:hidden}
-.shades .row{display:flex;gap:38px;width:max-content;animation:mq 40s linear infinite}
-.shades .it{display:flex;align-items:center;gap:12px;color:#f9d3de;font-weight:600;white-space:nowrap}
-.shades .it i{width:16px;height:24px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;box-shadow:inset -3px -4px 5px #ffffff55}
+.shades{position:relative;background:linear-gradient(90deg,#2e0b1d,#3d1027 30%,#4a1531 50%,#3d1027 70%,#2e0b1d);padding:18px 0;overflow:hidden;border-block:1px solid #ffffff14;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.shades .row{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.shades:hover .row{animation-play-state:paused}
+.shades .it{display:flex;align-items:center;gap:10px;color:#f6d7e0;font-weight:600;font-size:13.5px;white-space:nowrap;padding:7px 16px 7px 12px;border-radius:99px;background:#ffffff0d;border:1px solid #ffffff1a}
+.shades .it i{width:14px;height:20px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;box-shadow:inset -2px -3px 4px #00000030,inset 2px 2px 3px #ffffff70,0 0 0 2px #ffffff22;position:relative}
+.shades .it small{font-size:11px;color:#c995a8;font-weight:500;direction:ltr}
+.shades .sp{color:#e7a33c;display:flex;align-items:center}
+.shades .sp svg{width:12px;height:12px}
+@media(prefers-reduced-motion:reduce){.shades .row{animation:none}.rv{transition:none;opacity:1;transform:none}}
 @keyframes mq{to{transform:translateX(50%)}}
 /* services home */
 .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -97,21 +110,19 @@ header.top{position:sticky;top:0;z-index:50;background:#fbf3f4e6;backdrop-filter
 .price small{font-weight:500;color:var(--mu);font-size:12px}
 .mini{font-size:13px;font-weight:700;color:var(--hot);display:inline-flex;align-items:center;gap:4px}
 /* try-on studio */
-.studio{background:linear-gradient(180deg,var(--bl),var(--bg));border-radius:40px;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
-.hand{position:relative;height:420px;border-radius:30px;background:radial-gradient(circle at 50% 30%,#fff 0%,#fbe7ec 60%,#f4d0da 100%);display:flex;align-items:flex-end;justify-content:center;gap:18px;padding-bottom:60px;overflow:hidden;border:1px solid #fff}
-.finger{position:relative;width:62px;border-radius:32px 32px 0 0;background:linear-gradient(90deg,#e9bca4,#f6d6c3 45%,#e7b89f);display:flex;justify-content:center}
-.finger:after{content:"";position:absolute;bottom:-60px;left:0;right:0;height:60px;background:linear-gradient(90deg,#e9bca4,#f6d6c3 45%,#e7b89f)}
-.finger .nl{position:absolute;top:8px;width:46px;height:64px;transition:all .45s cubic-bezier(.3,1.4,.5,1);overflow:hidden}
-.finger .nl:after{content:"";position:absolute;top:8%;right:22%;width:16%;height:42%;border-radius:99px;background:#ffffffaa;filter:blur(1px)}
-.sh-almond .nl{border-radius:50% 50% 40% 40%/70% 70% 30% 30%;height:72px;top:-6px}
-.sh-square .nl{border-radius:8px 8px 14px 14px}
-.sh-coffin .nl{clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);border-radius:0 0 12px 12px;height:76px;top:-10px}
-.sh-stiletto .nl{clip-path:polygon(50% 0,100% 72%,100% 100%,0 100%,0 72%);height:84px;top:-18px}
-.sh-oval .nl{border-radius:50%/40% 40% 60% 60%}
-.fn-matte .nl:after{opacity:0}
-.fn-chrome .nl{background-image:linear-gradient(120deg,#ffffff00 20%,#ffffffcc 45%,#ffffff00 60%)!important;background-blend-mode:screen}
-.fn-glitter .nl{background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffe6a8 1px,transparent 1.5px)!important;background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
-.f1{height:190px}.f2{height:250px}.f3{height:270px}.f4{height:240px}.f5{height:150px;margin-top:auto}
+.studio{background:linear-gradient(180deg,var(--bl),var(--bg));border-radius:40px;padding:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.tryimg{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:#d9b99c;box-shadow:0 40px 70px -40px #8d2a50;border:6px solid #fff}
+.tryimg>img,.tryimg>svg{position:absolute;inset:0;width:100%;height:100%}
+.tryimg>img{object-fit:cover}
+.tryimg svg .nail{transition:opacity .25s}
+.tryimg .meta{position:absolute;bottom:14px;right:14px;left:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none}
+.tryimg .meta span{background:#ffffffe6;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--plum);box-shadow:0 8px 20px -10px #3d1027}
+.studio>*{min-width:0}
+.fins{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.fins button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 4px 6px;font-size:11.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.2s;color:#5a3a48;line-height:1.3}
+.fins button i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px #0000001a}
+.fins button:hover{border-color:var(--rose)}
+.fins button.on{border-color:var(--hot);box-shadow:0 0 0 3px #d6336c1a;color:var(--plum);font-weight:700}
 .stbadge{position:absolute;top:18px;right:18px;background:#fff;border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--plum);box-shadow:0 8px 20px -10px #8d2a50}
 .opt h4{font-size:14px;color:var(--plum);margin:20px 0 10px;display:flex;justify-content:space-between}
 .opt h4 span{color:var(--mu);font-weight:500}
@@ -124,9 +135,9 @@ header.top{position:sticky;top:0;z-index:50;background:#fbf3f4e6;backdrop-filter
 .sumbox{margin-top:24px;background:#fff;border-radius:20px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line)}
 .sumbox b{font-size:20px;color:var(--plum)}
 /* gallery strip */
-.gal{columns:4;column-gap:16px}
-.gal figure{break-inside:avoid;margin-bottom:16px;border-radius:22px;overflow:hidden;position:relative;cursor:zoom-in}
-.gal img{width:100%;transition:.5s}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gal figure{border-radius:22px;overflow:hidden;position:relative;cursor:zoom-in;aspect-ratio:4/5;background:var(--bl)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gal figure:hover img{transform:scale(1.05)}
 .gal figcaption{position:absolute;inset:auto 10px 10px;background:#ffffffe8;border-radius:14px;padding:8px 12px;font-size:12.5px;display:flex;justify-content:space-between;opacity:0;transform:translateY(8px);transition:.3s}
 .gal figure:hover figcaption{opacity:1;transform:none}
@@ -165,7 +176,17 @@ footer .logo{color:#fff}
 .nl-form{display:flex;background:#ffffff14;border-radius:99px;padding:5px;margin-top:12px}
 .nl-form input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:0 14px;color:#fff}
 .nl-form input::placeholder{color:#d7a9b8}
-.copy{border-top:1px solid #ffffff22;margin-top:40px;padding-top:20px;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.copy{border-top:1px solid #ffffff22;margin-top:40px;padding-top:20px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.credit{display:inline-flex;align-items:center;gap:6px;color:#d7a9b8}
+.credit a{display:inline-flex;align-items:center;gap:6px;font-weight:800;background:linear-gradient(90deg,#f9a8c0,#f6d38b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.credit a i{font-style:normal;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:900;color:#3d1027;background:linear-gradient(135deg,#f9a8c0,#f6d38b)}
+.soc{display:flex;gap:8px;margin-top:16px}
+.soc a{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#ffffff12;border:1px solid #ffffff1f;color:#f9d3de;transition:.2s}
+.soc a:hover{background:var(--hot);color:#fff;transform:translateY(-2px)}
+.soc svg{width:18px;height:18px}
+.fc li{display:flex;gap:10px;align-items:flex-start}
+.fc svg{width:17px;height:17px;flex:none;margin-top:5px;color:#f9a8c0}
+.empty .art{width:170px;height:150px;margin:0 auto 14px;display:block}
 /* inner pages */
 .phead{padding:50px 0 30px;text-align:center}
 .phead h1{font-size:clamp(28px,4vw,46px);font-weight:900}
@@ -270,7 +291,6 @@ footer .logo{color:#fff}
 .x{border:0;background:transparent;cursor:pointer;color:var(--mu);font-size:20px}
 .x:hover{color:#d93636}
 .empty{text-align:center;padding:60px 20px}
-.empty .nailbig{width:70px;height:100px;margin:0 auto 18px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:var(--pearl);border:2px solid var(--rose);transform:rotate(-12deg)}
 .empty h3{font-size:22px}
 .empty p{color:var(--mu);margin:6px 0 20px}
 mark{background:#f9d3de;color:var(--plum);border-radius:4px;padding:0 2px}
@@ -298,12 +318,23 @@ mark{background:#f9d3de;color:var(--plum);border-radius:4px;padding:0 2px}
 .vals div{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
 .vals b{color:var(--plum);display:block;margin-bottom:4px}
 .vals p{font-size:13.5px;color:var(--mu)}
-.map{height:100%;min-height:300px;border-radius:var(--r);background:linear-gradient(#f3d9e0 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,#f3d9e0 1px,transparent 1px) 0 0/34px 34px,#fdf6f8;position:relative;overflow:hidden;border:1px solid var(--line)}
-.map:before{content:"";position:absolute;left:-10%;right:-10%;top:55%;height:26px;background:#fff;transform:rotate(-12deg);box-shadow:0 0 0 1px #ecd3da}
-.map:after{content:"";position:absolute;top:-10%;bottom:-10%;left:40%;width:20px;background:#fff;transform:rotate(18deg);box-shadow:0 0 0 1px #ecd3da}
+.map{height:340px;border-radius:var(--r);background:linear-gradient(#f3d9e0 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,#f3d9e0 1px,transparent 1px) 0 0/34px 34px,#fdf6f8;position:relative;overflow:hidden;border:1px solid var(--line)}
 .pin{position:absolute;left:42%;top:38%;z-index:2;background:var(--hot);color:#fff;padding:8px 14px;border-radius:14px;font-size:13px;font-weight:700;box-shadow:0 14px 30px -10px #d6336c}
 .pin:after{content:"";position:absolute;bottom:-7px;right:20px;border:8px solid transparent;border-top-color:var(--hot);border-bottom:0}
-.cinfo{display:grid;gap:12px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.cgrid>*{min-width:0}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.8) hue-rotate(-10deg)}
+.cinfo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cinfo b{display:block;color:var(--plum);font-size:13px}
+.cinfo span{font-size:13.5px;line-height:1.7}
+.cinfo svg{width:20px;height:20px}
+.blog{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.post{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.post:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px #8d2a5080}
+.post .ph{aspect-ratio:4/3;overflow:hidden}.post .ph img{width:100%;height:100%;object-fit:cover}
+.post .bd{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.post small{color:var(--mu);font-size:12px;display:flex;gap:6px;align-items:center}
+.post h3{font-size:17px}.post p{color:var(--mu);font-size:13.5px;flex:1}
 .cinfo div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
 .cinfo i{width:40px;height:40px;border-radius:12px;background:var(--bl);display:grid;place-items:center;color:var(--hot);font-style:normal;flex:none}
 .nf{text-align:center;padding:60px 0 20px}
@@ -324,7 +355,7 @@ mark{background:#f9d3de;color:var(--plum);border-radius:4px;padding:0 2px}
 .shade{position:fixed;inset:0;background:#2a142055;z-index:110;display:none}
 .shade.on{display:block}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);background:var(--plum);color:#fff;padding:12px 22px;border-radius:99px;z-index:200;transition:.35s;font-size:14px;width:max-content;max-width:90vw;box-shadow:0 20px 40px -20px #000}
-.toast.on{transform:translate(-50%,0)}
+.toast{opacity:0;visibility:hidden}.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 .rv{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 /* responsive */
@@ -332,9 +363,10 @@ mark{background:#f9d3de;color:var(--plum);border-radius:4px;padding:0 2px}
  .menu{display:none}.burger{display:grid}
  .hero .wrap,.studio,.about-grid,.pd{grid-template-columns:1fr}
  .svc,.shop{grid-template-columns:repeat(2,1fr)}
- .gal{columns:3}
+ .gal{grid-template-columns:repeat(3,1fr)}
  .fgrid{grid-template-columns:1fr 1fr}
- .bk,.plist{grid-template-columns:1fr}
+ .bk,.plist,.cgrid{grid-template-columns:1fr}
+ .blog{grid-template-columns:1fr 1fr}
  .side,.ptabs{position:static}
  .ptabs{flex-direction:row;overflow-x:auto}
  .ptabs button{white-space:nowrap}
@@ -356,13 +388,11 @@ mark{background:#f9d3de;color:var(--plum);border-radius:4px;padding:0 2px}
  .chip.c1{right:auto;left:6px;bottom:30px}
  .chip{padding:9px 12px;font-size:12px}
  .studio{padding:22px;border-radius:28px;gap:24px}
- .hand{height:330px;gap:10px;padding-bottom:40px}
- .finger{width:46px}.finger .nl{width:34px;height:48px}
- .sh-almond .nl{height:54px}.sh-coffin .nl{height:58px}.sh-stiletto .nl{height:64px}
- .f1{height:150px}.f2{height:200px}.f3{height:220px}.f4{height:190px}.f5{height:120px}
+ .fins{grid-template-columns:repeat(4,1fr)}
+ .sumbox{flex-wrap:wrap}.sumbox .btn{white-space:nowrap;flex:1;justify-content:center}
  .svc{gap:12px}
  .scard .ph{height:180px}
- .gal{columns:2;column-gap:10px}.gal figure{margin-bottom:10px;border-radius:16px}
+ .gal{grid-template-columns:repeat(2,1fr);gap:10px}.gal figure{border-radius:16px}
  .team{grid-template-columns:1fr 1fr;gap:14px}
  .team .art:last-child{grid-column:1/-1;max-width:60%;margin-inline:auto}
  .revs{grid-template-columns:1fr}
@@ -385,6 +415,7 @@ mark{background:#f9d3de;color:var(--plum);border-radius:4px;padding:0 2px}
  .tbl .row .sumc{grid-column:3;grid-row:1}
  .tbl .row .x{grid-column:3;grid-row:2;justify-self:end}
  .vals{grid-template-columns:1fr}
+ .cgrid,.blog,.cinfo{grid-template-columns:1fr}
  .otp input{width:44px;height:52px}
  .box{padding:20px}
  .appt{flex-wrap:wrap}
@@ -393,12 +424,12 @@ mark{background:#f9d3de;color:var(--plum);border-radius:4px;padding:0 2px}
 </style>
 </head>
 <body>
-<div class="ann">🎀 تخفیف <b>۲۰٪</b> اولین کاشت با کد <b>ROSE20</b> — نوبت آنلاین ۲۴ ساعته</div>
+<div class="ann">تخفیف <b>۲۰٪</b> اولین کاشت با کد <b>ROSE20</b> — نوبت آنلاین ۲۴ ساعته</div>
 <header class="top">
  <div class="wrap nav">
-  <a href="#/" class="logo"><i></i><span>رُزلین<small>استودیو کاشت ناخن</small></span></a>
+  <a href="#/" class="logo" aria-label="رُزلین، صفحه اصلی"><svg class="mk" viewBox="0 0 40 48" aria-hidden="true"><defs><linearGradient id="lgR" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#f9c0d0"/><stop offset=".5" stop-color="#d6336c"/><stop offset="1" stop-color="#3d1027"/></linearGradient></defs><path d="M20 2.5c8.6 0 13.5 10 13.5 21.5S27.6 45.5 20 45.5 6.5 35.5 6.5 24 11.4 2.5 20 2.5Z" fill="url(#lgR)"/><path d="M13.6 11.5c-1.6 3.6-2.4 7.6-2.4 11.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/><path d="M20.4 35.6c-3.6.2-6-2.4-5-5.2.9-2.6 4.4-3.2 6.2-1.4 1.5 1.5.8 4-1.2 4.2-1.7.2-2.5-1.6-1.4-2.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 36.2c3.2-.8 5.2-3.6 5-7" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/><path d="M34 3.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#e7a33c"/></svg><span><b>رُزلین</b><small>استودیو کاشت ناخن</small></span></a>
   <nav class="menu">
-   <a href="#/">خانه</a><a href="#/services">خدمات و قیمت</a><a href="#/gallery">نمونه‌کارها</a><a href="#/shop">فروشگاه</a><a href="#/about">درباره ما</a><a href="#/contact">تماس</a>
+   <a href="#/">خانه</a><a href="#/services">خدمات و قیمت</a><a href="#/gallery">نمونه‌کارها</a><a href="#/shop">فروشگاه</a><a href="#/blog">مجله</a><a href="#/about">درباره ما</a><a href="#/contact">تماس با ما</a>
   </nav>
   <div class="tools">
    <a class="ico" href="#/search" aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
@@ -411,28 +442,29 @@ mark{background:#f9d3de;color:var(--plum);border-radius:4px;padding:0 2px}
 </header>
 <div class="shade" id="sh"></div>
 <aside class="drawer" id="dr">
- <a href="#/" class="logo" style="margin-bottom:14px"><i></i><span>رُزلین</span></a>
- <a href="#/">خانه</a><a href="#/services">خدمات و قیمت</a><a href="#/book">رزرو نوبت</a><a href="#/gallery">نمونه‌کارها</a><a href="#/shop">فروشگاه</a><a href="#/about">درباره ما</a><a href="#/contact">تماس</a><a href="#/account">حساب من</a>
+ <a href="#/" class="logo" style="margin-bottom:14px"><svg class="mk" viewBox="0 0 40 48" aria-hidden="true"><defs><linearGradient id="lgR2" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#f9c0d0"/><stop offset=".5" stop-color="#d6336c"/><stop offset="1" stop-color="#3d1027"/></linearGradient></defs><path d="M20 2.5c8.6 0 13.5 10 13.5 21.5S27.6 45.5 20 45.5 6.5 35.5 6.5 24 11.4 2.5 20 2.5Z" fill="url(#lgR2)"/><path d="M13.6 11.5c-1.6 3.6-2.4 7.6-2.4 11.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/><path d="M20.4 35.6c-3.6.2-6-2.4-5-5.2.9-2.6 4.4-3.2 6.2-1.4 1.5 1.5.8 4-1.2 4.2-1.7.2-2.5-1.6-1.4-2.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 36.2c3.2-.8 5.2-3.6 5-7" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/><path d="M34 3.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#e7a33c"/></svg><span><b>رُزلین</b><small>استودیو کاشت ناخن</small></span></a>
+ <a href="#/">خانه</a><a href="#/services">خدمات و قیمت</a><a href="#/book">رزرو نوبت</a><a href="#/gallery">نمونه‌کارها</a><a href="#/shop">فروشگاه</a><a href="#/blog">مجله</a><a href="#/about">درباره ما</a><a href="#/contact">تماس با ما</a><a href="#/account">حساب من</a>
 </aside>
 <main id="app"></main>
 <footer>
  <div class="wrap">
   <div class="fgrid">
-   <div><a href="#/" class="logo"><i></i><span>رُزلین</span></a><p style="margin-top:12px;font-size:14px;max-width:300px">استودیو تخصصی کاشت، ژلیش و طراحی ناخن با متریال اورجینال و استریل کامل ابزار.</p></div>
-   <div><h4>دسترسی سریع</h4><ul><li><a href="#/services">لیست قیمت</a></li><li><a href="#/book">رزرو آنلاین</a></li><li><a href="#/gallery">نمونه‌کارها</a></li><li><a href="#/shop">فروشگاه</a></li></ul></div>
-   <div><h4>ساعات کاری</h4><ul><li>شنبه تا پنجشنبه</li><li>۱۰:۰۰ تا ۲۰:۰۰</li><li>جمعه‌ها تعطیل</li></ul></div>
-   <div><h4>خبرنامه رنگ‌های فصل</h4><p style="font-size:13.5px">هر ماه ترندهای جدید رنگ و طرح را بگیرید.</p><form class="nl-form" id="nlf"><input type="email" placeholder="ایمیل شما" required><button class="btn btn-hot" style="padding:9px 18px">عضویت</button></form></div>
+   <div><a href="#/" class="logo"><svg class="mk" viewBox="0 0 40 48" aria-hidden="true"><defs><linearGradient id="lgR3" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#f9c0d0"/><stop offset=".5" stop-color="#d6336c"/><stop offset="1" stop-color="#3d1027"/></linearGradient></defs><path d="M20 2.5c8.6 0 13.5 10 13.5 21.5S27.6 45.5 20 45.5 6.5 35.5 6.5 24 11.4 2.5 20 2.5Z" fill="url(#lgR3)"/><path d="M13.6 11.5c-1.6 3.6-2.4 7.6-2.4 11.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/><path d="M20.4 35.6c-3.6.2-6-2.4-5-5.2.9-2.6 4.4-3.2 6.2-1.4 1.5 1.5.8 4-1.2 4.2-1.7.2-2.5-1.6-1.4-2.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M21.3 36.2c3.2-.8 5.2-3.6 5-7" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/><path d="M34 3.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#e7a33c"/></svg><span><b>رُزلین</b><small>استودیو کاشت ناخن</small></span></a><p style="margin-top:14px;font-size:14px;max-width:300px">استودیو تخصصی کاشت، ژلیش و طراحی ناخن با متریال اورجینال و استریل کامل ابزار.</p><div class="soc"><a href="#/contact" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="#/contact" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11l6 2.5L19 7l-8 8.2V20l3.2-3.4L18 19z"/></svg></a><a href="#/contact" aria-label="واتس‌اپ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg></a></div></div>
+   <div><h4>دسترسی سریع</h4><ul><li><a href="#/services">لیست قیمت</a></li><li><a href="#/book">رزرو آنلاین</a></li><li><a href="#/gallery">نمونه‌کارها</a></li><li><a href="#/shop">فروشگاه</a></li><li><a href="#/blog">مجله زیبایی</a></li><li><a href="#/about">درباره ما</a></li></ul></div>
+   <div><h4>تماس با ما</h4><ul class="fc"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>تهران، زعفرانیه، خیابان آصف، پلاک ۲۴</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:02100000000" dir="ltr">۰۲۱-۰۰۰۰-۰۰۰۰</a></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>شنبه تا پنجشنبه ۱۰ تا ۲۰</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:hello@rozlin.example" dir="ltr">hello@rozlin.example</a></li></ul></div>
+   <div><h4>خبرنامه رنگ‌های فصل</h4><p style="font-size:13.5px">هر ماه ترندهای جدید رنگ و طرح را بگیرید.</p><form class="nl-form" id="nlf"><input type="email" placeholder="ایمیل شما" aria-label="ایمیل" required><button class="btn btn-hot" style="padding:9px 18px">عضویت</button></form></div>
   </div>
-  <div class="copy"><span>© ۱۴۰۵ رُزلین — نمونه طراحی</span><span>عکس‌ها: Pexels (لایسنس آزاد)</span></div>
+  <div class="copy"><span>© ۱۴۰۵ استودیو رُزلین. تمامی حقوق محفوظ است.</span><span class="credit">طراحی و توسعه با <svg viewBox="0 0 24 24" width="13" height="13" aria-label="عشق"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="#f06292"/></svg> توسط <a href="https://the-mohammad-dev.github.io/" target="_blank" rel="noopener" dir="ltr"><i>M</i>mohammad.dev</a></span></div>
  </div>
 </footer>
-<div class="lb" id="lb"><button class="x" id="lbx">×</button><button class="nv pv" id="lbp">›</button><img id="lbi" alt=""><button class="nv nx" id="lbn">‹</button><div class="cap" id="lbc"></div></div>
+<div class="lb" id="lb"><button class="x" id="lbx" aria-label="بستن"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="nv pv" id="lbp" aria-label="قبلی"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button><img id="lbi" alt=""><button class="nv nx" id="lbn" aria-label="بعدی"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="cap" id="lbc"></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const tm=n=>fa(n.toLocaleString('en-US'))+' <small>تومان</small>';
 const P='nail-files/';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const dec=s=>{try{return decodeURIComponent(s)}catch(e){return ''}};
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const SV=[
 {id:'gel',cat:'کاشت',n:'کاشت ژل',d:'کاشت با ژل ساختاری، فرم دلخواه و دوام ۴ هفته',p:850000,t:120,img:'n3.jpg'},
@@ -445,7 +477,7 @@ const SV=[
 {id:'mani',cat:'مراقبت',n:'مانیکور روسی',d:'کوتیکول‌برداری دقیق با دستگاه',p:320000,t:50,img:'n6.jpg'},
 {id:'pedi',cat:'مراقبت',n:'پدیکور و ژلیش پا',d:'لایه‌برداری، ماساژ و ژلیش',p:520000,t:80,img:'n15.jpg'},
 {id:'remove',cat:'مراقبت',n:'ریموو و ترمیم ناخن طبیعی',d:'برداشتن اصولی کاشت بدون آسیب',p:200000,t:40,img:'n9.jpg'}];
-const AR=[{id:'sara',n:'سارا مقدم',r:'سرپرست استودیو · کاشت و فرم',img:'t15202934.jpg',s:'۴.۹'},{id:'nazi',n:'نازنین راد',r:'طراح ناخن · آرت و کروم',img:'t7755220.jpg',s:'۴.۸'},{id:'mina',n:'مینا کیانی',r:'مانیکور روسی و پدیکور',img:'t3997376.jpg',s:'۴.۹'}];
+const AR=[{id:'sara',n:'سارا مقدم',r:'سرپرست استودیو · کاشت و فرم',img:'artist-1.webp',s:'۴.۹'},{id:'nazi',n:'نازنین راد',r:'طراح ناخن · آرت و کروم',img:'artist-2.webp',s:'۴.۸'},{id:'mina',n:'مینا کیانی',r:'مانیکور روسی و پدیکور',img:'artist-3.webp',s:'۴.۹'}];
 const PR=[
 {id:'p1',n:'لاک ژل رُز نود',s:'رنگ ۰۱۲ · ۱۵ میل',p:290000,img:'n8.jpg',tag:'پرفروش',d:'لاک ژل با پوشش کامل در دو لایه، براقیت آینه‌ای و ماندگاری تا ۲۱ روز. فرمول بدون HEMA مناسب پوست‌های حساس.'},
 {id:'p2',n:'روغن کوتیکول گل رز',s:'عصاره رز و ویتامین E',p:185000,img:'n5.jpg',d:'تغذیه روزانه کوتیکول و جلوگیری از خشکی دور ناخن. رایحه ملایم گل رز.'},
@@ -455,17 +487,33 @@ const PR=[
 {id:'p6',n:'سوهان شیشه‌ای',s:'قابل شستشو · ماندگار',p:150000,img:'n7.jpg',d:'سوهان شیشه‌ای که لبه ناخن را صیقلی و بدون لایه‌لایه شدن فرم می‌دهد.'},
 {id:'p7',n:'کیت ژلیش خانگی',s:'لامپ مینی + ۳ رنگ',p:1450000,img:'n10.jpg',tag:'ویژه',d:'لامپ UV/LED تاشو، بیس، تاپ و سه رنگ ترند فصل؛ همراه آموزش ویدئویی.'},
 {id:'p8',n:'کرم دست مخملی',s:'۷۵ میل · شی باتر',p:210000,img:'n16.jpg',d:'جذب سریع بدون چربی؛ نرمی مخملی تا ساعت‌ها.'}];
-const GL=[{img:'n3.jpg',t:'کاشت',n:'فرنچ صورتی و طلایی'},{img:'n1.jpg',t:'طراحی',n:'گل‌های پاستلی'},{img:'n13.jpg',t:'طراحی',n:'پلنگی و مشکی'},{img:'n2.jpg',t:'ژلیش',n:'نود بنفش ملایم'},{img:'n11.jpg',t:'کاشت',n:'موج قرمز روی سفید'},{img:'n4.jpg',t:'ژلیش',n:'فرنچ صورتی'},{img:'n16.jpg',t:'طراحی',n:'خطوط زبرا'},{img:'n12.jpg',t:'کاشت',n:'قرمز آلموند'},{img:'n17.jpg',t:'طراحی',n:'تابستانی نارنجی'},{img:'n8.jpg',t:'ژلیش',n:'نود براق'},{img:'n18.jpg',t:'طراحی',n:'مشکی و طلایی'},{img:'n5.jpg',t:'ژلیش',n:'صورتی شکری'},{img:'n14.jpg',t:'ژلیش',n:'سبز زیتونی'},{img:'n19.jpg',t:'کاشت',n:'قرمز با رینگ'},{img:'n20.jpg',t:'طراحی',n:'نقطه‌ای پلنگی'}];
-const COL=[['#f4c2cf','نود صورتی'],['#d6336c','رز داغ'],['#9e1b32','گیلاسی'],['#3d1027','آلو'],['#f7e7dc','شیری'],['#c9a6e3','یاسی'],['#a8d5c8','نعنایی'],['#111','مشکی']];
-let cart=ls.get('rz_cart',[]),appts=ls.get('rz_appts',[]),user=ls.get('rz_user',null);
+const GL=[{img:'g-ext1.webp',t:'کاشت',n:'کاشت آلموند قرمز'},{img:'g-gel1.webp',t:'ژلیش',n:'ژلیش نود صورتی'},{img:'g-art1.webp',t:'طراحی',n:'پلنگی و مشکی'},{img:'g-fr3.webp',t:'فرنچ',n:'فرنچ بلند کلاسیک'},
+{img:'g-ext2.webp',t:'کاشت',n:'موج قرمز روی سفید'},{img:'g-gel2.webp',t:'ژلیش',n:'ژلیش طوسی مات'},{img:'g-art2.webp',t:'طراحی',n:'خطوط زبرا'},{img:'g-fr2.webp',t:'فرنچ',n:'فرنچ تابوتی'},
+{img:'g-ext3.webp',t:'کاشت',n:'آلموند نود اکلیلی'},{img:'g-gel3.webp',t:'ژلیش',n:'ژلیش قرمز گیلاسی'},{img:'g-art3.webp',t:'طراحی',n:'تابستانی رنگی'},{img:'g-fr4.webp',t:'فرنچ',n:'فرنچ مربعی'},
+{img:'g-ext4.webp',t:'کاشت',n:'کاشت بلند صورتی'},{img:'g-gel4.webp',t:'ژلیش',n:'ژلیش شیری براق'},{img:'g-art4.webp',t:'طراحی',n:'مشکی و طلایی'},{img:'g-fr1.webp',t:'فرنچ',n:'فرنچ صورتی و طلایی'}];
+const COL=[['#f4c2cf','نود صورتی'],['#d6336c','رز داغ'],['#9e1b32','گیلاسی'],['#3d1027','آلو'],['#f7e7dc','شیری'],['#c9a6e3','یاسی'],['#a8d5c8','نعنایی'],['#111111','مشکی'],['#e9b2a0','هلویی'],['#b5838d','رز دودی'],['#2e4a7d','سرمه‌ای'],['#c7a46b','طلایی'],['#7a8f6a','زیتونی'],['#f4f1ee','سفید شیری']];
+const FSW={gloss:'radial-gradient(circle at 35% 30%,#fff 0 12%,#e0507f 30%,#a8204f)',matte:'#c9506f',chrome:'linear-gradient(135deg,#6b6f78,#f4f6fa 35%,#9aa0aa 55%,#fff 70%,#5d626b)',glitter:'radial-gradient(#fff6d8 1px,transparent 1.5px) 0 0/5px 5px,#d6336c',cateye:'linear-gradient(115deg,#2a0f1a 30%,#f39bbb 50%,#2a0f1a 70%)',ombre:'linear-gradient(0deg,#f2d3cb,#d6336c)',marble:'linear-gradient(130deg,transparent 40%,#9b8f93 42%,transparent 46%),#f7f2f1',holo:'linear-gradient(135deg,#ffc8ec,#c3ecff,#e6ffd0,#ffe2b0,#d9c2ff)',pearl:'radial-gradient(circle at 40% 40%,#fff,#f6dbe3 60%,#e9b8c7)',duo:'linear-gradient(0deg,#d6336c,#c9a6e3)',french:'linear-gradient(180deg,#fff 0 35%,#f4d6d1 35%)',cfrench:'linear-gradient(180deg,#d6336c 0 35%,#f4d6d1 35%)',dots:'radial-gradient(#fff 1.4px,transparent 1.8px) 0 0/6px 6px,#3d1027',floral:'radial-gradient(circle,#f2c14e 0 18%,#d6336c 20% 45%,#f6ddd7 47%)',moon:'radial-gradient(circle at 50% 100%,#f7e6e0 0 38%,#9e1b32 40%)',jelly:'#e98aa6',velvet:'radial-gradient(circle,#e76b94,#5e1430)',aura:'radial-gradient(circle,#d6336c,#f5dfd8 70%)',stones:'radial-gradient(circle at 50% 70%,#fff 0 14%,#d6336c 16%)',lines:'repeating-linear-gradient(35deg,#e8c06a 0 1px,#3d1027 1px 5px)'};
+const I={star:'<svg class="si" viewBox="0 0 24 24" fill="#e7a33c"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>',
+check:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>',
+clock:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="#d6336c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+time:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+insta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+spark:'<svg class="si" viewBox="0 0 24 24" fill="#d6336c"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>'};
+let cart=[].concat(ls.get('rz_cart',[])).filter(c=>c&&PR.some(p=>p.id==c.id)&&Number.isInteger(c.q)&&c.q>0),appts=ls.get('rz_appts',[]),user=ls.get('rz_user',null);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
 const saveCart=()=>{ls.set('rz_cart',cart);$('#cc').textContent=cart.reduce((a,b)=>a+b.q,0)||''};
-const addCart=(id,q=1)=>{const e=cart.find(x=>x.id==id);e?e.q+=q:cart.push({id,q});saveCart();toast('به سبد خرید اضافه شد ✓')};
+const addCart=(id,q=1)=>{const e=cart.find(x=>x.id==id);e?e.q+=q:cart.push({id,q});saveCart();toast('به سبد خرید اضافه شد')};
 const pr=id=>PR.find(p=>p.id==id),sv=id=>SV.find(s=>s.id==id),ar=id=>AR.find(a=>a.id==id);
 const arrow='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>';
 const plus='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>';
-const prodCard=p=>`<div class="prod"><a class="ph" href="#/product/${p.id}"><img src="${P+p.img}" alt="${p.n}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</a><div class="bd"><a href="#/product/${p.id}"><h3>${p.n}</h3></a><div class="sub">${p.s}</div><div class="ft"><span class="price">${tm(p.p)}</span><button class="add" data-add="${p.id}" aria-label="افزودن">${plus}</button></div></div></div>`;
-const empty=(h,p,a,l)=>`<div class="empty"><div class="nailbig"></div><h3>${h}</h3><p>${p}</p><a class="btn btn-hot" href="${a}">${l}</a></div>`;
+const prodCard=p=>`<div class="prod"><a class="ph" href="#/product/${p.id}"><img src="${P+p.img}" alt="${p.n}" width="600" height="750" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:''}</a><div class="bd"><a href="#/product/${p.id}"><h3>${p.n}</h3></a><div class="sub">${p.s}</div><div class="ft"><span class="price">${tm(p.p)}</span><button class="add" data-add="${p.id}" aria-label="افزودن">${plus}</button></div></div></div>`;
+let ebN=0;const empty=(h,p,a,l,ic)=>`<div class="empty">${ic||EMPTY_ART.replace(/eb1/g,'eb'+(++ebN))}<h3>${h}</h3><p>${p}</p><a class="btn btn-hot" href="${a}">${l}</a></div>`;
+const EMPTY_ART=`<svg class="art" viewBox="0 0 170 150" aria-hidden="true"><defs><linearGradient id="eb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9c0d0"/><stop offset="1" stop-color="#d6336c"/></linearGradient><linearGradient id="eb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fbe3ea"/></linearGradient></defs><ellipse cx="85" cy="138" rx="58" ry="7" fill="#3d1027" opacity=".08"/><circle cx="85" cy="74" r="62" fill="#f6e1e5"/><path d="M48 52h74l-6 74a8 8 0 0 1-8 7H62a8 8 0 0 1-8-7z" fill="url(#eb2)" stroke="#ecd3da" stroke-width="2"/><path d="M48 52h74l-1.2 13H49.2z" fill="url(#eb1)"/><path d="M68 60V45a17 17 0 0 1 34 0v15" fill="none" stroke="#3d1027" stroke-width="5" stroke-linecap="round"/><circle cx="68" cy="60" r="4" fill="#3d1027"/><circle cx="102" cy="60" r="4" fill="#3d1027"/><path d="M74 98q11 8 22 0" fill="none" stroke="#d6336c" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="86" r="3.5" fill="#3d1027"/><circle cx="96" cy="86" r="3.5" fill="#3d1027"/><path d="M133 26l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#e7a33c"/><path d="M34 40l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#f08fac"/><rect x="128" y="96" width="14" height="22" rx="7" fill="#d6336c" transform="rotate(18 135 107)"/><rect x="129" y="88" width="12" height="9" rx="2" fill="#3d1027" transform="rotate(18 135 92)"/></svg>`;
+const BLOG=[{id:'gel-vs-acryl',img:'g-ext3.webp',t:'کاشت ژل یا پودر؛ کدام برای ناخن شما بهتر است؟',d:'تفاوت دوام، ظاهر و مراقبت دو روش محبوب کاشت را ساده و دقیق مقایسه کرده‌ایم.',m:'۵'},{id:'after-care',img:'g-gel1.webp',t:'۷ عادت ساده برای ماندگاری ژلیش تا ۲۱ روز',d:'از روغن کوتیکول تا دستکش ظرف‌شویی؛ کارهایی که پریدگی لاک را عقب می‌اندازد.',m:'۴'},{id:'trend-1405',img:'g-art4.webp',t:'ترند رنگ و طرح ناخن در پاییز ۱۴۰۵',d:'کروم شیری، چشم‌گربه‌ای آلو و فرنچ میکرو؛ انتخاب‌های این فصل استودیو.',m:'۶'}];
 const phead=(t,s,c)=>`<section class="phead wrap"><div class="crumb"><a href="#/">خانه</a> / ${c||t}</div><h1>${t}</h1>${s?`<p>${s}</p>`:''}</section>`;
 
 /* ---------- pages ---------- */
@@ -477,7 +525,7 @@ R['']=()=>`
  <h1>ناخن‌هایی که <em style="white-space:nowrap">دیده می‌شوند</em><br>دقتی که حس می‌شود</h1>
  <p class="lead">کاشت ژل و پودر، ژلیش و طراحی‌های ظریف با متریال اورجینال، ابزار استریل و آرتیست‌هایی که هر فرم را روی دست شما می‌سازند.</p>
  <div class="cta"><a href="#/book" class="btn btn-hot">رزرو آنلاین نوبت ${arrow}</a><a href="#tryon" class="btn btn-line">طرحت رو امتحان کن</a></div>
- <div class="trust"><div><b>+۴٬۸۰۰</b>مشتری راضی</div><div><b>۴.۹ ★</b>امتیاز گوگل</div><div><b>۴ هفته</b>ضمانت ماندگاری</div></div>
+ <div class="trust"><div><b>+۴٬۸۰۰</b>مشتری راضی</div><div><b>۴.۹ ${I.star}</b>امتیاز گوگل</div><div><b>۴ هفته</b>ضمانت ماندگاری</div></div>
 </div>
 <div class="hstage rv">
  <div class="big almond"><img src="${P}n8.jpg" alt="ناخن نود صورتی"></div>
@@ -486,43 +534,43 @@ R['']=()=>`
  <div class="chip c1"><div class="slot">۱۴</div><div><b>نوبت آزاد امروز</b>۱۴:۳۰ · ۱۶:۰۰ · ۱۸:۳۰</div></div>
  <div class="chip c2"><div class="dots"><span style="background:#f4c2cf"></span><span style="background:#d6336c"></span><span style="background:#9e1b32"></span></div><div><b>+۱۲۰ رنگ</b>کالکشن پاییز</div></div>
 </div></div></section>
-<div class="shades"><div class="row">${[...COL,...COL,...COL,...COL].map(c=>`<span class="it"><i style="background:${c[0]}"></i>${c[1]}</span>`).join('')}</div></div>
+<div class="shades" aria-label="رنگ‌های فصل"><div class="row">${[...COL,...COL,...COL].map(c=>`<span class="it"><i style="background:${c[0]}"></i>${c[1]}<small>${c[0].toUpperCase()}</small></span><span class="sp">${I.spark.replace('fill="#d6336c"','fill="#e7a33c"')}</span>`).join('')}</div></div>
 <section class="sec"><div class="wrap">
  <div class="shead rv"><div><span class="eyebrow">خدمات محبوب</span><h2>هر چیزی که ناخن‌هات لازم دارن</h2></div><a class="mini" href="#/services">لیست کامل قیمت‌ها ${arrow}</a></div>
- <div class="svc">${['gel','gelish','art','pedi'].map(sv).map(s=>`<div class="scard rv"><div class="ph"><img src="${P+s.img}" alt="${s.n}" loading="lazy"></div><h3>${s.n}</h3><p>${s.d}</p><div class="ft"><span class="price">${tm(s.p)}</span><a class="mini" href="#/book/${s.id}">رزرو ${arrow}</a></div></div>`).join('')}</div>
+ <div class="svc">${['gel','gelish','art','pedi'].map(sv).map(s=>`<div class="scard rv"><div class="ph"><img src="${P+s.img}" alt="${s.n}" width="600" height="750" loading="lazy"></div><h3>${s.n}</h3><p>${s.d}</p><div class="ft"><span class="price">${tm(s.p)}</span><a class="mini" href="#/book/${s.id}">رزرو ${arrow}</a></div></div>`).join('')}</div>
 </div></section>
 <section class="wrap" id="tryon"><div class="studio rv">
- <div class="hand" id="hand"><span class="stbadge">پیش‌نمایش زنده</span>${[1,2,3,4,5].map(i=>`<div class="finger f${i}"><div class="nl"></div></div>`).join('')}</div>
+ <div class="tryimg"><img src="${P}tryon-hand.webp" alt="پیش‌نمایش طرح ناخن روی دست" width="800" height="1000" loading="lazy"><svg id="nsvg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="stbadge">${I.spark} پیش‌نمایش زنده</span><div class="meta"><span id="tmS"></span><span id="tmF"></span></div></div>
  <div class="opt">
   <span class="eyebrow">اتاق امتحان طرح</span><h2 style="font-size:clamp(24px,3vw,34px);margin:6px 0 4px">قبل از نوبت، طرحت رو بساز</h2>
-  <p style="color:var(--mu)">رنگ، فرم و افکت رو انتخاب کن؛ همین طرح با نوبتت برای آرتیست فرستاده می‌شه.</p>
-  <h4>رنگ <span id="cn"></span></h4><div class="sw" id="sw">${COL.map((c,i)=>`<button style="background:${c[0]}" data-c="${i}" aria-label="${c[1]}"></button>`).join('')}</div>
-  <h4>فرم ناخن</h4><div class="pills" id="shp">${[['almond','بادامی'],['square','مربعی'],['oval','بیضی'],['coffin','تابوتی'],['stiletto','استیلتو']].map(s=>`<button data-s="${s[0]}">${s[1]}</button>`).join('')}</div>
-  <h4>افکت</h4><div class="pills" id="fin">${[['gloss','براق',0],['matte','مات',40000],['chrome','کروم',180000],['glitter','اکلیلی',120000]].map(s=>`<button data-f="${s[0]}" data-p="${s[2]}">${s[1]}</button>`).join('')}</div>
-  <div class="sumbox"><div><small style="color:var(--mu)">تخمین هزینه (کاشت ژل)</small><br><b id="est"></b></div><a href="#/book/gel" class="btn btn-hot" id="useD">رزرو با این طرح</a></div>
+  <p style="color:var(--mu)">رنگ، فرم و افکت رو انتخاب کن و نتیجه رو روی دست واقعی ببین؛ همین طرح با نوبتت برای آرتیست فرستاده می‌شه.</p>
+  <h4>رنگ <span id="cn"></span></h4><div class="sw" id="sw">${COL.map((c,i)=>`<button style="background:${c[0]}" data-c="${i}" aria-label="${c[1]}" title="${c[1]}"></button>`).join('')}</div>
+  <h4>فرم ناخن <span>${fa(SHAPES.length)} فرم</span></h4><div class="pills" id="shp">${SHAPES.map(s=>`<button data-s="${s[0]}">${s[1]}</button>`).join('')}</div>
+  <h4>افکت و طرح <span>${fa(FIN.length)} افکت</span></h4><div class="fins" id="fin">${FIN.map(f=>`<button data-f="${f[0]}"><i style="background:${FSW[f[0]]||'#d6336c'}"></i>${f[1]}</button>`).join('')}</div>
+  <div class="sumbox"><div><small style="color:var(--mu)">تخمین هزینه (کاشت ژل + افکت)</small><br><b id="est"></b></div><a href="#/book/gel" class="btn btn-hot" id="useD">رزرو با این طرح</a></div>
  </div>
 </div></section>
 <section class="sec"><div class="wrap">
  <div class="shead rv"><div><span class="eyebrow">نمونه‌کارهای این هفته</span><h2>از میز رُزلین</h2></div><a class="mini" href="#/gallery">همه نمونه‌کارها ${arrow}</a></div>
- <div class="gal">${GL.slice(0,8).map((g,i)=>`<figure class="rv" data-lb="${i}"><img src="${P+g.img}" alt="${g.n}" loading="lazy"><figcaption><b>${g.n}</b><span>${g.t}</span></figcaption></figure>`).join('')}</div>
+ <div class="gal">${GL.slice(0,8).map((g,i)=>`<figure class="rv" data-lb="${i}"><img src="${P+g.img}" alt="${g.n}" width="600" height="750" loading="lazy"><figcaption><b>${g.n}</b><span>${g.t}</span></figcaption></figure>`).join('')}</div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
  <div class="shead rv"><div><span class="eyebrow">آرتیست‌ها</span><h2>دست‌هایی که بهشون اعتماد می‌کنید</h2></div></div>
- <div class="team">${AR.map(a=>`<div class="art rv"><div class="ph almond"><img src="${P+a.img}" alt="${a.n}" loading="lazy"></div><h3>${a.n}</h3><p>${a.r}</p><span class="rt">★ ${a.s}</span></div>`).join('')}</div>
+ <div class="team">${AR.map(a=>`<div class="art rv"><div class="ph almond"><img src="${P+a.img}" alt="${a.n}" width="600" height="750" loading="lazy"></div><h3>${a.n}</h3><p>${a.r}</p><span class="rt">${I.star} ${a.s}</span></div>`).join('')}</div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
  <div class="shead rv"><div><span class="eyebrow">نظر مشتری‌ها</span><h2>بعد از رُزلین چی گفتن</h2></div></div>
- <div class="revs">${[['الهه ص.','ترمیم','بعد از سه هفته هنوز حتی یه پریدگی هم نداره. فرم بادامی دقیقاً همونی شد که توی پیش‌نمایش ساخته بودم.','n4.jpg'],['ترانه م.','طراحی کروم','محیط خیلی تمیز و آرومه و ابزار جلوی خودم از پک استریل باز شد. نازنین جان کروم رو بی‌نقص کار کرد.','n2.jpg'],['شیدا ر.','پدیکور','رزرو آنلاین واقعاً راحت بود، سر ساعت پذیرش شدم و یادآوری پیامکی هم اومد. حتماً دوباره میام.','n5.jpg']].map(r=>`<div class="rev rv"><div class="st">★★★★★</div><p>${r[2]}</p><div class="who"><img src="${P+r[3]}" alt=""><div><b>${r[0]}</b>${r[1]}</div></div></div>`).join('')}</div>
+ <div class="revs">${[['الهه ص.','ترمیم','بعد از سه هفته هنوز حتی یه پریدگی هم نداره. فرم بادامی دقیقاً همونی شد که توی پیش‌نمایش ساخته بودم.','n4.jpg'],['ترانه م.','طراحی کروم','محیط خیلی تمیز و آرومه و ابزار جلوی خودم از پک استریل باز شد. نازنین جان کروم رو بی‌نقص کار کرد.','n2.jpg'],['شیدا ر.','پدیکور','رزرو آنلاین واقعاً راحت بود، سر ساعت پذیرش شدم و یادآوری پیامکی هم اومد. حتماً دوباره میام.','n5.jpg']].map(r=>`<div class="rev rv"><div class="st">${I.star.repeat(5)}</div><p>${r[2]}</p><div class="who"><img src="${P+r[3]}" alt=""><div><b>${r[0]}</b>${r[1]}</div></div></div>`).join('')}</div>
 </div></section>
 <section class="wrap"><div class="band rv"><img src="${P}n6.jpg" alt=""><div class="in"><span class="eyebrow" style="color:#f9a8c0">اولین نوبت؟</span><h2>۲۰٪ تخفیف کاشت اول با کد ROSE20</h2><p>نوبت خودت رو در کمتر از یک دقیقه رزرو کن؛ پیامک تأیید و یادآوری برات میاد.</p><a href="#/book" class="btn btn-hot" style="margin-top:20px">رزرو نوبت ${arrow}</a></div></div></section>`;
 
 R['services']=()=>{const cats=[...new Set(SV.map(s=>s.cat))];return phead('خدمات و لیست قیمت','قیمت‌ها شامل متریال اورجینال و ابزار استریل یک‌بار مصرف است')+`
 <section class="wrap"><div class="plist"><div class="ptabs" id="pt">${['همه',...cats].map((c,i)=>`<button class="${i?'':'on'}" data-c="${c}">${c}<span>${fa(i?SV.filter(s=>s.cat==c).length:SV.length)}</span></button>`).join('')}</div>
 <div class="box" id="pl"></div></div></section>`};
-const plRows=c=>SV.filter(s=>c=='همه'||s.cat==c).map(s=>`<div class="prow"><img src="${P+s.img}" alt="${s.n}" loading="lazy"><div><h3>${s.n}</h3><p>${s.d}</p><div class="meta"><span>⏱ ${fa(s.t)} دقیقه</span><span>${s.cat}</span></div></div><div class="rt"><span class="price">${tm(s.p)}${s.unit?` <small>/ ${s.unit}</small>`:''}</span><a class="btn btn-hot" href="#/book/${s.id}">رزرو</a></div></div>`).join('');
+const plRows=c=>SV.filter(s=>c=='همه'||s.cat==c).map(s=>`<div class="prow"><img src="${P+s.img}" alt="${s.n}" width="600" height="750" loading="lazy"><div><h3>${s.n}</h3><p>${s.d}</p><div class="meta"><span>${I.clock} ${fa(s.t)} دقیقه</span><span>${s.cat}</span></div></div><div class="rt"><span class="price">${tm(s.p)}${s.unit?` <small>/ ${s.unit}</small>`:''}</span><a class="btn btn-hot" href="#/book/${s.id}">رزرو</a></div></div>`).join('');
 
-R['gallery']=()=>phead('نمونه‌کارها','روی هر عکس بزنید تا بزرگ شود')+`<section class="wrap"><div class="filters" id="gf" style="justify-content:center;margin-bottom:26px">${['همه','کاشت','ژلیش','طراحی'].map((c,i)=>`<div class="pills"><button class="${i?'':'on'}" data-g="${c}">${c}</button></div>`).join('')}</div><div class="gal" id="gg"></div></section>`;
-const galItems=c=>GL.map((g,i)=>[g,i]).filter(([g])=>c=='همه'||g.t==c).map(([g,i])=>`<figure data-lb="${i}"><img src="${P+g.img}" alt="${g.n}" loading="lazy"><figcaption><b>${g.n}</b><span>${g.t}</span></figcaption></figure>`).join('');
+R['gallery']=()=>phead('نمونه‌کارها','روی هر عکس بزنید تا بزرگ شود')+`<section class="wrap"><div class="filters" id="gf" style="justify-content:center;margin-bottom:26px"><div class="pills" style="justify-content:center">${['همه','کاشت','ژلیش','طراحی','فرنچ'].map((c,i)=>`<button class="${i?'':'on'}" data-g="${c}">${c}</button>`).join('')}</div></div><div class="gal" id="gg"></div></section>`;
+const galItems=c=>GL.map((g,i)=>[g,i]).filter(([g])=>c=='همه'||g.t==c).map(([g,i])=>`<figure data-lb="${i}"><img src="${P+g.img}" alt="${g.n}" width="600" height="750" loading="lazy"><figcaption><b>${g.n}</b><span>${g.t}</span></figcaption></figure>`).join('');
 
 /* booking */
 let B={};
@@ -532,14 +580,15 @@ const pd=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric'}).format
 const pm=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long'}).format(d);
 const TIMES=['10:00','11:00','12:00','13:30','14:30','15:30','16:30','17:30','18:30','19:30'];
 const busy=(d,t,a)=>{const k=d.getDate()*7+TIMES.indexOf(t)*3+(a||'x').length;return k%4==0||appts.some(x=>x.day==d.toDateString()&&x.time==t&&x.artist==a)};
-R['book']=(q,id)=>{B={step:1,svc:id&&sv(id)?id:B.svc||null,artist:null,day:null,time:null,design:ls.get('rz_design',null)};if(id&&sv(id))B.step=2;return phead('رزرو آنلاین نوبت','در ۴ قدم ساده؛ پرداخت در محل')+`<section class="wrap"><div class="steps" id="st"></div><div class="bk"><div class="box" id="bs"></div><aside class="box side" id="bsum"></aside></div></section>`};
+R['book']=(q,id)=>{B={step:1,svc:id&&sv(id)?id:B.svc||null,artist:null,day:null,time:null,design:vDesign(ls.get('rz_design',null))};if(id&&sv(id))B.step=2;return phead('رزرو آنلاین نوبت','در ۴ قدم ساده؛ پرداخت در محل')+`<section class="wrap"><div class="steps" id="st"></div><div class="bk"><div class="box" id="bs"></div><aside class="box side" id="bsum"></aside></div></section>`};
+function vDesign(d){if(!d||!Number.isInteger(d.c)||!COL[d.c])return null;const s=SHAPES.find(x=>x[0]==d.s),fi=FIN.find(x=>x[0]==d.f);return s&&fi?{c:d.c,s:d.s,f:d.f,sn:s[1],fn:fi[1]}:null}
 function bookRender(){
- const s=B.step;$('#st').innerHTML=['خدمت','آرتیست','زمان','اطلاعات'].map((n,i)=>`<div class="${i+1<s?'ok':i+1==s?'on':''}"><span>${i+1<s?'✓':fa(i+1)}</span>${n}</div>`).join('');
+ const s=B.step;$('#st').innerHTML=['خدمت','آرتیست','زمان','اطلاعات'].map((n,i)=>`<div class="${i+1<s?'ok':i+1==s?'on':''}"><span>${i+1<s?I.check:fa(i+1)}</span>${n}</div>`).join('');
  let h='';
  if(s==1)h=`<h3 style="margin-bottom:16px">کدام خدمت؟</h3><div class="opts">${SV.map(x=>`<button class="o ${B.svc==x.id?'on':''}" data-v="${x.id}"><img src="${P+x.img}" alt=""><span><b>${x.n}</b><small>${fa(x.t)} دقیقه · ${fa(x.p.toLocaleString('en-US'))} ت</small></span></button>`).join('')}</div>`;
  if(s==2)h=`<h3 style="margin-bottom:16px">آرتیست خودت رو انتخاب کن</h3><div class="opts">${[{id:'any',n:'فرقی نمی‌کند',r:'اولین آرتیست آزاد',img:'n9.jpg'},...AR].map(a=>`<button class="o ${B.artist==a.id?'on':''}" data-v="${a.id}"><img src="${P+a.img}" alt=""><span><b>${a.n}</b><small>${a.r}</small></span></button>`).join('')}</div>`;
  if(s==3){const ds=days();h=`<h3 style="margin-bottom:6px">روز و ساعت</h3><p style="color:var(--mu);font-size:13px;margin-bottom:14px">${pm(ds[0])} · جمعه‌ها تعطیل است</p><div class="days">${ds.map((d,i)=>`<button class="day ${B.day==d.toDateString()?'on':''}" data-d="${i}" ${d.getDay()==5?'disabled':''}><small>${i==0?'امروز':DAYN[d.getDay()]}</small><b>${pd(d)}</b></button>`).join('')}</div>${B.day?`<div class="times">${TIMES.map(t=>`<button class="tm ${B.time==t?'on':''}" data-t="${t}" ${busy(new Date(B.day),t,B.artist)?'disabled':''}>${fa(t)}</button>`).join('')}</div><div class="legend"><span><i style="background:#fff;border:1px solid var(--line)"></i>آزاد</span><span><i style="background:#faf3f5;border:1px solid var(--line)"></i>رزرو شده</span><span><i style="background:var(--hot)"></i>انتخاب شما</span></div>`:'<p style="color:var(--mu);text-align:center;padding:20px">یک روز را انتخاب کنید تا ساعت‌های آزاد نمایش داده شود.</p>'}`}
- if(s==4)h=`<h3 style="margin-bottom:16px">اطلاعات تماس</h3><form id="bf" novalidate><div class="g2"><div class="fld"><label>نام و نام خانوادگی</label><input name="name" value="${user?.name||''}"><span class="em">نام را وارد کنید</span></div><div class="fld"><label>موبایل</label><input name="tel" inputmode="numeric" placeholder="۰۹۱۲۳۴۵۶۷۸۹" value="${user?.tel||''}"><span class="em">شماره موبایل ۱۱ رقمی معتبر وارد کنید</span></div></div><div class="fld"><label>توضیحات برای آرتیست (اختیاری)</label><textarea name="note" rows="3" placeholder="مثلاً حساسیت پوستی یا طرح خاص"></textarea></div>${B.design?`<div class="line" style="border:0"><span>طرح انتخابی از اتاق امتحان</span><b><i style="display:inline-block;width:14px;height:20px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:${COL[B.design.c][0]};vertical-align:-4px;margin-left:6px"></i>${COL[B.design.c][1]} · ${B.design.sn} · ${B.design.fn}</b></div>`:''}<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" name="sms" checked style="accent-color:var(--hot)">یادآوری پیامکی ۲۴ ساعت قبل</label></form>`;
+ if(s==4)h=`<h3 style="margin-bottom:16px">اطلاعات تماس</h3><form id="bf" novalidate><div class="g2"><div class="fld"><label for="bf-name">نام و نام خانوادگی</label><input id="bf-name" name="name" value="${esc(user?.name)}"><span class="em">نام را وارد کنید</span></div><div class="fld"><label for="bf-tel">موبایل</label><input id="bf-tel" name="tel" inputmode="numeric" placeholder="۰۹۱۲۳۴۵۶۷۸۹" value="${esc(user?.tel)}"><span class="em">شماره موبایل ۱۱ رقمی معتبر وارد کنید</span></div></div><div class="fld"><label for="bf-note">توضیحات برای آرتیست (اختیاری)</label><textarea id="bf-note" name="note" rows="3" placeholder="مثلاً حساسیت پوستی یا طرح خاص"></textarea></div>${B.design?`<div class="line" style="border:0"><span>طرح انتخابی از اتاق امتحان</span><b><i style="display:inline-block;width:14px;height:20px;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:${COL[B.design.c][0]};vertical-align:-4px;margin-left:6px"></i>${COL[B.design.c][1]} · ${esc(B.design.sn)} · ${esc(B.design.fn)}</b></div>`:''}<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" name="sms" checked style="accent-color:var(--hot)">یادآوری پیامکی ۲۴ ساعت قبل</label></form>`;
  h+=`<div class="navbtns">${s>1?`<button class="btn btn-line" id="bb">قبلی</button>`:'<span></span>'}<button class="btn btn-hot" id="bn">${s==4?'تأیید نهایی نوبت':'ادامه'} ${arrow}</button></div>`;
  $('#bs').innerHTML=h;
  const x=sv(B.svc),a=B.artist&&(B.artist=='any'?{n:'اولین آرتیست آزاد'}:ar(B.artist));
@@ -563,7 +612,7 @@ function bookClick(e){
    location.hash='#/booked/'+ap.code;return}
   B.step++;bookRender();window.scrollTo({top:$('.steps').offsetTop-100,behavior:'smooth'})}
 }
-R['booked']=(q,code)=>{const a=appts.find(x=>x.code==code);if(!a)return R['404']();const s=sv(a.svc),d=new Date(a.day);return `<section class="sec"><div class="wrap"><div class="ticket"><div class="tp"><div class="ok-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></div><h2>نوبت شما ثبت شد</h2><p>کد پیگیری: <b style="color:#fff;letter-spacing:1px">${a.code}</b></p></div><div class="bd"><div class="line"><span>خدمت</span><b>${s.n}</b></div><div class="line"><span>آرتیست</span><b>${ar(a.artist).n}</b></div><div class="line"><span>زمان</span><b>${DAYN[d.getDay()]} ${pd(d)} ${pm(d)} · ساعت ${fa(a.time)}</b></div><div class="line"><span>نشانی</span><b>زعفرانیه، خیابان آصف، پلاک ۲۴</b></div><div class="tot"><span>مبلغ (پرداخت در محل)</span><span>${tm(s.p)}</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn btn-hot" href="#/account">نوبت‌های من</a><button class="btn btn-line" id="ics">افزودن به تقویم</button></div></div></div></div></section>`};
+R['booked']=(q,code)=>{const a=appts.find(x=>x.code==code);if(!a)return R['404']();const s=sv(a.svc),d=new Date(a.day);return `<section class="sec"><div class="wrap"><div class="ticket"><div class="tp"><div class="ok-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></div><h2>نوبت شما ثبت شد</h2><p>کد پیگیری: <b style="color:#fff;letter-spacing:1px">${esc(a.code)}</b></p></div><div class="bd"><div class="line"><span>خدمت</span><b>${s.n}</b></div><div class="line"><span>آرتیست</span><b>${ar(a.artist).n}</b></div><div class="line"><span>زمان</span><b>${DAYN[d.getDay()]} ${pd(d)} ${pm(d)} · ساعت ${esc(fa(a.time))}</b></div><div class="line"><span>نشانی</span><b>زعفرانیه، خیابان آصف، پلاک ۲۴</b></div><div class="tot"><span>مبلغ (پرداخت در محل)</span><span>${tm(s.p)}</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn btn-hot" href="#/account">نوبت‌های من</a><button class="btn btn-line" id="ics">افزودن به تقویم</button></div></div></div></div></section>`};
 
 R['shop']=()=>phead('فروشگاه رُزلین','همان محصولاتی که در استودیو استفاده می‌کنیم')+`<section class="wrap"><div class="shop">${PR.map(prodCard).join('')}</div></section>`;
 R['product']=(q,id)=>{const p=pr(id);if(!p)return R['404']();const alt=PR.filter(x=>x.id!=id).slice(0,4);return `<section class="wrap" style="padding-top:40px"><div class="crumb"><a href="#/">خانه</a> / <a href="#/shop">فروشگاه</a> / ${p.n}</div><div class="pd" style="margin-top:16px"><div><div class="main"><img id="pmi" src="${P+p.img}" alt="${p.n}"></div><div class="thumbs">${[p.img,'n5.jpg','n10.jpg'].map((m,i)=>`<img src="${P+m}" data-m="${m}" class="${i?'':'on'}" alt="">`).join('')}</div></div>
@@ -571,37 +620,41 @@ R['product']=(q,id)=>{const p=pr(id);if(!p)return R['404']();const alt=PR.filter
 <div style="display:flex;gap:12px;margin:26px 0;flex-wrap:wrap"><div class="qty"><button data-q="1">+</button><span id="pq">۱</span><button data-q="-1">−</button></div><button class="btn btn-hot" id="padd">افزودن به سبد ${plus}</button></div>
 <div class="box" style="padding:18px"><div class="line"><span>ارسال</span><b>رایگان بالای ۸۰۰ هزار تومان</b></div><div class="line"><span>اصالت</span><b>ضمانت اورجینال بودن</b></div><div class="line" style="border:0"><span>مرجوعی</span><b>۷ روز بدون باز شدن پلمپ</b></div></div></div></div>
 <div class="shead" style="margin-top:70px"><h2>شاید دوست داشته باشید</h2></div><div class="shop">${alt.map(prodCard).join('')}</div></section>`};
-const coupon={v:ls.get('rz_coupon',null)};
+const coupon={v:ls.get('rz_coupon',null)==='ROSE20'?'ROSE20':null};
 const totals=()=>{const s=cart.reduce((a,c)=>a+pr(c.id).p*c.q,0),dis=coupon.v?Math.round(s*.2):0,ship=s-dis>=800000||!s?0:65000;return{s,dis,ship,t:s-dis+ship}};
-R['cart']=()=>{if(!cart.length)return phead('سبد خرید')+`<section class="wrap">${empty('سبد خرید خالیه','هنوز محصولی اضافه نکردی؛ یه سر به فروشگاه بزن.','#/shop','رفتن به فروشگاه')}</section>`;const T=totals();return phead('سبد خرید')+`<section class="wrap"><div class="bk"><div class="box tbl">${cart.map(c=>{const p=pr(c.id);return `<div class="row"><img src="${P+p.img}" alt=""><div><b style="color:var(--plum)">${p.n}</b><div style="font-size:12.5px;color:var(--mu)">${p.s}</div></div><div class="qty"><button data-cq="${c.id}" data-d="1">+</button><span>${fa(c.q)}</span><button data-cq="${c.id}" data-d="-1">−</button></div><b class="price sumc">${tm(p.p*c.q)}</b><button class="x" data-rm="${c.id}" aria-label="حذف">×</button></div>`}).join('')}</div>
+R['cart']=()=>{if(!cart.length)return phead('سبد خرید')+`<section class="wrap">${empty('سبد خریدت هنوز خالیه','محصولات مراقبتی و لاک‌های محبوب استودیو منتظرتن.','#/shop','رفتن به فروشگاه')}</section>`;const T=totals();return phead('سبد خرید')+`<section class="wrap"><div class="bk"><div class="box tbl">${cart.map(c=>{const p=pr(c.id);return `<div class="row"><img src="${P+p.img}" alt=""><div><b style="color:var(--plum)">${p.n}</b><div style="font-size:12.5px;color:var(--mu)">${p.s}</div></div><div class="qty"><button data-cq="${c.id}" data-d="1">+</button><span>${fa(c.q)}</span><button data-cq="${c.id}" data-d="-1">−</button></div><b class="price sumc">${tm(p.p*c.q)}</b><button class="x" data-rm="${c.id}" aria-label="حذف">${I.x}</button></div>`}).join('')}</div>
 <aside class="box side"><h3>جمع سبد</h3><div class="line"><span>جمع کالاها</span><b>${tm(T.s)}</b></div>${T.dis?`<div class="line"><span>تخفیف ROSE20</span><b style="color:var(--hot)">−${tm(T.dis)}</b></div>`:''}<div class="line"><span>ارسال</span><b>${T.ship?tm(T.ship):'رایگان'}</b></div><div class="tot"><span>قابل پرداخت</span><span>${tm(T.t)}</span></div>
-<form id="cpf" style="display:flex;gap:8px;margin-bottom:14px"><input id="cpi" placeholder="کد تخفیف" style="flex:1;min-width:0;border:1.5px solid var(--line);border-radius:99px;padding:9px 14px;outline:0" value="${coupon.v||''}"><button class="btn btn-line" style="padding:9px 16px">اعمال</button></form><a class="btn btn-hot" style="width:100%;justify-content:center" href="#/checkout">ادامه و پرداخت</a></aside></div></section>`};
-R['checkout']=()=>{if(!cart.length)return R.cart();const T=totals();return phead('تکمیل خرید','',`<a href="#/cart">سبد</a> / پرداخت`)+`<section class="wrap"><div class="bk"><form class="box" id="cof" novalidate><h3 style="margin-bottom:16px">اطلاعات ارسال</h3><div class="g2"><div class="fld"><label>نام و نام خانوادگی</label><input name="name" value="${user?.name||''}"><span class="em">نام را وارد کنید</span></div><div class="fld"><label>موبایل</label><input name="tel" inputmode="numeric" value="${user?.tel||''}"><span class="em">شماره معتبر وارد کنید</span></div><div class="fld"><label>استان / شهر</label><select name="city"><option value="">انتخاب کنید</option><option>تهران</option><option>کرج</option><option>اصفهان</option><option>شیراز</option><option>مشهد</option></select><span class="em">شهر را انتخاب کنید</span></div><div class="fld"><label>کد پستی</label><input name="zip" inputmode="numeric"><span class="em">کد پستی ۱۰ رقمی</span></div></div><div class="fld"><label>نشانی کامل</label><textarea name="addr" rows="2"></textarea><span class="em">نشانی را وارد کنید</span></div><h3 style="margin:10px 0 12px">روش پرداخت</h3><div class="opts"><label class="o on"><input type="radio" name="pay" checked hidden><span><b>درگاه بانکی</b><small>همه کارت‌های شتاب</small></span></label><label class="o"><input type="radio" name="pay" hidden><span><b>پرداخت در محل</b><small>فقط تهران</small></span></label></div><button class="btn btn-hot" style="margin-top:22px;width:100%;justify-content:center">پرداخت ${tm(T.t)}</button></form>
+<form id="cpf" style="display:flex;gap:8px;margin-bottom:14px"><input id="cpi" aria-label="کد تخفیف" placeholder="کد تخفیف" style="flex:1;min-width:0;border:1.5px solid var(--line);border-radius:99px;padding:9px 14px;outline:0" value="${esc(coupon.v)}"><button class="btn btn-line" style="padding:9px 16px">اعمال</button></form><a class="btn btn-hot" style="width:100%;justify-content:center" href="#/checkout">ادامه و پرداخت</a></aside></div></section>`};
+R['checkout']=()=>{if(!cart.length)return R.cart();const T=totals();return phead('تکمیل خرید','',`<a href="#/cart">سبد</a> / پرداخت`)+`<section class="wrap"><div class="bk"><form class="box" id="cof" novalidate><h3 style="margin-bottom:16px">اطلاعات ارسال</h3><div class="g2"><div class="fld"><label for="co-name">نام و نام خانوادگی</label><input id="co-name" name="name" value="${esc(user?.name)}"><span class="em">نام را وارد کنید</span></div><div class="fld"><label for="co-tel">موبایل</label><input id="co-tel" name="tel" inputmode="numeric" value="${esc(user?.tel)}"><span class="em">شماره معتبر وارد کنید</span></div><div class="fld"><label for="co-city">استان / شهر</label><select id="co-city" name="city"><option value="">انتخاب کنید</option><option>تهران</option><option>کرج</option><option>اصفهان</option><option>شیراز</option><option>مشهد</option></select><span class="em">شهر را انتخاب کنید</span></div><div class="fld"><label for="co-zip">کد پستی</label><input id="co-zip" name="zip" inputmode="numeric"><span class="em">کد پستی ۱۰ رقمی</span></div></div><div class="fld"><label for="co-addr">نشانی کامل</label><textarea id="co-addr" name="addr" rows="2"></textarea><span class="em">نشانی را وارد کنید</span></div><h3 style="margin:10px 0 12px">روش پرداخت</h3><div class="opts"><label class="o on"><input type="radio" name="pay" checked hidden><span><b>درگاه بانکی</b><small>همه کارت‌های شتاب</small></span></label><label class="o"><input type="radio" name="pay" hidden><span><b>پرداخت در محل</b><small>فقط تهران</small></span></label></div><button class="btn btn-hot" style="margin-top:22px;width:100%;justify-content:center">پرداخت ${tm(T.t)}</button></form>
 <aside class="box side"><h3>سفارش شما</h3>${cart.map(c=>`<div class="line"><span>${pr(c.id).n} × ${fa(c.q)}</span><b>${tm(pr(c.id).p*c.q)}</b></div>`).join('')}${T.dis?`<div class="line"><span>تخفیف</span><b style="color:var(--hot)">−${tm(T.dis)}</b></div>`:''}<div class="line"><span>ارسال</span><b>${T.ship?tm(T.ship):'رایگان'}</b></div><div class="tot"><span>جمع</span><span>${tm(T.t)}</span></div></aside></div></section>`};
-R['done']=(q,code)=>`<section class="sec"><div class="wrap"><div class="ticket"><div class="tp"><div class="ok-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></div><h2>پرداخت موفق بود</h2><p>شماره سفارش: <b style="color:#fff">${code||'—'}</b></p></div><div class="bd" style="text-align:center"><p>سفارش شما فردا ارسال می‌شود و کد رهگیری پیامک خواهد شد.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap"><a class="btn btn-hot" href="#/shop">ادامه خرید</a><a class="btn btn-line" href="#/">خانه</a></div></div></div></div></section>`;
-R['search']=q=>phead('جستجو','خدمات، محصولات و نمونه‌کارها')+`<section class="wrap"><form class="srch" id="sf"><input id="si" placeholder="مثلاً ژلیش، کروم، لاک…" value="${q||''}"><button class="btn btn-hot" style="padding:10px 22px">جستجو</button></form><div id="sr"></div></section>`;
+R['done']=(q,code)=>`<section class="sec"><div class="wrap"><div class="ticket"><div class="tp"><div class="ok-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></div><h2>پرداخت موفق بود</h2><p>شماره سفارش: <b style="color:#fff">${/^RZ-\d{4,6}$/.test(code||'')?esc(code):'—'}</b></p></div><div class="bd" style="text-align:center"><p>سفارش شما فردا ارسال می‌شود و کد رهگیری پیامک خواهد شد.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap"><a class="btn btn-hot" href="#/shop">ادامه خرید</a><a class="btn btn-line" href="#/">خانه</a></div></div></div></div></section>`;
+R['search']=q=>phead('جستجو','خدمات، محصولات و نمونه‌کارها')+`<section class="wrap"><form class="srch" id="sf"><input id="si" aria-label="جستجو" placeholder="مثلاً ژلیش، کروم، لاک…" value="${esc(q)}"><button class="btn btn-hot" style="padding:10px 22px">جستجو</button></form><div id="sr"></div></section>`;
 function doSearch(q){const box=$('#sr');q=(q||'').trim();if(!q){box.innerHTML=`<div class="pills" style="justify-content:center;margin-top:22px">${['کاشت','ژلیش','کروم','لاک','پدیکور'].map(t=>`<button data-sq="${t}">${t}</button>`).join('')}</div>`;return}
- const hl=s=>s.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g'),'<mark>$1</mark>');
+ const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g'),hl=s=>String(s).split(re).map((t,i)=>i%2?'<mark>'+esc(t)+'</mark>':esc(t)).join('');
  const r=[...SV.filter(s=>(s.n+s.d+s.cat).includes(q)).map(s=>({k:'خدمت',n:s.n,d:s.d,img:s.img,h:'#/book/'+s.id})),...PR.filter(p=>(p.n+p.s+p.d).includes(q)).map(p=>({k:'محصول',n:p.n,d:p.s,img:p.img,h:'#/product/'+p.id})),...GL.filter(g=>(g.n+g.t).includes(q)).map(g=>({k:'نمونه‌کار',n:g.n,d:g.t,img:g.img,h:'#/gallery'}))];
- box.innerHTML=r.length?`<p style="text-align:center;color:var(--mu);margin-top:20px">${fa(r.length)} نتیجه برای «${q}»</p><div class="res">${r.map(x=>`<a class="ri" href="${x.h}"><img src="${P+x.img}" alt=""><div><small>${x.k}</small><b>${hl(x.n)}</b><span style="font-size:13px;color:var(--mu)">${hl(x.d)}</span></div></a>`).join('')}</div>`:empty('نتیجه‌ای پیدا نشد',`برای «${q}» چیزی نداریم؛ کلمه دیگری امتحان کنید.`,'#/services','دیدن همه خدمات')}
-R['account']=()=>{if(!user)return phead('ورود / ثبت‌نام','با شماره موبایل وارد شوید')+`<section class="wrap" style="max-width:460px"><div class="box" id="lg"><form id="lf" novalidate><div class="fld"><label>شماره موبایل</label><input name="tel" inputmode="numeric" placeholder="09123456789"><span class="em">شماره ۱۱ رقمی معتبر وارد کنید</span></div><button class="btn btn-hot" style="width:100%;justify-content:center">دریافت کد تأیید</button></form></div></section>`;
- const my=appts.filter(a=>a.tel==user.tel);return phead('سلام '+(user.name||'دوست عزیز')+' 🌸','نوبت‌ها و سفارش‌های شما','حساب من')+`<section class="wrap"><div class="bk"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap"><h3>نوبت‌های من</h3><a class="btn btn-hot" href="#/book" style="padding:9px 18px">نوبت جدید</a></div>${my.length?my.map(a=>{const d=new Date(a.day);return `<div class="appt"><div class="dt"><b>${pd(d)}</b><small>${pm(d)}</small></div><div class="inf"><b>${sv(a.svc).n}</b><p>${DAYN[d.getDay()]} · ساعت ${fa(a.time)} · ${ar(a.artist).n} · کد ${a.code}</p></div><button class="btn btn-line" data-cancel="${a.code}" style="padding:7px 14px;font-size:13px">لغو</button></div>`}).join(''):empty('هنوز نوبتی نداری','اولین نوبتت رو رزرو کن و ۲۰٪ تخفیف بگیر.','#/book','رزرو نوبت')}</div><aside class="box side"><h3>پروفایل</h3><div class="line"><span>نام</span><b>${user.name||'—'}</b></div><div class="line"><span>موبایل</span><b>${fa(user.tel)}</b></div><div class="line"><span>امتیاز باشگاه</span><b>${fa(my.length*50)} امتیاز</b></div><button class="btn btn-line" id="lo" style="width:100%;justify-content:center;margin-top:16px">خروج</button></aside></div></section>`};
+ box.innerHTML=r.length?`<p style="text-align:center;color:var(--mu);margin-top:20px">${fa(r.length)} نتیجه برای «${esc(q)}»</p><div class="res">${r.map(x=>`<a class="ri" href="${x.h}"><img src="${P+x.img}" alt=""><div><small>${x.k}</small><b>${hl(x.n)}</b><span style="font-size:13px;color:var(--mu)">${hl(x.d)}</span></div></a>`).join('')}</div>`:empty('نتیجه‌ای پیدا نشد',`برای «${esc(q)}» چیزی نداریم؛ کلمه دیگری امتحان کنید.`,'#/services','دیدن همه خدمات')}
+R['account']=()=>{if(!user)return phead('ورود / ثبت‌نام','با شماره موبایل وارد شوید')+`<section class="wrap" style="max-width:460px"><div class="box" id="lg"><form id="lf" novalidate><div class="fld"><label>شماره موبایل</label><input name="tel" aria-label="شماره موبایل" inputmode="numeric" placeholder="09123456789"><span class="em">شماره ۱۱ رقمی معتبر وارد کنید</span></div><button class="btn btn-hot" style="width:100%;justify-content:center">دریافت کد تأیید</button></form></div></section>`;
+ const my=appts.filter(a=>a.tel==user.tel);return phead('سلام '+esc(user.name||'دوست عزیز'),'نوبت‌ها و سفارش‌های شما','حساب من')+`<section class="wrap"><div class="bk"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap"><h3>نوبت‌های من</h3><a class="btn btn-hot" href="#/book" style="padding:9px 18px">نوبت جدید</a></div>${my.length?my.map(a=>{const d=new Date(a.day);return `<div class="appt"><div class="dt"><b>${pd(d)}</b><small>${pm(d)}</small></div><div class="inf"><b>${sv(a.svc)?.n||'—'}</b><p>${DAYN[d.getDay()]} · ساعت ${esc(fa(a.time))} · ${ar(a.artist)?.n||'—'} · کد ${esc(a.code)}</p></div><button class="btn btn-line" data-cancel="${esc(a.code)}" style="padding:7px 14px;font-size:13px">لغو</button></div>`}).join(''):empty('هنوز نوبتی نداری','اولین نوبتت رو رزرو کن و ۲۰٪ تخفیف بگیر.','#/book','رزرو نوبت')}</div><aside class="box side"><h3>پروفایل</h3><div class="line"><span>نام</span><b>${esc(user.name||'—')}</b></div><div class="line"><span>موبایل</span><b>${esc(fa(user.tel))}</b></div><div class="line"><span>امتیاز باشگاه</span><b>${fa(my.length*50)} امتیاز</b></div><button class="btn btn-line" id="lo" style="width:100%;justify-content:center;margin-top:16px">خروج</button></aside></div></section>`};
 R['about']=()=>phead('درباره رُزلین','از یک میز کوچک تا استودیوی سه آرتیسته')+`<section class="wrap"><div class="about-grid"><div class="ph rv"><img src="${P}t3997377.jpg" alt=""></div><div class="rv"><span class="eyebrow">از ۱۳۹۸</span><h2 style="font-size:clamp(24px,3vw,34px);margin:8px 0 14px">ناخن برای ما یک بوم کوچک است</h2><p style="color:#5a3a48">رُزلین با یک باور ساده شروع شد: کاشت ناخن باید هم زیبا باشد و هم سالم. ما فقط از متریال اورجینال استفاده می‌کنیم، هر ابزار جلوی چشم شما از پک استریل باز می‌شود و هر آرتیست سالانه دوره‌های تخصصی بین‌المللی را می‌گذراند.</p><div class="trust" style="margin-top:26px"><div><b>+۴٬۸۰۰</b>مشتری</div><div><b>۳</b>آرتیست ارشد</div><div><b>۱۲۰+</b>رنگ</div></div></div></div>
 <div class="vals">${[['استریل واقعی','اتوکلاو کلاس B و پک یک‌بار مصرف برای هر مشتری'],['متریال اورجینال','برندهای معتبر با فاکتور و تاریخ انقضای مشخص'],['ضمانت ۴ هفته','هر پریدگی یا شکستگی در ضمانت رایگان ترمیم می‌شود']].map(v=>`<div class="rv"><b>${v[0]}</b><p>${v[1]}</p></div>`).join('')}</div>
-<div class="shead" style="margin-top:70px"><h2>تیم ما</h2></div><div class="team">${AR.map(a=>`<div class="art"><div class="ph almond"><img src="${P+a.img}" alt="${a.n}" loading="lazy"></div><h3>${a.n}</h3><p>${a.r}</p></div>`).join('')}</div></section>`;
-R['contact']=()=>phead('تماس با ما','سؤالی دارید؟ خوشحال می‌شویم کمک کنیم')+`<section class="wrap"><div class="bk" style="grid-template-columns:1fr 1fr"><div><div class="map"><span class="pin">رُزلین 🎀</span></div><div class="cinfo" style="margin-top:14px"><div><i>⌂</i><span>تهران، زعفرانیه، خیابان آصف، پلاک ۲۴، طبقه ۲</span></div><div><i>☏</i><span dir="ltr">۰۲۱ ۲۲۰۰ ۴۴۵۵</span></div><div><i>◷</i><span>شنبه تا پنجشنبه ۱۰ تا ۲۰</span></div></div></div>
-<form class="box" id="ctf" novalidate><h3 style="margin-bottom:16px">پیام بفرستید</h3><div class="fld"><label>نام</label><input name="name"><span class="em">نام را وارد کنید</span></div><div class="fld"><label>موبایل یا ایمیل</label><input name="c"><span class="em">راه ارتباطی را وارد کنید</span></div><div class="fld"><label>موضوع</label><select name="s"><option>سؤال درباره خدمات</option><option>همکاری / استخدام</option><option>پیگیری سفارش</option><option>انتقاد و پیشنهاد</option></select></div><div class="fld"><label>پیام</label><textarea name="m" rows="4"></textarea><span class="em">پیام را بنویسید</span></div><button class="btn btn-hot" style="width:100%;justify-content:center">ارسال پیام</button></form></div></section>`;
+<div class="shead" style="margin-top:70px"><h2>تیم ما</h2></div><div class="team">${AR.map(a=>`<div class="art"><div class="ph almond"><img src="${P+a.img}" alt="${a.n}" width="600" height="750" loading="lazy"></div><h3>${a.n}</h3><p>${a.r}</p></div>`).join('')}</div></section>`;
+R['blog']=()=>phead('مجله رُزلین','راهنمای مراقبت، ترندها و نکته‌های آرتیست‌ها')+`<section class="wrap"><div class="blog">${BLOG.map(p=>`<a class="post rv" href="#/post/${p.id}"><div class="ph"><img src="${P+p.img}" alt="${p.t}" width="600" height="750" loading="lazy"></div><div class="bd"><small>${I.clock} ${p.m} دقیقه مطالعه</small><h3>${p.t}</h3><p>${p.d}</p><span class="mini">ادامه مطلب ${arrow}</span></div></a>`).join('')}</div></section>`;
+R['post']=(q,id)=>{const p=BLOG.find(x=>x.id==id);if(!p)return R['404']();return phead(p.t,'',`<a href="#/blog">مجله</a> / مقاله`)+`<section class="wrap" style="max-width:760px"><div class="box"><img src="${P+p.img}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin-bottom:22px"><p style="font-size:16px;color:#4d3540">${p.d}</p><p style="margin-top:14px;color:#4d3540">در استودیو رُزلین پیش از هر خدمت، ناخن و پوست شما بررسی می‌شود تا روش مناسب انتخاب شود. اگر سؤالی دارید، از بخش تماس با ما بپرسید یا هنگام رزرو نوبت در قسمت توضیحات بنویسید تا آرتیست پیش از جلسه با شما هماهنگ کند.</p><a class="btn btn-hot" href="#/book" style="margin-top:22px">رزرو مشاوره رایگان ${arrow}</a></div></section>`};
+R['contact']=()=>phead('تماس با ما','سؤالی دارید؟ خوشحال می‌شویم کمک کنیم')+`<section class="wrap"><div class="cgrid"><div><div class="map"><iframe title="نقشه استودیو رُزلین" src="https://www.openstreetmap.org/export/embed.html?bbox=51.4105%2C35.8005%2C51.4265%2C35.8105&amp;layer=mapnik&amp;marker=35.8055%2C51.4185" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+<div class="cinfo"><div><i>${I.pin}</i><span><b>نشانی</b>تهران، زعفرانیه، خیابان آصف، پلاک ۲۴، طبقه ۲</span></div><div><i>${I.phone}</i><span><b>تلفن و واتس‌اپ</b><a href="tel:02100000000" dir="ltr">۰۲۱-۰۰۰۰-۰۰۰۰</a></span></div><div><i>${I.time}</i><span><b>ساعات کاری</b>شنبه تا پنجشنبه ۱۰ تا ۲۰ · جمعه تعطیل</span></div><div><i>${I.insta}</i><span><b>اینستاگرام</b><span dir="ltr">@rozlin.studio</span></span></div></div></div>
+<form class="box" id="ctf" novalidate><h3 style="margin-bottom:6px">پیام بفرستید</h3><p style="color:var(--mu);font-size:13.5px;margin-bottom:16px">معمولاً در کمتر از دو ساعت کاری پاسخ می‌دهیم.</p><div class="g2"><div class="fld"><label for="cn1">نام</label><input id="cn1" name="name" autocomplete="name"><span class="em">نام را وارد کنید</span></div><div class="fld"><label for="cn2">موبایل یا ایمیل</label><input id="cn2" name="c"><span class="em">راه ارتباطی را وارد کنید</span></div></div><div class="fld"><label for="cn3">موضوع</label><select id="cn3" name="s"><option>سؤال درباره خدمات</option><option>رزرو گروهی / عروس</option><option>همکاری / استخدام</option><option>پیگیری سفارش</option><option>انتقاد و پیشنهاد</option></select></div><div class="fld"><label for="cn4">پیام</label><textarea id="cn4" name="m" rows="5" maxlength="800"></textarea><span class="em">پیام را بنویسید</span></div><input type="text" name="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn btn-hot" style="width:100%;justify-content:center">ارسال پیام ${arrow}</button></form></div></section>`;
 R['404']=()=>`<section class="nf wrap"><div class="n">4<i></i>4</div><h1 style="font-size:28px;margin-top:10px">این صفحه لاک خورده و پاک شده!</h1><p style="color:var(--mu);margin:8px 0 24px">صفحه‌ای که دنبالش بودید وجود ندارد.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-hot" href="#/">بازگشت به خانه</a><a class="btn btn-line" href="#/search">جستجو</a></div></section>`;
 
 /* ---------- router ---------- */
 let gi=0,gset=GL;
 function route(){
- const h=location.hash.replace(/^#\/?/,''),[path,qs]=h.split('?'),[name,id]=path.split('/');
+ const h=location.hash.replace(/^#\/?/,''),[path,qs]=h.split('?'),[nm0,id]=path.split('/');let name=nm0,anc=null;
  const q=new URLSearchParams(qs||'').get('q')||'';
- const fn=R[name]||R['404'];$('#app').innerHTML=fn(q,id&&decodeURIComponent(id));
- $$('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+name));
+ if(!Object.hasOwn(R,name)&&/^[\w-]+$/.test(name)&&R[''](q).includes('id="'+name+'"')){anc=name;name=''}
+ const fn=Object.hasOwn(R,name)?R[name]:R['404'];$('#app').innerHTML=fn(q,id&&dec(id));
+ $$('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+(name=='post'?'blog':name)));
  $('#dr').classList.remove('on');$('#sh').classList.remove('on');
- window.scrollTo(0,0);bind(name,q);
+ window.scrollTo(0,0);bind(name,q);if(anc)setTimeout(()=>document.getElementById(anc)?.scrollIntoView({behavior:'smooth'}),80);
  document.title=(name?(($('h1')||$('h2'))?.textContent+' | '):'')+'رُزلین | استودیو کاشت ناخن';
 }
 function bind(name,q){
@@ -610,23 +663,92 @@ function bind(name,q){
  if(name=='services'){$('#pl').innerHTML=plRows('همه');$('#pt').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#pt button').forEach(x=>x.classList.toggle('on',x==b));$('#pl').innerHTML=plRows(b.dataset.c)}}
  if(name=='gallery'){$('#gg').innerHTML=galItems('همه');$('#gf').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#gf button').forEach(x=>x.classList.toggle('on',x==b));$('#gg').innerHTML=galItems(b.dataset.g)}}
  if(name=='book'){bookRender();$('#bs').onclick=bookClick}
- if(name=='booked'){$('#ics')&&($('#ics').onclick=()=>toast('رویداد تقویم ساخته شد ✓'))}
- if(name=='product'){let n=1;$$('[data-q]').forEach(b=>b.onclick=()=>{n=Math.max(1,n+ +b.dataset.q);$('#pq').textContent=fa(n)});$('#padd').onclick=()=>addCart(location.hash.split('/')[2],n);$$('.thumbs img').forEach(t=>t.onclick=()=>{$('#pmi').src=P+t.dataset.m;$$('.thumbs img').forEach(x=>x.classList.toggle('on',x==t))})}
- if(name=='cart'){$('#cpf')&&($('#cpf').onsubmit=e=>{e.preventDefault();const v=$('#cpi').value.trim().toUpperCase();if(v=='ROSE20'){coupon.v=v;ls.set('rz_coupon',v);toast('کد تخفیف اعمال شد 🎀');route()}else toast('کد تخفیف معتبر نیست')})}
+ if(name=='booked'){$('#ics')&&($('#ics').onclick=()=>toast('رویداد تقویم ساخته شد'))}
+ if(name=='product'&&$('#padd')){let n=1;$$('[data-q]').forEach(b=>b.onclick=()=>{n=Math.max(1,n+ +b.dataset.q);$('#pq').textContent=fa(n)});$('#padd').onclick=()=>addCart(location.hash.split('/')[2],n);$$('.thumbs img').forEach(t=>t.onclick=()=>{$('#pmi').src=P+t.dataset.m;$$('.thumbs img').forEach(x=>x.classList.toggle('on',x==t))})}
+ if(name=='cart'){$('#cpf')&&($('#cpf').onsubmit=e=>{e.preventDefault();const v=$('#cpi').value.trim().toUpperCase();if(v=='ROSE20'){coupon.v=v;ls.set('rz_coupon',v);toast('کد تخفیف اعمال شد');route()}else toast('کد تخفیف معتبر نیست')})}
  if(name=='checkout'&&$('#cof')){const f=$('#cof');$$('.o',f).forEach(l=>l.onclick=()=>$$('.o',f).forEach(x=>x.classList.toggle('on',x==l)));f.onsubmit=e=>{e.preventDefault();let ok=true;const chk=(el,c)=>{el.parentNode.classList.toggle('err',!c);if(!c)ok=false};const tv=f.tel.value.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));chk(f.name,f.name.value.trim());chk(f.tel,/^09\d{9}$/.test(tv));chk(f.city,f.city.value);chk(f.zip,/^\d{10}$/.test(f.zip.value.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c))));chk(f.addr,f.addr.value.trim().length>5);if(!ok)return toast('لطفاً فیلدهای قرمز را کامل کنید');cart=[];coupon.v=null;ls.set('rz_coupon',null);saveCart();location.hash='#/done/RZ'+Math.floor(10000+Math.random()*89999)}}
  if(name=='search'){doSearch(q);$('#sf').onsubmit=e=>{e.preventDefault();doSearch($('#si').value)};$('#sr').onclick=e=>{const b=e.target.closest('[data-sq]');if(b){$('#si').value=b.dataset.sq;doSearch(b.dataset.sq)}}}
  if(name=='account'){if($('#lf'))$('#lf').onsubmit=e=>{e.preventDefault();const i=e.target.tel,tv=i.value.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));if(!/^09\d{9}$/.test(tv)){i.parentNode.classList.add('err');return}
-   $('#lg').innerHTML=`<h3 style="text-align:center">کد تأیید</h3><p style="text-align:center;color:var(--mu);font-size:13.5px">کد ۴ رقمی به ${fa(tv)} پیامک شد (نمونه: ۱۲۳۴)</p><div class="otp">${'<input maxlength="1" inputmode="numeric">'.repeat(4)}</div><div class="fld" style="margin-bottom:14px"><input id="nm" placeholder="نام شما (برای اولین ورود)"></div><button class="btn btn-hot" id="vf" style="width:100%;justify-content:center">ورود</button>`;
+   $('#lg').innerHTML=`<h3 style="text-align:center">کد تأیید</h3><p style="text-align:center;color:var(--mu);font-size:13.5px">کد ۴ رقمی به ${fa(tv)} پیامک شد (نمونه: ۱۲۳۴)</p><div class="otp">${[1,2,3,4].map(i=>`<input maxlength="1" inputmode="numeric" aria-label="رقم ${fa(i)} کد تأیید">`).join('')}</div><div class="fld" style="margin-bottom:14px"><input id="nm" aria-label="نام شما" placeholder="نام شما (برای اولین ورود)"></div><button class="btn btn-hot" id="vf" style="width:100%;justify-content:center">ورود</button>`;
    const os=$$('.otp input');os[0].focus();os.forEach((o,k)=>o.oninput=()=>{if(o.value&&os[k+1])os[k+1].focus()});
-   $('#vf').onclick=()=>{const c=os.map(o=>o.value).join('').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));if(c!='1234'){toast('کد اشتباه است (۱۲۳۴)');return}user={name:$('#nm').value.trim()||'کاربر رُزلین',tel:tv};ls.set('rz_user',user);toast('خوش آمدید 🌸');route()}};
+   $('#vf').onclick=()=>{const c=os.map(o=>o.value).join('').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));if(c!='1234'){toast('کد اشتباه است (۱۲۳۴)');return}user={name:$('#nm').value.trim()||'کاربر رُزلین',tel:tv};ls.set('rz_user',user);toast('خوش آمدید');route()}};
   if($('#lo'))$('#lo').onclick=()=>{user=null;ls.set('rz_user',null);route()};
   $$('[data-cancel]').forEach(b=>b.onclick=()=>{if(!confirm('نوبت لغو شود؟'))return;appts=appts.filter(a=>a.code!=b.dataset.cancel);ls.set('rz_appts',appts);toast('نوبت لغو شد');route()})}
- if(name=='contact'){const f=$('#ctf');f.onsubmit=e=>{e.preventDefault();let ok=true;[f.name,f.c,f.m].forEach(el=>{const c=el.value.trim();el.parentNode.classList.toggle('err',!c);if(!c)ok=false});if(ok){f.reset();toast('پیام شما ارسال شد ✓')}}}
+ if(name=='contact'){const f=$('#ctf');f.onsubmit=e=>{e.preventDefault();if(f.hp.value)return;let ok=true;[f.name,f.c,f.m].forEach(el=>{const c=el.value.trim();el.parentNode.classList.toggle('err',!c);if(!c)ok=false});if(ok){f.reset();toast('پیام شما ارسال شد؛ به‌زودی پاسخ می‌دهیم')}}}
+}
+/* ---------- try-on studio ---------- */
+const SHAPES=[['short','کوتاه طبیعی',.15],['round','گرد',.32],['square','مربعی',.42],['squoval','اسکووال',.42],['oval','بیضی',.5],['almond','بادامی',.72],['coffin','تابوتی (بالرینا)',.85],['lipstick','رژلبی',.6],['edge','اِج',.85],['stiletto','استیلتو',1.05]];
+const FIN=[['gloss','براق',0],['matte','مات',40000],['chrome','کروم آینه‌ای',180000],['glitter','اکلیلی',120000],['cateye','چشم‌گربه‌ای',150000],['ombre','امبره',120000],['marble','مرمری',160000],['holo','هولوگرافیک',180000],['pearl','صدفی',150000],['duo','گرادینت دو رنگ',100000],['french','فرنچ کلاسیک',100000],['cfrench','فرنچ رنگی',120000],['dots','خال‌خالی',80000],['floral','گل ریز',200000],['moon','هلال ماه',90000],['jelly','ژله‌ای',60000],['velvet','مخملی',150000],['aura','آئورا',140000],['stones','نگین',220000],['lines','خط طلایی',120000]];
+/* nail beds on the photo: x, y, angle, width, length (photo px, 800x1000) */
+const NAILS=[[189,137,-122,21,38],[178,396,-144,24,38],[206,441,-139,27,42],[277,433,-141,25,40],[384,399,-142,21,36],[512,857,65,25,44],[545,514,54,25,40],[505,459,58,26,40],[435,442,62,25,38],[341,456,60,21,34]];
+const hx=h=>[1,3,5].map(i=>parseInt(h.length<5?h[Math.ceil(i/2)].repeat(2):h.substr(i,2),16));
+const mix=(a,b,p)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*p).toString(16).padStart(2,'0')).join('')};
+function nailPath(s,w,L){
+ const h=w/2,b=L/2,c=b-h*.5,t0=-b,e=(SHAPES.find(x=>x[0]==s)||SHAPES[0])[2]*L,t=t0-e,k=h*.97,f=n=>n.toFixed(1);
+ let d=`M${f(-h)},${f(c)} Q0,${f(b+h*.45)} ${f(h)},${f(c)} L${f(k)},${f(t0)}`;
+ if(s=='square'||s=='squoval'){const r=s=='square'?h*.22:h*.65;d+=` L${f(k)},${f(t+r)} Q${f(k)},${f(t)} ${f(k-r)},${f(t)} L${f(-k+r)},${f(t)} Q${f(-k)},${f(t)} ${f(-k)},${f(t+r)}`}
+ else if(s=='coffin'){const th=h*.52;d+=` L${f(th)},${f(t+2)} Q${f(th)},${f(t)} ${f(th-2)},${f(t)} L${f(-th+2)},${f(t)} Q${f(-th)},${f(t)} ${f(-th)},${f(t+2)}`}
+ else if(s=='stiletto'||s=='edge'){d+=` C${f(k)},${f(t0-e*.4)} ${f(h*.14)},${f(t+e*.12)} 0,${f(t)} C${f(-h*.14)},${f(t+e*.12)} ${f(-k)},${f(t0-e*.4)} ${f(-k)},${f(t0)}`}
+ else if(s=='almond'){d+=` C${f(k)},${f(t0-e*.5)} ${f(h*.38)},${f(t)} 0,${f(t)} C${f(-h*.38)},${f(t)} ${f(-k)},${f(t0-e*.5)} ${f(-k)},${f(t0)}`}
+ else if(s=='lipstick'){d+=` C${f(k)},${f(t0-e*.55)} ${f(h*.75)},${f(t)} ${f(h*.3)},${f(t)} L${f(-h*.75)},${f(t+e*.55)} Q${f(-k)},${f(t+e*.65)} ${f(-k)},${f(t0)}`}
+ else{const m=s=='oval'?.62:.55;d+=` C${f(k)},${f(t0-e*m)} ${f(h*.58)},${f(t)} 0,${f(t)} C${f(-h*.58)},${f(t)} ${f(-k)},${f(t0-e*m)} ${f(-k)},${f(t0)}`}
+ return {d:d+` L${f(-h)},${f(c)}Z`,h,b,t,t0};
+}
+function nailSVG(D){
+ const c=COL[D.c][0],c2=COL[(D.c+3)%COL.length][0],dk=mix(c,'#000000',.5),lt=mix(c,'#ffffff',.6),nude='#f2d3cb',F=D.f;
+ let defs=`<filter id="nb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".9"/></filter><filter id="ne" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".35"/></filter><filter id="ns" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.3"/></filter>
+ <linearGradient id="gSh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+ <linearGradient id="gCu" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a1020" stop-opacity=".35"/></linearGradient>
+ <linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${dk}"/><stop offset=".28" stop-color="${mix(c,'#ffffff',.88)}"/><stop offset=".42" stop-color="${c}"/><stop offset=".6" stop-color="${lt}"/><stop offset=".8" stop-color="${dk}"/><stop offset="1" stop-color="${mix(c,'#ffffff',.45)}"/></linearGradient>
+ <linearGradient id="gCat" x1="0" y1="0" x2="1" y2=".4"><stop offset=".3" stop-color="${lt}" stop-opacity="0"/><stop offset=".44" stop-color="${mix(c,'#ffffff',.55)}" stop-opacity=".7"/><stop offset=".5" stop-color="${mix(c,'#ffffff',.9)}"/><stop offset=".56" stop-color="${mix(c,'#ffffff',.55)}" stop-opacity=".7"/><stop offset=".7" stop-color="${lt}" stop-opacity="0"/></linearGradient>
+ <linearGradient id="gOmb" x1="0" y1="1" x2="0" y2="0"><stop offset=".05" stop-color="${nude}"/><stop offset=".85" stop-color="${c}"/></linearGradient>
+ <linearGradient id="gHolo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc8ec"/><stop offset=".25" stop-color="#c3ecff"/><stop offset=".5" stop-color="#e6ffd0"/><stop offset=".75" stop-color="#ffe2b0"/><stop offset="1" stop-color="#d9c2ff"/></linearGradient>
+ <radialGradient id="gPearl" cx=".4" cy=".4" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="${mix(c,'#ffffff',.78)}"/><stop offset="1" stop-color="${mix(c,'#ffffff',.45)}"/></radialGradient>
+ <linearGradient id="gDuo" x1="0" y1="1" x2="0" y2="0"><stop offset=".1" stop-color="${c}"/><stop offset=".9" stop-color="${c2}"/></linearGradient>
+ <radialGradient id="gVel" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="${mix(c,'#ffffff',.35)}"/><stop offset="1" stop-color="${dk}"/></radialGradient>
+ <radialGradient id="gAura" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gStone" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e9eef5"/><stop offset="1" stop-color="#9aa6b8"/></radialGradient>
+ <pattern id="pGl" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(23)"><circle cx="1" cy="1.5" r=".6" fill="#fff6d8"/><circle cx="5.2" cy="3.1" r=".45" fill="#ffffff"/><circle cx="3" cy="6.8" r=".5" fill="#f6c25a"/><circle cx="7.6" cy="7.4" r=".35" fill="#fff"/><circle cx="6.8" cy=".6" r=".3" fill="#f6c25a" opacity=".8"/><circle cx="1.6" cy="4.6" r=".3" fill="#fff" opacity=".7"/></pattern>
+ <pattern id="pDot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.15" fill="#fff"/></pattern>
+ <pattern id="pLn" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height=".7" fill="#e8c06a"/></pattern>`;
+ let out='';
+ NAILS.forEach(([x0,y0,a,w0,L],i)=>{const rr=a*Math.PI/180,kk=L*(i==5?.3:.22),x=+(x0-Math.sin(rr)*kk).toFixed(1),y=+(y0+Math.cos(rr)*kk).toFixed(1),w=w0*1.12;
+  const P=nailPath(D.s,w,L),{h,b,t,t0}=P,bx=`x="${-h-1}" y="${t-1}" width="${w+2}" height="${b-t+h+2}"`,R=f=>`<rect ${bx} fill="${f}"/>`;
+  let base='',top='';const mid=(t0+b)/2;
+  switch(F){
+   case 'chrome':base=R('url(#gChrome)');break;
+   case 'glitter':base=R(c)+R('url(#pGl)');break;
+   case 'cateye':base=R(mix(c,'#000000',.6))+R('url(#gCat)');break;
+   case 'ombre':base=R('url(#gOmb)');break;
+   case 'marble':base=R('#f7f2f1')+`<g filter="url(#nb)" fill="none" stroke="${mix(c,'#7a6a70',.35)}" stroke-width="1.1" opacity=".8"><path d="M${-h},${mid+L*.15} C${-h*.2},${mid} ${h*.1},${t0} ${h*.6},${t}"/><path d="M${-h*.3},${b} C0,${mid} ${h*.4},${mid-L*.2} ${h},${mid-L*.3}"/></g><path d="M${-h},${mid+L*.15} C${-h*.2},${mid} ${h*.1},${t0} ${h*.6},${t}" fill="none" stroke="${mix(c,'#444444',.3)}" stroke-width=".45" opacity=".7"/>`;break;
+   case 'holo':base=R('url(#gHolo)');break;
+   case 'pearl':base=R('url(#gPearl)');break;
+   case 'duo':base=R('url(#gDuo)');break;
+   case 'french':case 'cfrench':base=R('#f4d6d1')+`<path d="M${-h-2},${t-2} L${h+2},${t-2} L${h+2},${t0+L*.1} Q0,${t0-L*.12} ${-h-2},${t0+L*.1}Z" fill="${F=='french'?'#fffdfb':c}"/>`;break;
+   case 'dots':base=R(c)+R('url(#pDot)');break;
+   case 'floral':{const fy=mid-L*.08,r=h*.24,o=h*.3;base=R('#f6ddd7')+[0,72,144,216,288].map(g=>`<circle cx="${(o*Math.sin(g*Math.PI/180)).toFixed(1)}" cy="${(fy-o*Math.cos(g*Math.PI/180)).toFixed(1)}" r="${r.toFixed(1)}" fill="${c}"/>`).join('')+`<circle cx="0" cy="${fy}" r="${(r*.7).toFixed(1)}" fill="#f2c14e"/><circle cx="${h*.45}" cy="${b-L*.18}" r="1" fill="${c}"/>`;break}
+   case 'moon':base=R(c)+`<ellipse cx="0" cy="${b+1}" rx="${h*.72}" ry="${h*.62}" fill="#f7e6e0"/>`;break;
+   case 'jelly':base=R(nude)+`<rect ${bx} fill="${c}" opacity=".62"/>`;break;
+   case 'velvet':base=R('url(#gVel)')+`<rect ${bx} fill="url(#pGl)" opacity=".35"/>`;break;
+   case 'aura':base=R('#f5dfd8')+R('url(#gAura)');break;
+   case 'stones':base=R(c)+[-.42,0,.42].map((k,j)=>`<circle cx="${(k*h).toFixed(1)}" cy="${(b-h*.75-(j==1?2:0)).toFixed(1)}" r="${(h*.2).toFixed(1)}" fill="url(#gStone)" stroke="#fff" stroke-width=".3"/>`).join('');break;
+   case 'lines':base=R(c)+R('url(#pLn)');break;
+   default:base=R(c);
+  }
+  const shade=`<rect ${bx} fill="url(#gSh)" opacity="${F=='matte'||F=='velvet'?.7:1}"/><rect ${bx} fill="url(#gCu)"/>`;
+  const gloss=F=='matte'?`<rect ${bx} fill="#fff" opacity=".05"/>`:`<ellipse cx="${(-h*.38).toFixed(1)}" cy="${(mid-L*.05).toFixed(1)}" rx="${(h*.16).toFixed(1)}" ry="${((b-t)*.3).toFixed(1)}" fill="#fff" opacity="${F=='chrome'||F=='holo'?.9:.72}" filter="url(#nb)"/><circle cx="${(h*.3).toFixed(1)}" cy="${(t0+(F=='short'?0:2)).toFixed(1)}" r="${(h*.12).toFixed(1)}" fill="#fff" opacity=".5" filter="url(#nb)"/>`;
+  const ridge=D.s=='edge'?`<path d="M0,${(b-L*.25).toFixed(1)} L0,${(t+2).toFixed(1)}" stroke="#fff" stroke-opacity=".45" stroke-width="1"/>`:'';
+  defs+=`<clipPath id="nc${i}"><path d="${P.d}"/></clipPath>`;
+  out+=`<g class="nail" transform="translate(${x} ${y}) rotate(${a})" filter="url(#ne)"><path d="${P.d}" fill="#2a0f18" opacity=".38" transform="translate(.8 1.6)" filter="url(#ns)"/><g clip-path="url(#nc${i})">${base}${shade}${gloss}${ridge}</g><path d="${P.d}" fill="none" stroke="#000" stroke-opacity=".16" stroke-width=".6"/></g>`;
+ });
+ return `<defs>${defs}</defs>${out}`;
 }
 function tryOn(){
- const D=ls.get('rz_design',{c:0,s:'almond',f:'gloss'});
- const hand=$('#hand'),sn={almond:'بادامی',square:'مربعی',oval:'بیضی',coffin:'تابوتی',stiletto:'استیلتو'},fn={gloss:'براق',matte:'مات',chrome:'کروم',glitter:'اکلیلی'};
- const up=()=>{hand.className='hand sh-'+D.s+' fn-'+D.f;$$('.nl',hand).forEach(n=>n.style.background=COL[D.c][0]);$$('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.c==D.c));$$('#shp button').forEach(b=>b.classList.toggle('on',b.dataset.s==D.s));$$('#fin button').forEach(b=>b.classList.toggle('on',b.dataset.f==D.f));$('#cn').textContent=COL[D.c][1];const ex=+$(`#fin [data-f="${D.f}"]`).dataset.p;$('#est').innerHTML=tm(850000+ex);D.sn=sn[D.s];D.fn=fn[D.f];ls.set('rz_design',D)};
+ let D=ls.get('rz_design',null);if(!D||!COL[D.c]||!FIN.find(f=>f[0]==D.f)||!SHAPES.find(s=>s[0]==D.s))D={c:1,s:'almond',f:'gloss'};
+ const up=()=>{$('#nsvg').innerHTML=nailSVG(D);
+  $$('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.c==D.c));$$('#shp button').forEach(b=>b.classList.toggle('on',b.dataset.s==D.s));$$('#fin button').forEach(b=>b.classList.toggle('on',b.dataset.f==D.f));
+  const fi=FIN.find(f=>f[0]==D.f),si=SHAPES.find(s=>s[0]==D.s);$('#cn').textContent=COL[D.c][1];$('#tmS').textContent=si[1];$('#tmF').textContent=fi[1];
+  $('#est').innerHTML=tm(850000+fi[2]);D.sn=si[1];D.fn=fi[1];ls.set('rz_design',D)};
  $('#sw').onclick=e=>{const b=e.target.closest('button');if(b){D.c=+b.dataset.c;up()}};
  $('#shp').onclick=e=>{const b=e.target.closest('button');if(b){D.s=b.dataset.s;up()}};
  $('#fin').onclick=e=>{const b=e.target.closest('button');if(b){D.f=b.dataset.f;up()}};up();
@@ -646,7 +768,7 @@ $('#lbn').onclick=()=>{gi=(gi+1)%GL.length;openLb()};$('#lbp').onclick=()=>{gi=(
 document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key=='Escape')$('#lb').classList.remove('on');if(e.key=='ArrowLeft')$('#lbn').click();if(e.key=='ArrowRight')$('#lbp').click()});
 $('#bg').onclick=()=>{$('#dr').classList.add('on');$('#sh').classList.add('on')};
 $('#sh').onclick=()=>{$('#dr').classList.remove('on');$('#sh').classList.remove('on')};
-$('#nlf').onsubmit=e=>{e.preventDefault();e.target.reset();toast('عضو خبرنامه شدید 🎀')};
+$('#nlf').onsubmit=e=>{e.preventDefault();e.target.reset();toast('عضو خبرنامه شدید')};
 window.addEventListener('hashchange',route);saveCart();route();
 </script>
 </body>

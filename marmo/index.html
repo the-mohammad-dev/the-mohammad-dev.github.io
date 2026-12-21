@@ -2,15 +2,23 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مارمو | کاتالوگ کاشی، سرامیک و سنگ</title>
+<link rel="preload" href="trade-home-files/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="trade-home-files/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<title>مرمرین | کاتالوگ کاشی، سرامیک و سنگ</title>
+<meta name="description" content="مرمرین؛ کاتالوگ آنلاین کاشی پرسلانی، اسلب بزرگ‌فرمت و سنگ با بافت مرمر، تراورتن و اونیکس. مشخصات فنی، مقایسه، استعلام قیمت و نمایندگی‌ها.">
+<meta name="theme-color" content="#1f1e1c">
+<meta property="og:title" content="مرمرین | کاشی، سرامیک و سنگ">
+<meta property="og:description" content="کاتالوگ کاشی پرسلانی و اسلب‌های بزرگ‌فرمت با بافت سنگ طبیعی.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%231f1e1c'/%3E%3Cpath d='M9 39 39 9v30z' fill='%23b08c52'/%3E%3Cpath d='M9 29c7-3 9 5 15 0s9-12 15-13' fill='none' stroke='%23f4f1ec' stroke-width='2'/%3E%3Crect x='9' y='9' width='30' height='30' fill='none' stroke='%23f4f1ec' stroke-width='1.6'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Regular.ttf);font-weight:300 400}
-@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-SemiBold.ttf);font-weight:500 600}
-@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Bold.ttf);font-weight:700}
-@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-ExtraBold.ttf);font-weight:800}
-@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Black.ttf);font-weight:900}
-:root{--bg:#f4f1ec;--paper:#fbfaf7;--ink:#1c1b19;--mu:#7a756c;--line:#dcd6cc;--brass:#a8834a;--dark:#1f1e1c;--stone:#e9e4db}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Regular.woff2) format('woff2'),url(trade-home-files/Vazirmatn-Regular.ttf) format('truetype');font-display:swap;font-weight:300 400}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-SemiBold.woff2) format('woff2'),url(trade-home-files/Vazirmatn-SemiBold.ttf) format('truetype');font-display:swap;font-weight:500 600}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Bold.woff2) format('woff2'),url(trade-home-files/Vazirmatn-Bold.ttf) format('truetype');font-display:swap;font-weight:700}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-ExtraBold.woff2) format('woff2'),url(trade-home-files/Vazirmatn-ExtraBold.ttf) format('truetype');font-display:swap;font-weight:800}
+@font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Black.woff2) format('woff2'),url(trade-home-files/Vazirmatn-Black.ttf) format('truetype');font-display:swap;font-weight:900}
+:root{--bg:#f4f1ec;--paper:#fbfaf7;--ink:#1c1b19;--mu:#65615a;--line:#dcd6cc;--brass:#a8834a;--dark:#1f1e1c;--stone:#e9e4db}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:V,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:15px;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -174,7 +182,7 @@ header.top{position:sticky;top:0;z-index:50;background:#f4f1ecee;backdrop-filter
 /* footer */
 footer{background:var(--dark);color:#bdb5a7;padding:80px 0 30px;margin-top:110px}
 .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:40px}
-footer h4{color:#fff;font-size:14px;margin-bottom:16px;font-weight:600}
+footer .fh{color:#fff;font-size:14px;margin-bottom:16px;font-weight:600}
 footer li{list-style:none;margin:8px 0;font-size:14px}
 footer a:hover{color:#fff}
 footer .logo{color:#fff}
@@ -320,7 +328,8 @@ mark{background:#a8834a33;color:inherit}
 .toast.on{transform:translate(-50%,0)}
 .toast.up{bottom:96px}
 .drawer{position:fixed;top:0;bottom:0;right:0;width:min(320px,86vw);background:var(--bg);z-index:120;transform:translateX(105%);transition:.35s;padding:26px;display:flex;flex-direction:column}
-.drawer.on{transform:none}
+.drawer{visibility:hidden;transition:transform .35s,visibility 0s linear .35s}
+.drawer.on{transform:none;visibility:visible;transition:transform .35s}
 .drawer a{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
 .shade{position:fixed;inset:0;background:#0006;z-index:110;display:none}
 .shade.on{display:block}
@@ -392,33 +401,217 @@ mark{background:#a8834a33;color:inherit}
  .logo small{white-space:nowrap;font-size:9.5px}
  .collr{grid-template-columns:1fr!important;gap:20px!important;margin-bottom:56px!important}.collr img{order:0!important;height:280px!important}
 }
+/* ===== refinements ===== */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+.skip{position:absolute;right:12px;top:-60px;background:var(--ink);color:#fff;padding:8px 14px;z-index:300}.skip:focus{top:10px}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.lgm{width:38px;height:38px;flex:none;color:var(--ink);transition:transform .5s var(--ease)}
+.logo:hover .lgm{transform:rotate(-8deg)}
+.lgt{display:flex;flex-direction:column;line-height:1.15;font-size:23px;font-weight:900;letter-spacing:.5px}
+.lgt small{font-size:9.5px;font-weight:600;letter-spacing:1.6px;color:var(--brass);margin-top:4px}
+header.top{transition:box-shadow .3s}
+header.top.sc{box-shadow:0 10px 30px -22px #0006}
+.menu{gap:28px}
+.menu a{transition:color .25s}.menu a:hover,.menu a.on{color:var(--brass)}
+.menu a:after{background:var(--brass)}
+#app.pin{animation:pin .55s var(--ease)}
+@keyframes pin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rv{transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
+.btn{transition:background .25s,border-color .25s,color .25s,transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn .arr{transition:transform .3s var(--ease)}.btn:hover .arr{transform:translateX(-4px)}
+/* catalogue cards */
+.pc{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.pc:hover{transform:translateY(-4px);box-shadow:0 28px 50px -28px #0005}
+.pc:hover .ph .sw{transform:scale(1.07)}
+.pc .ph:after{content:"";position:absolute;inset:0;border:1px solid #fff0;transition:border-color .4s,inset .4s var(--ease);pointer-events:none}
+.pc:hover .ph:after{inset:10px;border-color:#ffffffb0}
+.pc .ph img.room{transition:opacity .6s var(--ease)}
+.pc h3{transition:color .25s}.pc:hover h3{color:var(--brass)}
+.addq{transition:background .25s,color .25s,transform .25s var(--ease)}.addq:hover{transform:rotate(90deg)}
+.chips span{background:var(--bg)}
+/* collections */
+.col img{transition:transform 1.2s var(--ease)}
+.col:hover img{transform:scale(1.06)}
+.col .inf h3{transition:transform .5s var(--ease)}.col:hover .inf h3{transform:translateX(-6px)}
+.col:after{content:"";position:absolute;inset:14px;border:1px solid #fff0;transition:border-color .5s;pointer-events:none}
+.col:hover:after{border-color:#ffffff70}
+.collr img{transition:transform 1s var(--ease)}
+.collr .cim{overflow:hidden;position:relative}.collr .cim:hover img{transform:scale(1.04)}
+.collr .tiles a{transition:transform .3s var(--ease),outline-color .3s;outline:1px solid transparent;outline-offset:2px}
+.collr .tiles a:hover{transform:translateY(-3px);outline-color:var(--brass)}
+.pj{display:block}.pj .im{overflow:hidden}.pj img{transition:transform .9s var(--ease),filter .6s}.pj:hover img{transform:scale(1.04)}
+/* footer */
+footer{background:var(--dark);color:#b8b0a2;padding:0 0 28px;margin-top:110px;position:relative}
+.fcta{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:56px 0;border-bottom:1px solid #ffffff1c}
+.fcta h3{font-size:clamp(24px,2.6vw,34px);color:#fff;font-weight:300}.fcta h3 b{font-weight:800}
+.fcta p{font-size:14px;margin-top:6px}
+.nlf{display:flex;border:1px solid #ffffff33;margin:0;transition:border-color .3s;background:#ffffff08}
+.nlf:focus-within{border-color:var(--brass)}
+.nlf input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:14px 16px;color:#fff}
+.nlf input::placeholder{color:#8f887c}
+.nlf button{background:var(--brass);border:0;color:#fff;cursor:pointer;font-weight:600;padding:0 22px;transition:background .25s}
+.nlf button:hover{background:#c09a5c}
+.nlw.err .nlf{border-color:#d0675b}
+.nlm{font-size:12.5px;margin-top:8px;min-height:20px;display:flex;gap:6px;align-items:center}
+.nlw.err .nlm{color:#e88d82}
+.nlok{display:none;align-items:center;gap:14px;border:1px solid #a8834a66;background:#a8834a14;padding:16px 18px;color:#fff}
+.nlok svg{color:var(--brass);flex:none}
+.nlw.ok .nlf,.nlw.ok .nlm{display:none}.nlw.ok .nlok{display:flex;animation:pin .5s var(--ease)}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:44px;padding:60px 0 20px}
+footer .logo{color:#fff}footer .lgm{color:#fff}
+footer .fh{color:#fff;font-size:13.5px;margin-bottom:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+footer .fh:before{content:"";width:14px;height:1px;background:var(--brass)}
+footer li{list-style:none;margin:10px 0;font-size:14px}
+footer ul a{transition:color .25s,padding .3s var(--ease)}footer ul a:hover{color:#fff;padding-right:4px}
+.fci li{display:flex;gap:10px;align-items:flex-start}.fci svg{width:17px;height:17px;color:var(--brass);flex:none;margin-top:4px}
+.soc{display:flex;gap:8px;margin-top:22px}
+.soc a{width:40px;height:40px;border:1px solid #ffffff26;display:grid;place-items:center;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.soc a:hover{background:var(--brass);border-color:var(--brass);color:#fff;transform:translateY(-3px)}
+.soc svg{width:17px;height:17px}
+.big{font-size:clamp(54px,12vw,190px);font-weight:900;letter-spacing:8px;line-height:1;margin-top:30px;text-align:center;user-select:none;background:linear-gradient(180deg,#2f2d29,#1f1e1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.copy{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12.5px;border-top:1px solid #ffffff1c;padding-top:22px;margin-top:18px}
+.copy nav{display:flex;gap:18px}.copy nav a:hover{color:#fff}
+.credit{display:inline-flex;align-items:center;gap:7px;color:#9d968a}
+.credit svg.h{width:12px;height:12px;color:#c9705f}
+.credit a{display:inline-flex;align-items:center;gap:6px;font-weight:700;direction:ltr;background:linear-gradient(90deg,#d7b57a,#a8834a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.credit a i{width:18px;height:18px;display:grid;place-items:center;background:linear-gradient(135deg,#d7b57a,#8c6b37);color:#1f1e1c;font-style:normal;font-size:11px;font-weight:900;-webkit-text-fill-color:#1f1e1c}
+/* about */
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.vals div{background:var(--paper);padding:30px 26px;transition:background .3s}
+.vals div:hover{background:#fff}
+.vals svg{width:30px;height:30px;color:var(--brass);margin-bottom:18px;transition:transform .4s var(--ease)}
+.vals div:hover svg{transform:translateY(-4px)}
+.vals b{display:block;font-size:17px;margin-bottom:6px}.vals p{font-size:13.5px;color:var(--mu)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.steps div{border-top:1px solid var(--ink);padding-top:20px;counter-increment:s}
+.steps div:before{content:"0" counter(s);display:block;font-size:40px;font-weight:200;color:var(--brass);direction:ltr;text-align:right;line-height:1;margin-bottom:12px}
+.steps b{font-size:17px;display:block;margin-bottom:6px}.steps p{font-size:13.5px;color:var(--mu)}
+.quoteb{display:grid;grid-template-columns:1fr 1.3fr;align-items:stretch;background:var(--dark);color:#d9d2c5}
+.quoteb img{width:100%;height:100%;min-height:380px;object-fit:cover}
+.quoteb .q{padding:56px;display:flex;flex-direction:column;justify-content:center}
+.quoteb blockquote{font-size:clamp(20px,2.2vw,28px);font-weight:300;color:#fff;line-height:1.7}
+.quoteb cite{font-style:normal;font-size:13.5px;margin-top:20px;color:var(--brass)}
+/* contact */
+.cform .fld label{display:block;font-size:13px}
+.cform .fld label i{font-style:normal;color:var(--brass)}
+.cform .fld{position:relative}
+.cform .fld input,.cform .fld select,.cform .fld textarea{padding:13px 14px;transition:border-color .25s,box-shadow .25s}
+.cform .fld input:focus,.cform .fld select:focus,.cform .fld textarea:focus{border-color:var(--brass);box-shadow:0 0 0 3px #a8834a22}
+.cform .fld.ok input,.cform .fld.ok textarea{border-color:#5f8f6a}
+.cform .fld .em{align-items:center;gap:6px}.cform .fld.err .em{display:flex}
+.cform .hint2{font-size:12px;color:var(--mu)}
+.hp{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap;border:0!important}
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.topics label{cursor:pointer}.topics input{position:absolute;opacity:0}
+.topics span{display:inline-block;border:1px solid var(--line);padding:8px 14px;font-size:13px;background:#fff;transition:.25s}
+.topics input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.topics input:focus-visible+span{outline:2px solid var(--brass);outline-offset:2px}
+.csucc{display:none;text-align:center;padding:30px 10px}
+.csucc .ok{width:72px;height:72px;border:1px solid var(--brass);color:var(--brass);display:grid;place-items:center;margin:0 auto 18px;animation:pin .6s var(--ease)}
+.cform.sent .cbody{display:none}.cform.sent .csucc{display:block}
+.btn[disabled]{opacity:.6;pointer-events:none}
+/* tehran map */
+.tmap{display:grid;grid-template-columns:1fr 330px;border:1px solid var(--line);background:var(--paper);margin-bottom:70px}
+.tm{position:relative;background:#ebe5da;overflow:hidden}
+.tm svg.base{display:block;width:100%;height:auto}
+.tpin{position:absolute;transform:translate(50%,-50%);width:30px;height:30px;border:0;background:none;cursor:pointer;z-index:2;padding:0}
+.tpin i{position:absolute;inset:7px;transform:rotate(45deg);background:var(--c);border:2px solid #fff;box-shadow:0 4px 12px #0004;transition:transform .3s var(--ease)}
+.tpin:before{content:"";position:absolute;inset:0;border:1px solid var(--c);transform:rotate(45deg);opacity:0;transition:opacity .3s}
+.tpin:hover i,.tpin.on i{transform:rotate(45deg) scale(1.25)}
+.tpin:hover:before,.tpin.on:before{opacity:1}
+.tcard{position:absolute;z-index:5;width:250px;background:var(--paper);box-shadow:0 24px 50px -20px #0007;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .3s var(--ease)}
+.tcard.on{opacity:1;transform:none}
+.tcard img{width:100%;height:130px;object-fit:cover}
+.tcard div{padding:12px 14px}.tcard b{display:block;font-size:15px}.tcard small{font-size:12px;color:var(--mu);display:block}
+.tcard em{font-style:normal;font-size:11px;font-weight:700;color:var(--brass)}
+.tside{border-right:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:18px}
+.tside h3{font-size:20px;font-weight:700}
+.leg{display:grid;gap:8px}
+.leg button{display:flex;align-items:center;gap:10px;background:none;border:1px solid var(--line);padding:9px 12px;cursor:pointer;font-size:13.5px;transition:.25s;text-align:right}
+.leg button i{width:11px;height:11px;transform:rotate(45deg);background:var(--c);flex:none}
+.leg button em{margin-right:auto;font-style:normal;color:var(--mu);font-size:12px}
+.leg button.off{opacity:.4}.leg button:hover{border-color:var(--ink)}
+.tlist{border-top:1px solid var(--line);font-size:13px}
+.tlist div{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;cursor:pointer;transition:color .2s}
+.tlist div:hover,.tlist div.on{color:var(--brass)}
+.tlist small{color:var(--mu)}
+/* blog */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.post{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.post:hover{transform:translateY(-4px);box-shadow:0 28px 50px -30px #0005}
+.post .im{aspect-ratio:16/10;overflow:hidden}.post img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}.post:hover img{transform:scale(1.05)}
+.post .bd{padding:22px;display:flex;flex-direction:column;flex:1}
+.post small{font-size:12px;color:var(--brass);font-weight:600}
+.post h3{font-size:19px;font-weight:700;margin:6px 0 8px;line-height:1.5}
+.post p{font-size:13.5px;color:var(--mu);flex:1}
+.post .more{margin-top:16px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
+.art{max-width:760px;margin:0 auto}
+.art img{width:100%;aspect-ratio:16/8;object-fit:cover;margin:10px 0 34px}
+.art p{font-size:16px;color:#3c3934;margin-bottom:18px;line-height:2.1}
+.art h2{font-size:24px;font-weight:700;margin:34px 0 12px}
+@media(max-width:1060px){
+ .fcta{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}
+ .vals,.steps{grid-template-columns:1fr 1fr}.quoteb{grid-template-columns:1fr}
+ .tmap{grid-template-columns:1fr}.tside{border:0;border-top:1px solid var(--line)}
+ .posts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+ .lgm{width:32px;height:32px}.lgt{font-size:20px}
+ .fg{grid-template-columns:1fr;gap:30px}.copy{flex-direction:column;align-items:flex-start}
+ .vals,.steps,.posts{grid-template-columns:1fr}
+ .big{font-size:13.5vw;letter-spacing:1px}
+ .quoteb .q{padding:30px 22px}.quoteb img{min-height:260px}
+ .tcard{width:200px}.tcard img{height:100px}
+ .tpin{width:24px;height:24px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
+ .rv{opacity:1;transform:none}
+ .tick .row{animation:none}
+}
+
+ /* mobile header fit */
+@media(max-width:720px){
+ .nav{gap:8px}.logo{gap:8px}.lgm{width:32px;height:32px}.lgt{font-size:19px}.logo small,.lgt small{display:none}
+ .tools{gap:0}.ico{width:38px;height:38px}
+}
+@media(max-width:379px){.tools a[href="#/compare"],.tools a[href="#/quote"]{display:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8a56b"/><stop offset="1" stop-color="#8c6b37"/></linearGradient></defs><symbol id="lgsym" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 41 41 7v34z" fill="url(#lgB)"/><path d="M7 30c7-3 9 5 16 0s10-13 18-14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M15 41c3-5 8-6 11-11" fill="none" stroke="currentColor" stroke-width=".7" opacity=".55"/><rect x="7" y="7" width="34" height="34" fill="none" stroke="currentColor" stroke-width=".7" opacity=".45"/></symbol></svg>
+<a class="skip" href="#app">پرش به محتوا</a>
 <div class="bar"><div class="wrap"><span>کارخانه و نمایشگاه مرکزی: یزد، شهرک صنعتی · دفتر فروش تهران: ۰۲۱-۸۸۷۷۶۶۵۵</span><span><a href="#/dealers">نمایندگی‌ها</a> · <a href="#/catalogue-pdf">دانلود کاتالوگ</a></span></div></div>
 <header class="top"><div class="wrap nav">
- <a href="#/" class="logo"><i><span></span><span></span><span></span><span></span></i><span>مارمو<small>کاشی، سرامیک و سنگ</small></span></a>
- <nav class="menu"><a href="#/catalog">کاتالوگ محصولات</a><a href="#/collections">کالکشن‌ها</a><a href="#/projects">پروژه‌ها</a><a href="#/dealers">نمایندگی‌ها</a><a href="#/about">درباره ما</a><a href="#/contact">تماس</a></nav>
+ <a href="#/" class="logo" aria-label="مرمرین، صفحه اصلی"><svg class="lgm" viewBox="0 0 48 48" aria-hidden="true"><use href="#lgsym"/></svg><span class="lgt">مرمرین<small>MARMARIN · کاشی و سنگ</small></span></a>
+ <nav class="menu" aria-label="منوی اصلی"><a href="#/">خانه</a><a href="#/catalog">کاتالوگ</a><a href="#/collections">کالکشن‌ها</a><a href="#/projects">پروژه‌ها</a><a href="#/about">درباره ما</a><a href="#/contact">تماس با ما</a><a href="#/blog">مقالات</a></nav>
  <div class="tools">
   <a class="ico" href="#/search" aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
   <a class="ico" href="#/compare" aria-label="مقایسه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h12M4 7l3-3M4 7l3 3M20 17H8m12 0-3-3m3 3-3 3"/></svg><span class="cnt" id="ccmp"></span></a>
   <a class="ico" href="#/quote" aria-label="لیست استعلام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="cnt" id="cq"></span></a>
-  <button class="ico burger" id="bg" aria-label="منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
+  <button class="ico burger" id="bg" aria-label="منو" aria-expanded="false" aria-controls="dr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
  </div>
 </div></header>
 <div class="shade" id="sh"></div>
-<aside class="drawer" id="dr"><a href="#/">خانه</a><a href="#/catalog">کاتالوگ محصولات</a><a href="#/collections">کالکشن‌ها</a><a href="#/projects">پروژه‌ها</a><a href="#/dealers">نمایندگی‌ها</a><a href="#/quote">لیست استعلام</a><a href="#/compare">مقایسه</a><a href="#/about">درباره ما</a><a href="#/contact">تماس</a></aside>
+<aside class="drawer" id="dr" aria-label="منوی موبایل"><a href="#/" class="logo" style="border:0;margin-bottom:10px"><svg class="lgm" viewBox="0 0 48 48" aria-hidden="true"><use href="#lgsym"/></svg><span class="lgt">مرمرین<small>MARMARIN · کاشی و سنگ</small></span></a><a href="#/">خانه</a><a href="#/catalog">کاتالوگ</a><a href="#/collections">کالکشن‌ها</a><a href="#/projects">پروژه‌ها</a><a href="#/about">درباره ما</a><a href="#/contact">تماس با ما</a><a href="#/blog">مقالات</a><a href="#/dealers">نمایندگی‌ها</a><a href="#/quote">لیست استعلام</a><a href="#/compare">مقایسه</a></aside>
 <main id="app"></main>
 <footer><div class="wrap">
- <div class="fg">
-  <div><a href="#/" class="logo"><i><span></span><span></span><span></span><span></span></i><span>مارمو</span></a><p style="margin-top:16px;font-size:14px;max-width:320px">تولیدکننده کاشی و سرامیک پرسلانی با بافت سنگ طبیعی، از ۱۳۷۴. صادرات به ۱۴ کشور.</p></div>
-  <div><h4>محصولات</h4><ul><li><a href="#/catalog?app=کف">کاشی کف</a></li><li><a href="#/catalog?app=دیوار">کاشی دیوار</a></li><li><a href="#/catalog?col=اسلب">اسلب‌های بزرگ</a></li><li><a href="#/catalogue-pdf">کاتالوگ PDF</a></li></ul></div>
-  <div><h4>شرکت</h4><ul><li><a href="#/about">درباره ما</a></li><li><a href="#/projects">پروژه‌ها</a></li><li><a href="#/dealers">نمایندگی‌ها</a></li><li><a href="#/contact">تماس</a></li></ul></div>
-  <div><h4>خبرنامه معماران</h4><p style="font-size:13.5px">معرفی کالکشن‌های جدید و نمونه‌های رایگان برای معماران.</p><form class="nlf" id="nlf"><input type="email" placeholder="ایمیل شما" required><button>عضویت ←</button></form></div>
+ <div class="fcta">
+  <div><span class="num">NEWSLETTER</span><h3>خبرنامه <b>معماران و طراحان</b></h3><p>معرفی کالکشن‌های تازه، دعوت به رونمایی‌ها و ارسال نمونه رایگان؛ ماهی یک ایمیل، بدون تبلیغ مزاحم.</p></div>
+  <div class="nlw" id="nlw"><form class="nlf" id="nlf" novalidate><label for="nle" class="hp">ایمیل</label><input id="nle" type="email" placeholder="ایمیل کاری شما" autocomplete="email" dir="ltr" style="text-align:right"><input class="hp" tabindex="-1" autocomplete="off" name="company" aria-hidden="true"><button type="submit">عضویت</button></form><div class="nlm" id="nlm" aria-live="polite"></div><div class="nlok" role="status"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><b style="display:block">عضویت شما ثبت شد</b><small style="color:#b8b0a2">ایمیل تأیید را در صندوق ورودی خود ببینید.</small></div></div></div>
  </div>
- <div class="big">MARMO</div>
- <div class="copy"><span>© ۱۴۰۵ مارمو — نمونه طراحی کاتالوگ</span><span>عکس‌ها: Pexels (لایسنس آزاد)</span></div>
+ <div class="fg">
+  <div><a href="#/" class="logo"><svg class="lgm" viewBox="0 0 48 48" aria-hidden="true"><use href="#lgsym"/></svg><span class="lgt">مرمرین<small>MARMARIN · کاشی و سنگ</small></span></a><p style="margin-top:18px;font-size:14px;max-width:330px">تولیدکننده کاشی پرسلانی و اسلب‌های بزرگ‌فرمت با بافت سنگ طبیعی، از ۱۳۷۴ در یزد. صادرات به ۱۴ کشور و بیش از ۸۵۰ پروژه شاخص.</p>
+   <div class="soc"><a href="#/contact" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a><a href="#/contact" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg></a><a href="#/contact" aria-label="واتس‌اپ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1 0-2.5-1.5-2.5-2.5l1-1-1-2z"/></svg></a><a href="#/contact" aria-label="لینکدین"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a></div></div>
+  <div><p class="fh">محصولات</p><ul><li><a href="#/catalog?app=کف">کاشی کف</a></li><li><a href="#/catalog?app=دیوار">کاشی دیوار</a></li><li><a href="#/collections">کالکشن‌ها</a></li><li><a href="#/compare">مقایسه محصولات</a></li><li><a href="#/catalogue-pdf">کاتالوگ PDF</a></li></ul></div>
+  <div><p class="fh">شرکت</p><ul><li><a href="#/about">درباره ما</a></li><li><a href="#/projects">پروژه‌ها</a></li><li><a href="#/dealers">نمایندگی‌ها</a></li><li><a href="#/blog">مقالات</a></li><li><a href="#/contact">تماس با ما</a></li></ul></div>
+  <div><p class="fh">ارتباط با ما</p><ul class="fci"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>تهران، ولیعصر، بالاتر از پارک ساعی، پلاک ۲۲۰۰</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">۰۲۱-۸۸۷۷۶۶۵۵</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg><span dir="ltr">info@marmarin.example</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>شنبه تا پنجشنبه، ۹ تا ۱۸</li></ul></div>
+ </div>
+ <div class="big" aria-hidden="true">MARMARIN</div>
+ <div class="copy"><span>© ۱۴۰۵ مرمرین. تمامی حقوق محفوظ است.</span><span class="credit">طراحی و توسعه با <svg class="h" viewBox="0 0 24 24" fill="currentColor" aria-label="عشق"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg> توسط <a href="https://the-mohammad-dev.github.io/" target="_blank" rel="noopener"><i>M</i>mohammad.dev</a></span></div>
 </div></footer>
+
 <div class="cmpbar" id="cmb"><div class="wrap"><b style="font-weight:600">مقایسه محصولات</b><div class="sl" id="cms"></div><button class="btn ghost sm" style="color:#fff;border-color:#fff6" id="cmc">پاک کردن</button><a class="btn sm" style="background:var(--brass);border-color:var(--brass)" href="#/compare">مقایسه کن</a></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -426,6 +619,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const en=s=>String(s).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
 const T='tile-files/',img=f=>T+f+'.jpg';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const dec=s=>{try{return decodeURIComponent(s)}catch(e){return ''}};
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const ARR='<svg class="arr" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M17 5H1m4-4L1 5l4 4"/></svg>';
 const PLUS='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>';
@@ -450,8 +644,8 @@ const PR=[
  {id:'ma-501',c:'atelier',n:'زلیج رنگی',code:'MA-501',sw:'7533891',room:'8134772',fin:'براق',size:['۱۰×۱۰'],app:['دیوار'],col:'چندرنگ',tag:'دست‌ساز',pei:'—',w:'۸٪',slip:'—',th:'۱۰ میلی‌متر',box:0.5,pr:'۳٬۶۰۰٬۰۰۰'},
  {id:'ma-502',c:'atelier',n:'متروی خاکستری',code:'MA-502',sw:'29412579',room:'29412579',fin:'براق',size:['۷.۵×۱۵'],app:['دیوار'],col:'خاکستری',pei:'—',w:'۱۰٪',slip:'—',th:'۸ میلی‌متر',box:1,pr:'۹۸۰٬۰۰۰'}];
 const PJ=[{n:'هتل آسمان',c:'شیراز',y:'۱۴۰۴',img:'20418771',p:['mo-202','ms-301'],t:'هتل'},{n:'برج‌های آیلار',c:'تهران',y:'۱۴۰۳',img:'8092431',p:['ms-302'],t:'مسکونی'},{n:'ویلا لواسان',c:'لواسان',y:'۱۴۰۴',img:'8910757',p:['mc-101'],t:'ویلا'},{n:'کلینیک دنتا',c:'تهران',y:'۱۴۰۲',img:'6980656',p:['mc-103','mu-402'],t:'تجاری'},{n:'رستوران ساج',c:'اصفهان',y:'۱۴۰۳',img:'8134772',p:['ms-303'],t:'تجاری'},{n:'آپارتمان نارون',c:'کرج',y:'۱۴۰۴',img:'6636254',p:['mc-101','mc-102'],t:'مسکونی'}];
-const DL=[{n:'نمایشگاه مرکزی یزد',c:'یزد',a:'شهرک صنعتی، بلوار کاشی',t:'۰۳۵-۳۷۲۷۰۰۰۰',x:58,y:60},{n:'مارمو ولیعصر',c:'تهران',a:'خیابان ولیعصر، بالاتر از پارک ساعی',t:'۰۲۱-۸۸۷۷۶۶۵۵',x:52,y:34},{n:'مارمو سعادت‌آباد',c:'تهران',a:'میدان کاج، پلاک ۱۸',t:'۰۲۱-۲۲۳۴۵۶۷۸',x:50,y:31},{n:'نمایندگی اصفهان',c:'اصفهان',a:'خیابان چهارباغ بالا',t:'۰۳۱-۳۶۲۰۰۰۰۰',x:50,y:52},{n:'نمایندگی شیراز',c:'شیراز',a:'بلوار چمران',t:'۰۷۱-۳۶۲۸۰۰۰۰',x:50,y:72},{n:'نمایندگی مشهد',c:'مشهد',a:'بلوار سجاد',t:'۰۵۱-۳۷۶۰۰۰۰۰',x:82,y:30},{n:'نمایندگی تبریز',c:'تبریز',a:'خیابان آزادی',t:'۰۴۱-۳۳۳۰۰۰۰۰',x:22,y:18},{n:'نمایندگی رشت',c:'رشت',a:'گلسار، بلوار سمیه',t:'۰۱۳-۳۲۱۰۰۰۰۰',x:40,y:20}];
-let quote=ls.get('mm_quote',[]),cmp=ls.get('mm_cmp',[]);
+const DL=[{n:'نمایشگاه مرکزی یزد',c:'یزد',a:'شهرک صنعتی، بلوار کاشی',t:'۰۳۵-۳۷۲۷۰۰۰۰',x:58,y:60},{n:'مرمرین ولیعصر',c:'تهران',a:'خیابان ولیعصر، بالاتر از پارک ساعی',t:'۰۲۱-۸۸۷۷۶۶۵۵',x:52,y:34},{n:'مرمرین سعادت‌آباد',c:'تهران',a:'میدان کاج، پلاک ۱۸',t:'۰۲۱-۲۲۳۴۵۶۷۸',x:50,y:31},{n:'نمایندگی اصفهان',c:'اصفهان',a:'خیابان چهارباغ بالا',t:'۰۳۱-۳۶۲۰۰۰۰۰',x:50,y:52},{n:'نمایندگی شیراز',c:'شیراز',a:'بلوار چمران',t:'۰۷۱-۳۶۲۸۰۰۰۰',x:50,y:72},{n:'نمایندگی مشهد',c:'مشهد',a:'بلوار سجاد',t:'۰۵۱-۳۷۶۰۰۰۰۰',x:82,y:30},{n:'نمایندگی تبریز',c:'تبریز',a:'خیابان آزادی',t:'۰۴۱-۳۳۳۰۰۰۰۰',x:22,y:18},{n:'نمایندگی رشت',c:'رشت',a:'گلسار، بلوار سمیه',t:'۰۱۳-۳۲۱۰۰۰۰۰',x:40,y:20}];
+let quote=[].concat(ls.get('mm_quote',[])).filter(q=>q&&PR.some(x=>x.id==q.id)),cmp=[].concat(ls.get('mm_cmp',[])).filter(c=>PR.some(x=>x.id==c));
 const p=id=>PR.find(x=>x.id==id),cl=id=>COLS.find(c=>c.id==id);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.toggle('up',$('#cmb').classList.contains('on'));t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2300)};
 function sync(){ls.set('mm_quote',quote);ls.set('mm_cmp',cmp);$('#cq').textContent=quote.length?fa(quote.length):'';$('#ccmp').textContent=cmp.length?fa(cmp.length):'';
@@ -461,7 +655,7 @@ function sync(){ls.set('mm_quote',quote);ls.set('mm_cmp',cmp);$('#cq').textConte
  $$('[data-cmp]').forEach(i=>i.checked=cmp.includes(i.dataset.cmp))}
 function toggleQ(id){const i=quote.findIndex(q=>q.id==id);if(i>-1){quote.splice(i,1);toast('از لیست استعلام حذف شد')}else{quote.push({id,m:'',size:p(id).size[0]});toast('به لیست استعلام اضافه شد')}sync()}
 function toggleC(id,on){if(on&&!cmp.includes(id)){if(cmp.length>=3){toast('حداکثر ۳ محصول قابل مقایسه است');sync();return}cmp.push(id)}if(!on)cmp=cmp.filter(x=>x!=id);sync()}
-const card=x=>`<article class="pc">${x.tag?`<span class="tg">${x.tag}</span>`:''}<a class="ph" href="#/product/${x.id}"><span class="sw" style="background-image:url(${img(x.sw)})"></span><img class="room" src="${img(x.room)}" alt="" loading="lazy"></a><div class="bd"><span class="code">${x.code}</span><a href="#/product/${x.id}"><h3>${x.n}</h3></a><div class="meta">کالکشن ${cl(x.c).n} · ${x.fin}</div><div class="chips" style="margin-top:8px">${x.size.map(s=>`<span>${s}</span>`).join('')}</div><div class="ft"><label class="cmp"><input type="checkbox" data-cmp="${x.id}">مقایسه</label><button class="addq" data-q="${x.id}" aria-label="افزودن به استعلام">${PLUS}</button></div></div></article>`;
+const card=x=>`<article class="pc">${x.tag?`<span class="tg">${x.tag}</span>`:''}<a class="ph" href="#/product/${x.id}" aria-label="${esc(x.n)}"><span class="sw" style="background-image:url(${img(x.sw)})"></span><img class="room" src="${img(x.room)}" alt="" loading="lazy"></a><div class="bd"><span class="code">${x.code}</span><a href="#/product/${x.id}"><h3>${x.n}</h3></a><div class="meta">کالکشن ${cl(x.c).n} · ${x.fin}</div><div class="chips" style="margin-top:8px">${x.size.map(s=>`<span>${s}</span>`).join('')}</div><div class="ft"><label class="cmp"><input type="checkbox" data-cmp="${x.id}">مقایسه</label><button class="addq" data-q="${x.id}" aria-label="افزودن به استعلام">${PLUS}</button></div></div></article>`;
 const empty=(h,t,a,l)=>`<div class="empty"><div class="tl"><span></span><span></span><span></span><span></span></div><h3>${h}</h3><p>${t}</p><a class="btn" href="${a}">${l} ${ARR}</a></div>`;
 const head=(t,s,c,extra='')=>`<section class="ph1"><div class="wrap"><div><div class="crumb"><a href="#/">خانه</a> / ${c||t}</div><h1>${t}</h1></div><div>${s?`<p>${s}</p>`:''}${extra}</div></div></section>`;
 
@@ -470,7 +664,7 @@ const R={};
 const HS=[{s:'8910757',pts:[{x:12,y:40,id:'mc-101',l:'دیوار'},{x:42,y:66,id:'mu-401',l:'صفحه روشویی'}]},{s:'6980656',pts:[{x:35,y:28,id:'mc-103',l:'دیوار حمام'},{x:70,y:88,id:'mu-402',l:'کف'}]},{s:'8134772',pts:[{x:60,y:85,id:'ms-303',l:'کف آشپزخانه'},{x:30,y:42,id:'mu-401',l:'بک‌اسپلش'}]}];
 R['']=()=>`
 <section class="hero"><div class="wrap">
- <div class="tx"><div><span class="lbl">کالکشن ۱۴۰۵ · پرسلان با بافت سنگ طبیعی</span><h1>سنگ طبیعی،<b>دقت پرسلان</b></h1><p>بیش از ۱۲۰ طرح کاشی و اسلب بزرگ‌فرمت با رگه‌های واقعی مرمر، تراورتن و اونیکس؛ برای پروژه‌هایی که جزئیات در آن‌ها مهم است.</p><div class="cta"><a class="btn" href="#/catalog">مشاهده کاتالوگ ${ARR}</a><a class="btn ghost" href="#/catalogue-pdf">کاتالوگ PDF</a></div></div>
+ <div class="tx"><div><span class="lbl">کالکشن ۱۴۰۵ · پرسلان با بافت سنگ طبیعی</span><h1>سنگ طبیعی،<b>دقت پرسلان</b></h1><p>طرح‌های منتخب کاشی و اسلب بزرگ‌فرمت با رگه‌های واقعی مرمر، تراورتن و اونیکس؛ برای پروژه‌هایی که جزئیات در آن‌ها مهم است.</p><div class="cta"><a class="btn" href="#/catalog">مشاهده کاتالوگ ${ARR}</a><a class="btn ghost" href="#/catalogue-pdf">کاتالوگ PDF</a></div></div>
  <div class="specs"><div><b>۱۲۰×۲۴۰</b>بزرگ‌ترین فرمت</div><div><b>R11</b>ضدلغزش کف</div><div><b>۰.۰۵٪</b>جذب آب</div></div></div>
  <div class="im" id="him">${['8910757','8092431','8134772'].map((s,i)=>`<img src="${img(s)}" class="${i?'':'on'}" alt="">`).join('')}<div class="hdots">${[0,1,2].map(i=>`<button class="${i?'':'on'}" data-h="${i}" aria-label="اسلاید ${i+1}"></button>`).join('')}</div><a class="hcap" id="hcap" href="#/product/mc-101"></a></div>
 </div></section>
@@ -495,7 +689,7 @@ R['']=()=>`
  <div class="shead rv"><div><span class="num">05 — PROJECTS</span><h2>پروژه‌های <b>منتخب</b></h2></div><a class="btn ghost" href="#/projects">همه پروژه‌ها ${ARR}</a></div>
  <div class="projs">${PJ.slice(0,3).map(pjCard).join('')}</div>
 </div></section>
-<section class="wrap rv"><div class="catband"><div class="bk"><div class="book3d"><div class="cv"><small>COLLECTION 2026</small><b>MARMO</b><small>PORCELAIN · STONE · SLAB</small></div></div></div><div class="tx"><span class="num">06 — CATALOGUE</span><h2>کاتالوگ کامل <b>۱۴۰۵</b></h2><p style="color:var(--mu)">همه طرح‌ها با مشخصات فنی، فرمت‌ها و تصاویر اجرا؛ آماده چاپ و ارسال برای کارفرما.</p><ul><li>صفحات <span>۱۴۸</span></li><li>طرح‌ها <span>۱۲۰+</span></li><li>زبان <span>فارسی / انگلیسی</span></li></ul><a class="btn" href="#/catalogue-pdf">مشاهده و دانلود ${ARR}</a></div></div></section>`;
+<section class="wrap rv"><div class="catband"><div class="bk"><div class="book3d"><div class="cv"><small>COLLECTION 2026</small><b>MARMARIN</b><small>PORCELAIN · STONE · SLAB</small></div></div></div><div class="tx"><span class="num">06 — CATALOGUE</span><h2>کاتالوگ کامل <b>۱۴۰۵</b></h2><p style="color:var(--mu)">همه طرح‌ها با مشخصات فنی، فرمت‌ها و تصاویر اجرا؛ آماده چاپ و ارسال برای کارفرما.</p><ul><li>صفحات <span>۱۴۸</span></li><li>طرح‌ها <span>۱۲۰+</span></li><li>زبان <span>فارسی / انگلیسی</span></li></ul><a class="btn" href="#/catalogue-pdf">مشاهده و دانلود ${ARR}</a></div></div></section>`;
 const pjCard=j=>`<a class="pj rv" href="#/projects"><img src="${img(j.img)}" alt="${j.n}" loading="lazy"><div class="mt"><div><h3>${j.n}</h3><small>${j.c} · ${j.t}</small></div><small>${j.y}</small></div></a>`;
 
 R['catalog']=q=>{return head('کاتالوگ محصولات','همه طرح‌ها با مشخصات فنی. روی هر کارت بروید تا نمونه اجرا را ببینید.','کاتالوگ')+`<section class="wrap"><div class="cat">
@@ -508,7 +702,7 @@ R['catalog']=q=>{return head('کاتالوگ محصولات','همه طرح‌ه
 <button class="btn" id="flc" style="width:100%;justify-content:center;margin-top:20px;display:none">نمایش نتایج</button></aside>
 <div><div class="toolbar"><button class="btn ghost sm fbtn" id="fop">فیلترها</button><span id="cnt"></span><div style="display:flex;gap:10px;align-items:center"><select id="sort"><option value="">ترتیب: پیش‌فرض</option><option value="code">کد محصول</option><option value="new">جدیدترین</option><option value="big">بزرگ‌ترین فرمت</option></select><div class="vt"><button class="on" data-v="grid" aria-label="شبکه"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="6" height="6"/><rect x="8" width="6" height="6"/><rect y="8" width="6" height="6"/><rect x="8" y="8" width="6" height="6"/></svg></button><button data-v="list" aria-label="لیست"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="14" height="3"/><rect y="5.5" width="14" height="3"/><rect y="11" width="14" height="3"/></svg></button></div></div></div><div class="actf" id="actf"></div><div class="grid" id="pg"></div></div></div></section>`};
 function catBind(qs){
- const f=$('#fl'),sp=new URLSearchParams(qs);sp.get('col')&&$$(`[name=col][value="${sp.get('col')}"]`,f).forEach(i=>i.checked=true);sp.get('app')&&$$(`[name=app][value="${sp.get('app')}"]`,f).forEach(i=>i.checked=true);
+ const f=$('#fl'),sp=new URLSearchParams(qs);sp.get('col')&&$$(`[name=col][value="${CSS.escape(sp.get('col'))}"]`,f).forEach(i=>i.checked=true);sp.get('app')&&$$(`[name=app][value="${CSS.escape(sp.get('app'))}"]`,f).forEach(i=>i.checked=true);
  const run=()=>{const g=n=>$$(`[name=${n}]:checked`,f).map(i=>i.value);const C=g('col'),A=g('app'),F=g('fin'),K=g('clr'),S=g('size');
   let r=PR.filter(x=>(!C.length||C.includes(x.c))&&(!A.length||A.some(a=>x.app.includes(a)))&&(!F.length||F.includes(x.fin))&&(!K.length||K.includes(x.col))&&(!S.length||S.some(s=>x.size.includes(s))));
   const so=$('#sort').value;if(so=='code')r=[...r].sort((a,b)=>a.code.localeCompare(b.code));if(so=='new')r=[...r].sort((a,b)=>(b.tag=='جدید')-(a.tag=='جدید'));if(so=='big')r=[...r].sort((a,b)=>b.size.includes('۱۲۰×۲۴۰')-a.size.includes('۱۲۰×۲۴۰'));
@@ -548,7 +742,6 @@ R['collections']=()=>head('کالکشن‌ها','پنج خانواده طرح؛ 
 <img src="${img(c.img)}" alt="${c.n}" style="width:100%;height:440px;object-fit:cover;${i%2?'order:2':''}" loading="lazy"><div><span class="num">0${i+1} — ${c.id.toUpperCase()}</span><h2 style="font-size:clamp(28px,3.4vw,44px);margin:10px 0">کالکشن <b>${c.n}</b></h2><p style="color:var(--mu)">${c.d}. در فرمت‌های ${[...new Set(PR.filter(x=>x.c==c.id).flatMap(x=>x.size))].join('، ')} سانتی‌متر.</p>
 <div style="display:flex;gap:8px;margin:22px 0">${PR.filter(x=>x.c==c.id).map(x=>`<a href="#/product/${x.id}" title="${x.n}" style="width:64px;height:64px;background:url(${img(x.sw)}) center/cover;border:1px solid var(--line)"></a>`).join('')}</div><a class="btn ghost" href="#/catalog?col=${c.id}">${fa(PR.filter(x=>x.c==c.id).length)} طرح این کالکشن ${ARR}</a></div></div>`).join('')}</section>`;
 
-R['projects']=()=>head('پروژه‌ها','منتخبی از پروژه‌های مسکونی، هتل و تجاری که با مارمو اجرا شده‌اند.')+`<section class="wrap"><div class="ltabs" id="pf" style="margin-bottom:30px">${['همه','مسکونی','ویلا','هتل','تجاری'].map((t,i)=>`<button class="${i?'':'on'}" data-t="${t}">${t}</button>`).join('')}</div><div class="projs" id="pjs"></div></section>`;
 const pjRender=t=>{$('#pjs').innerHTML=PJ.filter(j=>t=='همه'||j.t==t).map(j=>`<div class="pj"><img src="${img(j.img)}" alt="${j.n}" loading="lazy"><div class="mt"><div><h3>${j.n}</h3><small>${j.c} · ${j.t} · ${j.y}</small></div></div><p style="font-size:13px;color:var(--mu);margin-top:6px">محصولات: ${j.p.map(i=>`<a href="#/product/${i}" style="color:var(--ink);border-bottom:1px solid var(--brass)">${p(i).n}</a>`).join('، ')}</p></div>`).join('')||empty('پروژه‌ای در این دسته نیست','دسته دیگری را انتخاب کنید.','#/projects','همه پروژه‌ها')};
 
 R['compare']=()=>{if(!cmp.length)return head('مقایسه محصولات')+`<section class="wrap">${empty('هنوز محصولی برای مقایسه انتخاب نشده','در کاتالوگ تیک «مقایسه» را روی ۲ یا ۳ محصول بزنید.','#/catalog','رفتن به کاتالوگ')}</section>`;
@@ -556,9 +749,9 @@ R['compare']=()=>{if(!cmp.length)return head('مقایسه محصولات')+`<se
  return head('مقایسه محصولات','ردیف‌هایی که بین محصولات فرق دارند هایلایت شده‌اند.','مقایسه',`<button class="btn ghost sm" id="cmpclr" style="margin-top:10px">پاک کردن همه</button>`)+`<section class="wrap"><div class="tscroll"><table class="ctable"><tr><th></th>${xs.map(x=>`<td><div class="sw" style="background-image:url(${img(x.sw)})"></div><span class="num">${x.code}</span><b style="display:block;font-size:17px">${x.n}</b><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" data-q="${x.id}" data-lbl></button><button class="btn ghost sm" data-rmc="${x.id}">حذف</button></div></td>`).join('')}</tr>${rows.map(r=>{const v=xs.map(r[1]);const d=new Set(v).size>1;return `<tr class="${d&&xs.length>1?'diff':''}"><th>${r[0]}</th>${v.map(y=>`<td>${y}</td>`).join('')}</tr>`}).join('')}</table></div></section>`};
 
 R['quote']=()=>{if(!quote.length)return head('لیست استعلام قیمت')+`<section class="wrap">${empty('لیست استعلام خالی است','محصولات را با دکمه + در کاتالوگ اضافه کنید؛ قیمت نهایی و موجودی را برایتان می‌فرستیم.','#/catalog','رفتن به کاتالوگ')}</section>`;
- return head('لیست استعلام قیمت','متراژ تقریبی هر طرح را وارد کنید؛ کارشناس فروش ظرف ۲۴ ساعت قیمت پروژه‌ای و موجودی را اعلام می‌کند.','استعلام')+`<section class="wrap"><div class="two"><div class="box"><h3 style="font-size:18px;font-weight:700;margin-bottom:6px">${fa(quote.length)} طرح انتخاب شده</h3>${quote.map(q=>{const x=p(q.id);return `<div class="qrow"><a href="#/product/${x.id}" class="sw" style="background-image:url(${img(x.sw)})"></a><div><span class="num">${x.code}</span><h4>${x.n}</h4><select data-qs="${x.id}" style="border:1px solid var(--line);padding:4px 8px;margin-top:4px;background:#fff;font-size:13px">${x.size.map(s=>`<option ${q.size==s?'selected':''}>${s}</option>`).join('')}</select></div><label class="qq" style="font-size:12px;color:var(--mu)">متراژ (م²)<input data-qm="${x.id}" value="${q.m}" inputmode="decimal" placeholder="مثلاً ۸۰"></label><button class="x" data-rq="${x.id}" aria-label="حذف">×</button></div>`}).join('')}</div>
+ return head('لیست استعلام قیمت','متراژ تقریبی هر طرح را وارد کنید؛ کارشناس فروش ظرف ۲۴ ساعت قیمت پروژه‌ای و موجودی را اعلام می‌کند.','استعلام')+`<section class="wrap"><div class="two"><div class="box"><h3 style="font-size:18px;font-weight:700;margin-bottom:6px">${fa(quote.length)} طرح انتخاب شده</h3>${quote.map(q=>{const x=p(q.id);return `<div class="qrow"><a href="#/product/${x.id}" class="sw" style="background-image:url(${img(x.sw)})"></a><div><span class="num">${x.code}</span><h4>${x.n}</h4><select data-qs="${x.id}" style="border:1px solid var(--line);padding:4px 8px;margin-top:4px;background:#fff;font-size:13px">${x.size.map(s=>`<option ${q.size==s?'selected':''}>${s}</option>`).join('')}</select></div><label class="qq" style="font-size:12px;color:var(--mu)">متراژ (م²)<input data-qm="${x.id}" value="${esc(q.m)}" inputmode="decimal" placeholder="مثلاً ۸۰"></label><button class="x" data-rq="${x.id}" aria-label="حذف">×</button></div>`}).join('')}</div>
 <form class="box side" id="qf" novalidate><h3 style="font-size:18px;font-weight:700;margin-bottom:16px">اطلاعات تماس</h3><div class="fld"><label>نام و نام خانوادگی</label><input name="name"><span class="em">نام را وارد کنید</span></div><div class="fld"><label>موبایل</label><input name="tel" inputmode="numeric" placeholder="09123456789"><span class="em">شماره ۱۱ رقمی معتبر</span></div><div class="fld"><label>شهر</label><select name="city"><option value="">انتخاب کنید</option>${[...new Set(DL.map(d=>d.c))].map(c=>`<option>${c}</option>`).join('')}</select><span class="em">شهر را انتخاب کنید</span></div><div class="fld"><label>نوع خریدار</label><select name="type"><option>مصرف‌کننده</option><option>معمار / طراح</option><option>پیمانکار / سازنده</option><option>فروشگاه</option></select></div><div class="fld"><label>توضیحات</label><textarea name="note" rows="3" placeholder="مثلاً زمان تحویل یا نیاز به نمونه"></textarea></div><button class="btn" style="width:100%;justify-content:center">ارسال درخواست استعلام</button></form></div></section>`};
-R['sent']=(q,code)=>`<section class="wrap"><div class="done"><div class="ok">${CHECK}</div><span class="num">REQUEST ${code||''}</span><h1 style="font-size:clamp(30px,4vw,46px);margin:10px 0">درخواست شما ثبت شد</h1><p style="color:var(--mu)">کارشناس فروش نزدیک‌ترین نمایندگی تا ۲۴ ساعت آینده با شما تماس می‌گیرد. خلاصه درخواست پیامک شد.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap"><a class="btn" href="#/catalog">ادامه مرور کاتالوگ</a><a class="btn ghost" href="#/dealers">نمایندگی‌ها</a></div></div></section>`;
+R['sent']=(q,code)=>`<section class="wrap"><div class="done"><div class="ok">${CHECK}</div><span class="num">REQUEST ${/^Q-\d{5}$/.test(code||'')?esc(code):''}</span><h1 style="font-size:clamp(30px,4vw,46px);margin:10px 0">درخواست شما ثبت شد</h1><p style="color:var(--mu)">کارشناس فروش نزدیک‌ترین نمایندگی تا ۲۴ ساعت آینده با شما تماس می‌گیرد. خلاصه درخواست پیامک شد.</p><div style="display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap"><a class="btn" href="#/catalog">ادامه مرور کاتالوگ</a><a class="btn ghost" href="#/dealers">نمایندگی‌ها</a></div></div></section>`;
 
 R['dealers']=()=>head('نمایندگی‌ها و نمایشگاه‌ها','نزدیک‌ترین نمایشگاه را پیدا کنید و نمونه‌ها را از نزدیک ببینید.','نمایندگی‌ها')+`<section class="wrap"><div class="dl"><div class="dlist"><div class="s"><select id="dc"><option value="">همه شهرها</option>${[...new Set(DL.map(d=>d.c))].map(c=>`<option>${c}</option>`).join('')}</select></div><div id="dls"></div></div><div class="dmap" id="dmap"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 12 L38 14 L46 22 L60 20 L78 18 L90 26 L88 44 L80 58 L78 74 L66 86 L50 88 L34 80 L24 64 L14 46 L10 28 Z" fill="#e2dbcf" stroke="#cfc6b6" stroke-width=".4"/><path d="M38 14 Q48 24 60 20" fill="none" stroke="#c9d5d8" stroke-width="1.2"/><path d="M34 80 Q50 92 66 86" fill="none" stroke="#c9d5d8" stroke-width="1.2"/></svg><div id="pins"></div></div></div></section>`;
 function dlBind(){let cur=0;const r=()=>{const c=$('#dc').value,list=DL.map((d,i)=>[d,i]).filter(([d])=>!c||d.c==c);if(!list.some(([,i])=>i==cur))cur=list[0][1];
@@ -566,32 +759,92 @@ function dlBind(){let cur=0;const r=()=>{const c=$('#dc').value,list=DL.map((d,i
  $('#pins').innerHTML=list.map(([d,i])=>`<div class="mp ${i==cur?'on':''}" data-i="${i}" style="right:${100-d.x}%;top:${d.y}%"><span>${d.n}</span><i></i></div>`).join('')};
  $('#dc').onchange=r;$('.dl').onclick=e=>{const t=e.target.closest('[data-i]');if(t){cur=+t.dataset.i;r()}};r()}
 
-R['catalogue-pdf']=()=>head('کاتالوگ ۱۴۰۵','نسخه آنلاین کاتالوگ؛ با دکمه زیر نسخه PDF را ذخیره یا چاپ کنید.','کاتالوگ PDF',`<button class="btn" id="pdf" style="margin-top:10px">دانلود PDF ${ARR}</button>`)+`<section class="wrap">${COLS.map(c=>`<div style="background:var(--paper);border:1px solid var(--line);padding:30px;margin-bottom:24px;break-inside:avoid"><div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px;gap:10px;flex-wrap:wrap"><h2 style="font-size:28px">کالکشن <b>${c.n}</b></h2><span class="num">MARMO · ${c.id.toUpperCase()}</span></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));background:none;border:0;gap:14px">${PR.filter(x=>x.c==c.id).map(x=>`<div style="border:1px solid var(--line);padding:12px"><div style="aspect-ratio:1/1;background:url(${img(x.sw)}) center/cover"></div><span class="num" style="margin-top:8px">${x.code}</span><b style="display:block">${x.n}</b><small style="color:var(--mu)">${x.fin} · ${x.size.join(' / ')}</small></div>`).join('')}</div></div>`).join('')}</section>`;
+R['catalogue-pdf']=()=>head('کاتالوگ ۱۴۰۵','نسخه آنلاین کاتالوگ؛ با دکمه زیر نسخه PDF را ذخیره یا چاپ کنید.','کاتالوگ PDF',`<button class="btn" id="pdf" style="margin-top:10px">دانلود PDF ${ARR}</button>`)+`<section class="wrap">${COLS.map(c=>`<div style="background:var(--paper);border:1px solid var(--line);padding:30px;margin-bottom:24px;break-inside:avoid"><div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px;gap:10px;flex-wrap:wrap"><h2 style="font-size:28px">کالکشن <b>${c.n}</b></h2><span class="num">MARMARIN · ${c.id.toUpperCase()}</span></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));background:none;border:0;gap:14px">${PR.filter(x=>x.c==c.id).map(x=>`<div style="border:1px solid var(--line);padding:12px"><div style="aspect-ratio:1/1;background:url(${img(x.sw)}) center/cover"></div><span class="num" style="margin-top:8px">${x.code}</span><b style="display:block">${x.n}</b><small style="color:var(--mu)">${x.fin} · ${x.size.join(' / ')}</small></div>`).join('')}</div></div>`).join('')}</section>`;
 
-R['search']=q=>head('جستجو','نام طرح، کد محصول، رنگ یا کالکشن.')+`<section class="wrap"><form class="srch" id="sf"><input id="si" placeholder="مثلاً کالاکاتا، MS-303، مات…" value="${q||''}"><button aria-label="جستجو"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form><div id="sr"></div></section>`;
+R['search']=q=>head('جستجو','نام طرح، کد محصول، رنگ یا کالکشن.')+`<section class="wrap"><form class="srch" id="sf"><input id="si" placeholder="مثلاً کالاکاتا، MS-303، مات…" value="${esc(q)}"><button aria-label="جستجو"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form><div id="sr"></div></section>`;
 function doSearch(q){q=(q||'').trim();const box=$('#sr');if(!q){box.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px">${['کالاکاتا','اونیکس','مات','۱۲۰×۲۴۰','MC-101'].map(t=>`<button class="btn ghost sm" data-sq="${t}">${t}</button>`).join('')}</div>`;return}
- const k=q.toLowerCase(),hl=s=>String(s).replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');
+ const k=q.toLowerCase(),re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),hl=s=>String(s).split(re).map((t,i)=>i%2?'<mark>'+esc(t)+'</mark>':esc(t)).join('');
  const r=[...PR.filter(x=>[x.n,x.code,x.fin,x.col,cl(x.c).n,...x.size,...x.app].join(' ').toLowerCase().includes(k)).map(x=>({k:'محصول · '+x.code,n:x.n,d:'کالکشن '+cl(x.c).n+' · '+x.fin+' · '+x.size.join(' / '),s:x.sw,h:'#/product/'+x.id})),...COLS.filter(c=>(c.n+c.d).includes(q)).map(c=>({k:'کالکشن',n:'کالکشن '+c.n,d:c.d,s:c.img,h:'#/catalog?col='+c.id})),...PJ.filter(j=>(j.n+j.c+j.t).includes(q)).map(j=>({k:'پروژه',n:j.n,d:j.c+' · '+j.t,s:j.img,h:'#/projects'}))];
- box.innerHTML=r.length?`<p style="color:var(--mu);margin-top:22px">${fa(r.length)} نتیجه برای «${q}»</p><div class="res">${r.map(x=>`<div class="ri"><a class="sw" href="${x.h}" style="background-image:url(${img(x.s)})"></a><a href="${x.h}"><small>${x.k}</small><b>${hl(x.n)}</b><span style="font-size:13px;color:var(--mu)">${hl(x.d)}</span></a><a class="btn ghost sm" href="${x.h}">مشاهده</a></div>`).join('')}</div>`:`<div style="margin-top:30px">${empty('نتیجه‌ای پیدا نشد',`برای «${q}» طرحی نداریم. کد محصول یا نام کالکشن را امتحان کنید.`,'#/catalog','مرور کاتالوگ')}</div>`}
+ box.innerHTML=r.length?`<p style="color:var(--mu);margin-top:22px">${fa(r.length)} نتیجه برای «${esc(q)}»</p><div class="res">${r.map(x=>`<div class="ri"><a class="sw" href="${x.h}" style="background-image:url(${img(x.s)})"></a><a href="${x.h}"><small>${x.k}</small><b>${hl(x.n)}</b><span style="font-size:13px;color:var(--mu)">${hl(x.d)}</span></a><a class="btn ghost sm" href="${x.h}">مشاهده</a></div>`).join('')}</div>`:`<div style="margin-top:30px">${empty('نتیجه‌ای پیدا نشد',`برای «${esc(q)}» طرحی نداریم. کد محصول یا نام کالکشن را امتحان کنید.`,'#/catalog','مرور کاتالوگ')}</div>`}
 
-R['about']=()=>head('درباره مارمو','سه دهه تولید کاشی با بافت سنگ طبیعی.')+`<section class="wrap"><div class="ab"><img src="${img('6587859')}" alt="" class="rv" loading="lazy"><div class="rv"><span class="num">SINCE 1995</span><h2 style="font-size:clamp(28px,3.4vw,44px);margin:12px 0 18px">ما سنگ را <b>تکثیر نمی‌کنیم</b>، ترجمه‌اش می‌کنیم</h2><p style="color:#4a4640">مارمو در ۱۳۷۴ با یک خط تولید کاشی دیواری در یزد شروع شد. امروز با اسکن سه‌بعدی سنگ‌های معادن ایران و چاپ دیجیتال با وضوح بالا، اسلب‌های پرسلانی تولید می‌کنیم که رگه‌ها و عمق سنگ طبیعی را دارند، بدون ضعف‌های آن: لک‌پذیری، جذب آب و تفاوت رنگ بین بچ‌ها.</p><p style="color:#4a4640;margin-top:12px">همه محصولات استاندارد ملی ایران و گواهی CE دارند و در آزمایشگاه کارخانه از نظر سایش، ضدلغزش و جذب آب کنترل می‌شوند.</p></div></div>
-<div class="tl2">${[['۱۳۷۴','تأسیس در یزد'],['۱۳۸۸','اولین صادرات به عراق و ترکیه'],['۱۴۰۰','خط تولید اسلب ۱۲۰×۲۴۰'],['۱۴۰۵','۱۴ کشور و ۸۵۰ پروژه']].map(t=>`<div><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div></section>`;
 
-R['contact']=()=>head('تماس با ما','برای استعلام پروژه‌ای، نمونه رایگان یا همکاری.')+`<section class="wrap"><div class="two"><form class="box" id="ctf" novalidate><div class="g2"><div class="fld"><label>نام</label><input name="name"><span class="em">نام را وارد کنید</span></div><div class="fld"><label>موبایل یا ایمیل</label><input name="c"><span class="em">راه ارتباطی را وارد کنید</span></div></div><div class="fld"><label>موضوع</label><select name="s"><option>استعلام پروژه</option><option>درخواست نمونه رایگان</option><option>اخذ نمایندگی</option><option>صادرات</option><option>خدمات پس از فروش</option></select></div><div class="fld"><label>پیام</label><textarea name="m" rows="5"></textarea><span class="em">پیام را بنویسید</span></div><button class="btn">ارسال پیام ${ARR}</button></form>
-<div class="box side"><span class="num">HEAD OFFICE</span><h3 style="font-size:20px;font-weight:700;margin:8px 0 16px">دفتر فروش تهران</h3><table class="spec" style="margin:0"><tr><td>نشانی</td><td>ولیعصر، بالاتر از پارک ساعی، پلاک ۲۲۰۰</td></tr><tr><td>تلفن</td><td dir="ltr" style="text-align:right">۰۲۱-۸۸۷۷۶۶۵۵</td></tr><tr><td>صادرات</td><td>export@marmo.example</td></tr><tr><td>ساعات</td><td>شنبه تا پنجشنبه ۹ تا ۱۸</td></tr></table><a class="btn ghost" href="#/dealers" style="margin-top:20px">نمایندگی‌های سراسر کشور ${ARR}</a></div></div></section>`;
 
 R['404']=()=>`<section class="nf wrap"><div><div class="n"><span>4</span><span class="br"></span><span>4</span></div><h1 style="font-size:clamp(26px,3vw,38px)">این کاشی <b>سر جایش نیست</b></h1><p style="color:var(--mu);margin:8px 0 26px">صفحه‌ای که دنبالش بودید وجود ندارد یا جابه‌جا شده است.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#/">بازگشت به خانه</a><a class="btn ghost" href="#/catalog">کاتالوگ</a></div></div></section>`;
+
+/* ---------- extended pages ---------- */
+const IC={
+ gem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+ leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 14 10"/></svg>',
+ ruler:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/></svg>',
+ alert:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3v.01"/></svg>'};
+R['collections']=()=>head('کالکشن‌ها','پنج خانواده طرح؛ هر کدام با داستان و معدن خودش.')+`<section class="wrap">${COLS.map((c,i)=>{const ps=PR.filter(x=>x.c==c.id);return `<div class="rv collr" style="display:grid;grid-template-columns:${i%2?'1fr 1.3fr':'1.3fr 1fr'};gap:56px;align-items:center;margin-bottom:90px">
+<a class="cim" href="#/catalog?col=${c.id}" style="${i%2?'order:2':''}"><img src="${img(c.img)}" alt="${c.n}" style="width:100%;height:460px;object-fit:cover" loading="lazy"></a><div><span class="num">0${i+1} — ${c.id.toUpperCase()}</span><h2 style="font-size:clamp(28px,3.4vw,44px);margin:10px 0">کالکشن <b>${c.n}</b></h2><p style="color:var(--mu)">${c.d}. در فرمت‌های ${[...new Set(ps.flatMap(x=>x.size))].join('، ')} سانتی‌متر.</p>
+<div class="tiles" style="display:flex;gap:10px;margin:24px 0;flex-wrap:wrap">${ps.map(x=>`<a href="#/product/${x.id}" title="${x.n}" aria-label="${x.n}" style="width:66px;height:66px;background:url(${img(x.sw)}) center/cover"></a>`).join('')}</div><a class="btn ghost" href="#/catalog?col=${c.id}">${fa(ps.length)} طرح این کالکشن ${ARR}</a></div></div>`}).join('')}</section>`;
+
+
+R['about']=()=>head('درباره مرمرین','سه دهه تولید کاشی با بافت سنگ طبیعی؛ از یک کارگاه کوچک در یزد تا اسلب‌هایی که در ۱۴ کشور نصب شده‌اند.','درباره ما')+`<section class="wrap"><div class="ab"><img src="${img('6587859')}" alt="نمایشگاه مرمرین" class="rv" loading="lazy"><div class="rv"><span class="num">OUR STORY · SINCE 1995</span><h2 style="font-size:clamp(28px,3.4vw,44px);margin:12px 0 18px">ما سنگ را <b>تکثیر نمی‌کنیم</b>، ترجمه‌اش می‌کنیم</h2><p style="color:#4a4640">مرمرین در ۱۳۷۴ با یک خط تولید کاشی دیواری در یزد شروع شد؛ شهری که قرن‌ها با خاک، آجر و سنگ زندگی کرده است. امروز با اسکن سه‌بعدی سنگ‌های معادن ایران و چاپ دیجیتال با وضوح بالا، اسلب‌های پرسلانی تولید می‌کنیم که رگه‌ها و عمق سنگ طبیعی را دارند، بدون ضعف‌های آن: لک‌پذیری، جذب آب و تفاوت رنگ بین بچ‌ها.</p><p style="color:#4a4640;margin-top:12px">نام «مرمرین» از همین باور آمده: ظرافت مرمر، با دوام و دقتی که پروژه‌های امروز لازم دارند. همه محصولات استاندارد ملی ایران و گواهی CE دارند و هر بچ تولید در آزمایشگاه کارخانه از نظر سایش، ضدلغزش و جذب آب کنترل می‌شود.</p></div></div>
+<div class="shead rv" style="margin-top:110px"><div><span class="num">VALUES</span><h2>آنچه <b>به آن پایبندیم</b></h2></div><p>چهار اصلی که در هر طرح، هر کارتن و هر پروژه رعایت می‌کنیم.</p></div>
+<div class="vals">${[[IC.gem,'اصالت بافت','هر طرح از اسکن یک سنگ واقعی ساخته می‌شود؛ نه از تصویر آرشیوی.'],[IC.ruler,'دقت ابعادی','رکتیفای لبه‌ها با خطای کمتر از ۰٫۳ میلی‌متر برای درزهای باریک.'],[IC.shield,'کیفیت پایدار','کنترل رنگ هر بچ و ضمانت یکسانی تا پایان پروژه.'],[IC.leaf,'تولید مسئولانه','بازیافت ۹۰٪ آب خط تولید و استفاده از گاز با بازده بالا.']].map(v=>`<div class="rv">${v[0]}<b>${v[1]}</b><p>${v[2]}</p></div>`).join('')}</div>
+</section>
+<section class="sec dark" style="margin-top:110px"><div class="wrap"><div class="shead"><div><span class="num">IN NUMBERS</span><h2>مرمرین <b>به زبان عدد</b></h2></div><p>کارخانه ۴۰ هزار متری در یزد، با آزمایشگاه کنترل کیفیت و خط اسلب ۱۲۰×۲۴۰.</p></div>
+<div class="stats">${[['۳۰','سال تجربه'],['۱۲M','متر مربع تولید سالانه'],['۱۴','کشور مقصد صادرات'],['۸۵۰+','پروژه شاخص']].map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div></section>
+<section class="wrap" style="margin-top:110px"><div class="shead rv"><div><span class="num">PROCESS</span><h2>از معدن <b>تا نصب</b></h2></div><p>هر اسلب مرمرین این چهار مرحله را پشت سر می‌گذارد.</p></div>
+<div class="steps">${[['انتخاب و اسکن سنگ','بهترین قطعه‌های معادن ایران را با اسکنر ۱۲۰۰dpi ثبت می‌کنیم.'],['پرس و پخت','بدنه پرسلان با پرس ۶۵ هزار تنی و پخت ۱۲۰۰ درجه‌ای فشرده می‌شود.'],['چاپ و پرداخت','چاپ دیجیتال لایه‌به‌لایه، سپس پولیش یا ساتن با کنترل نور.'],['تحویل و نظارت','بسته‌بندی ضدضربه، ارسال از نمایندگی و نظارت فنی بر نصب.']].map(s=>`<div class="rv"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}</div>
+<div class="tl2">${[['۱۳۷۴','تأسیس در یزد'],['۱۳۸۸','اولین صادرات به عراق و ترکیه'],['۱۴۰۰','خط تولید اسلب ۱۲۰×۲۴۰'],['۱۴۰۵','۱۴ کشور و ۸۵۰ پروژه']].map(t=>`<div><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div>
+<div class="quoteb rv" style="margin-top:100px"><img src="${img('8092431')}" alt="" loading="lazy"><div class="q"><span class="num" style="margin-bottom:18px">مدیر مجموعه</span><blockquote>«سنگ طبیعی هزاران سال طول می‌کشد تا شکل بگیرد. کار ما این است که آن زیبایی را به فضایی برسانیم که هر روز در آن زندگی می‌کنید.»</blockquote><cite>مهندس رضا مرادی — مدیر مجموعه‌ی مرمرین</cite><div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" style="background:var(--brass);border-color:var(--brass)" href="#/contact">گفت‌وگو با تیم فنی ${ARR}</a></div></div></div></section>`;
+
+R['contact']=()=>head('تماس با ما','برای استعلام پروژه‌ای، نمونه رایگان یا همکاری؛ پاسخ کارشناسان ما در کمتر از یک روز کاری.','تماس با ما')+`<section class="wrap"><div class="two"><form class="box cform" id="ctf" novalidate><div class="cbody"><h3 style="font-size:20px;font-weight:700;margin-bottom:4px">فرم تماس</h3><p class="hint2" style="margin-bottom:22px">فیلدهای ستاره‌دار الزامی هستند.</p>
+<div class="g2"><div class="fld"><label for="cf-n">نام و نام خانوادگی <i>*</i></label><input id="cf-n" name="name" autocomplete="name"><span class="em">${IC.alert}نام خود را وارد کنید</span></div><div class="fld"><label for="cf-t">موبایل <i>*</i></label><input id="cf-t" name="tel" inputmode="numeric" placeholder="09123456789" dir="ltr" style="text-align:right" autocomplete="tel"><span class="em">${IC.alert}شماره ۱۱ رقمی با ۰۹ شروع شود</span></div></div>
+<div class="g2"><div class="fld"><label for="cf-e">ایمیل <span class="hint2">اختیاری</span></label><input id="cf-e" name="mail" type="email" dir="ltr" style="text-align:right" autocomplete="email"><span class="em">${IC.alert}ایمیل معتبر نیست</span></div><div class="fld"><label for="cf-c">شهر</label><select id="cf-c" name="city"><option value="">انتخاب کنید</option>${[...new Set(DL.map(d=>d.c))].map(c=>`<option>${c}</option>`).join('')}<option>سایر</option></select></div></div>
+<div class="fld"><label>موضوع</label><div class="topics">${['استعلام پروژه','نمونه رایگان','اخذ نمایندگی','صادرات','خدمات پس از فروش'].map((t,i)=>`<label><input type="radio" name="s" value="${t}" ${i?'':'checked'}><span>${t}</span></label>`).join('')}</div></div>
+<div class="fld"><label for="cf-m">پیام <i>*</i></label><textarea id="cf-m" name="m" rows="5" maxlength="800" placeholder="متراژ، نوع فضا و زمان تقریبی اجرا را بنویسید"></textarea><span class="em">${IC.alert}پیام حداقل ۱۰ حرف باشد</span></div>
+<div class="hp" aria-hidden="true"><label for="cf-w">وب‌سایت</label><input id="cf-w" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit" style="min-width:200px;justify-content:center">ارسال پیام ${ARR}</button></div>
+<div class="csucc" role="status"><div class="ok">${CHECK.replace('width="16" height="16"','width="30" height="30"')}</div><h3 style="font-size:24px;font-weight:700">پیام شما رسید</h3><p style="color:var(--mu);margin:8px 0 22px">شماره پیگیری <b id="ctk" style="color:var(--ink)"></b> — کارشناس ما ظرف یک روز کاری تماس می‌گیرد.</p><button class="btn ghost" type="button" id="cagain">ارسال پیام دیگر</button></div></form>
+<div class="box side"><span class="num">HEAD OFFICE</span><h3 style="font-size:20px;font-weight:700;margin:8px 0 16px">دفتر فروش تهران</h3><table class="spec" style="margin:0"><tr><td>نشانی</td><td>ولیعصر، بالاتر از پارک ساعی، پلاک ۲۲۰۰</td></tr><tr><td>تلفن</td><td dir="ltr" style="text-align:right">۰۲۱-۸۸۷۷۶۶۵۵</td></tr><tr><td>صادرات</td><td dir="ltr" style="text-align:right">export@marmarin.example</td></tr><tr><td>ساعات</td><td>شنبه تا پنجشنبه ۹ تا ۱۸</td></tr></table><a class="btn ghost" href="#/dealers" style="margin-top:20px">نمایندگی‌های سراسر کشور ${ARR}</a></div></div></section>`;
+function contactBind(){const f=$('#ctf'),v={name:x=>x.trim().length>1,tel:x=>/^09\d{9}$/.test(en(x.trim())),mail:x=>!x.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.trim()),m:x=>x.trim().length>=10};
+ const ck=(el,show)=>{const ok=v[el.name](el.value),fd=el.closest('.fld');if(show||fd.classList.contains('err')){fd.classList.toggle('err',!ok);el.setAttribute('aria-invalid',!ok)}fd.classList.toggle('ok',ok&&!!el.value.trim());return ok};
+ Object.keys(v).forEach(k=>{f[k].addEventListener('blur',()=>f[k].value&&ck(f[k],1));f[k].addEventListener('input',()=>ck(f[k]))});
+ f.onsubmit=e=>{e.preventDefault();if(f.website.value)return;let ok=true,first;Object.keys(v).forEach(k=>{if(!ck(f[k],1)){ok=false;first=first||f[k]}});if(!ok){first.focus();return toast('لطفاً فیلدهای مشخص‌شده را اصلاح کنید')}
+  const b=f.querySelector('[type=submit]');b.disabled=true;b.innerHTML='در حال ارسال…';setTimeout(()=>{$('#ctk').textContent='C-'+fa(Math.floor(10000+Math.random()*89999));f.classList.add('sent');f.reset();$$('.fld',f).forEach(x=>x.classList.remove('ok','err'));b.disabled=false;b.innerHTML='ارسال پیام '+ARR},700)};
+ $('#cagain').onclick=()=>f.classList.remove('sent')}
+function nlBind(){const w=$('#nlw'),f=$('#nlf'),m=$('#nlm');f.onsubmit=e=>{e.preventDefault();if(f.company.value)return;const x=$('#nle').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x)){w.classList.add('err');m.innerHTML=IC.alert+(x?'این ایمیل معتبر نیست':'ایمیل خود را وارد کنید');$('#nle').focus();return}
+ w.classList.remove('err');m.textContent='';w.classList.add('ok');f.reset()};$('#nle').oninput=()=>{w.classList.remove('err');m.textContent=''}}
+
+/* Tehran map */
+const TT={res:['مسکونی','#7c8a73'],com:['تجاری و اداری','#5e7488'],hot:['هتل و رستوران','#a8834a'],sh:['نمایشگاه مرمرین','#1f1e1c']};
+const TP=[{n:'برج‌های آیلار',d:'سعادت‌آباد',t:'res',x:28,y:30,img:'8092431',p:'ms-302'},{n:'نمایشگاه ولیعصر',d:'ونک',t:'sh',x:52,y:38,img:'6587859',p:'mc-101'},{n:'نمایشگاه سعادت‌آباد',d:'میدان کاج',t:'sh',x:32,y:34,img:'6957081',p:'mc-102'},{n:'کلینیک دنتا',d:'جردن',t:'com',x:56,y:30,img:'6980656',p:'mc-103'},{n:'برج اداری آرین',d:'شهرک غرب',t:'com',x:22,y:42,img:'7534282',p:'mu-401'},{n:'رستوران ساج تهران',d:'زعفرانیه',t:'hot',x:50,y:18,img:'8134772',p:'ms-303'},{n:'هتل پارک',d:'ولیعصر',t:'hot',x:50,y:56,img:'20418771',p:'mo-202'},{n:'مجتمع نیاوران',d:'نیاوران',t:'res',x:70,y:20,img:'8910757',p:'mc-101'},{n:'لابی پاسداران',d:'پاسداران',t:'res',x:72,y:36,img:'6636254',p:'mc-102'}];
+const TMAP=`<svg class="base" viewBox="0 0 800 520" role="img" aria-label="نقشه پروژه‌های تهران"><defs><pattern id="tg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#ddd5c7" stroke-width=".6"/></pattern><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbfa6"/><stop offset="1" stop-color="#ebe5da" stop-opacity="0"/></linearGradient></defs><rect width="800" height="520" fill="url(#tg)"/><path d="M0 0h800v90L740 60l-60 35-55-40-70 30-60-45-70 40-60-30-70 35-60-40-60 30-70-35L60 70 0 40z" fill="url(#mt)"/><path d="M70 70l30-28 25 22 30-30 32 28 28-20 30 24" fill="none" stroke="#b9a988" stroke-width="1.2" opacity=".6"/><path d="M500 60l30-26 26 20 34-28 30 24 30-18 36 26" fill="none" stroke="#b9a988" stroke-width="1.2" opacity=".6"/><path d="M90 130 210 95 360 80 520 85 660 100 740 150 760 260 720 380 610 460 440 490 280 470 150 410 80 300z" fill="#f4efe6" stroke="#c9bda8" stroke-width="2"/><g fill="none" stroke="#d9cdb8" stroke-width="1" stroke-dasharray="4 4"><path d="M360 80 380 480"/><path d="M90 230H760"/><path d="M200 100 260 460"/><path d="M560 85 600 470"/><path d="M110 370 720 330"/></g><g fill="none" stroke="#c4b291" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M120 300C250 280 300 200 420 190S640 170 740 150"/><path d="M400 95C410 200 395 330 420 480"/><path d="M160 200C300 230 520 250 740 260"/></g><path d="M600 140c20 30 10 60 30 90" fill="none" stroke="#a9c0c8" stroke-width="3" opacity=".7"/><circle cx="560" cy="360" r="30" fill="#dfe6d6"/><g font-family="V,Tahoma" font-size="12" fill="#8e8576" text-anchor="middle"><text x="400" y="30" font-size="13" letter-spacing="4" fill="#9d8f74">رشته‌کوه البرز</text><text x="230" y="140">شمال‌غرب</text><text x="620" y="130">شمیرانات</text><text x="250" y="330">غرب تهران</text><text x="610" y="300">شرق تهران</text><text x="430" y="430">مرکز</text><text x="560" y="365" font-size="10">پارک</text></g><g transform="translate(730 455)" fill="#8e8576"><circle r="18" fill="#f4efe6" stroke="#c9bda8"/><path d="M0-13 4 0H-4z" fill="#a8834a"/><text y="12" font-size="9" text-anchor="middle" font-family="sans-serif">N</text></g></svg>`;
+R['projects']=()=>head('پروژه‌ها','منتخبی از پروژه‌های مسکونی، هتل و تجاری که با مرمرین اجرا شده‌اند.')+`<section class="wrap"><div class="shead rv" style="border:0;padding:0;margin-bottom:26px"><div><span class="num">TEHRAN MAP</span><h2>مرمرین در <b>تهران</b></h2></div><p>روی هر نشانه بروید تا پروژه، محله و محصول به‌کاررفته را ببینید. با راهنما دسته‌ها را فیلتر کنید.</p></div>
+<div class="tmap rv"><div class="tm" id="tm">${TMAP}<div id="tpins"></div><div class="tcard" id="tcard"></div></div><div class="tside"><h3>${fa(TP.length)} نقطه در تهران</h3><div class="leg" id="leg">${Object.entries(TT).map(([k,v])=>`<button data-l="${k}" style="--c:${v[1]}" aria-pressed="true"><i></i>${v[0]}<em>${fa(TP.filter(t=>t.t==k).length)}</em></button>`).join('')}</div><div class="tlist" id="tlist"></div></div></div>
+<div class="ltabs" id="pf" style="margin-bottom:30px">${['همه','مسکونی','ویلا','هتل','تجاری'].map((t,i)=>`<button class="${i?'':'on'}" data-t="${t}">${t}</button>`).join('')}</div><div class="projs" id="pjs"></div></section>`;
+function mapBind(){const off=new Set(),tm=$('#tm'),cd=$('#tcard');
+ const draw=()=>{const L=TP.map((t,i)=>[t,i]).filter(([t])=>!off.has(t.t));$('#tpins').innerHTML=L.map(([t,i])=>`<button class="tpin" data-ti="${i}" style="--c:${TT[t.t][1]};right:${100-t.x}%;top:${t.y}%" aria-label="${t.n}، ${t.d}"><i></i></button>`).join('');$('#tlist').innerHTML=L.map(([t,i])=>`<div data-ti="${i}"><span>${t.n}</span><small>${t.d}</small></div>`).join('')};
+ const show=i=>{const t=TP[i],x=p(t.p);cd.innerHTML=`<img src="${img(t.img)}" alt=""><div><em>${TT[t.t][0]}</em><b>${t.n}</b><small>محله ${t.d} · ${x.n}</small></div>`;const W=tm.clientWidth,H=tm.clientHeight,cw=cd.offsetWidth||250,ch=cd.offsetHeight||200;let lx=W*t.x/100-cw/2,ly=H*t.y/100+20;lx=Math.max(8,Math.min(W-cw-8,lx));if(ly+ch>H-8)ly=H*t.y/100-ch-20;cd.style.left=lx+'px';cd.style.top=Math.max(8,ly)+'px';cd.classList.add('on');$$('[data-ti]').forEach(e=>e.classList.toggle('on',+e.dataset.ti==i))};
+ const hide=()=>{cd.classList.remove('on');$$('[data-ti]').forEach(e=>e.classList.remove('on'))};
+ ['#tpins','#tlist'].forEach(s=>{const el=$(s);el.addEventListener('mouseover',e=>{const b=e.target.closest('[data-ti]');if(b)show(+b.dataset.ti)});el.addEventListener('mouseleave',hide);el.addEventListener('focusin',e=>{const b=e.target.closest('[data-ti]');if(b)show(+b.dataset.ti)});el.addEventListener('click',e=>{const b=e.target.closest('[data-ti]');if(b)show(+b.dataset.ti)})});
+ $('#leg').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l;off.has(k)?off.delete(k):off.add(k);b.classList.toggle('off',off.has(k));b.setAttribute('aria-pressed',!off.has(k));hide();draw()};draw()}
+
+/* blog */
+const BL=[{id:'large-slab',t:'اسلب بزرگ‌فرمت؛ کجا بهترین انتخاب است؟',c:'راهنمای انتخاب',d:'۲۴ آذر ۱۴۰۵',r:'۶ دقیقه',img:'8910757',x:'اسلب‌های ۱۲۰×۲۴۰ درزهای کمتر و حسی یکپارچه به فضا می‌دهند؛ اما برای هر دیوار و کفی مناسب نیستند.'},{id:'anti-slip',t:'ضدلغزش R9 تا R11؛ هر عدد یعنی چه؟',c:'فنی',d:'۱۰ آذر ۱۴۰۵',r:'۴ دقیقه',img:'7232667',x:'برای حمام، آشپزخانه و فضای باز چه درجه ضدلغزشی لازم است و چرا سطح مات همیشه کافی نیست.'},{id:'onyx-light',t:'اونیکس و نور؛ ترکیبی برای لابی‌های ماندگار',c:'الهام طراحی',d:'۲۸ آبان ۱۴۰۵',r:'۵ دقیقه',img:'8082195',x:'نورپردازی گرم و رگه‌های عسلی اونیکس، لابی را به فضایی گرم و به‌یادماندنی تبدیل می‌کند.'}];
+const BODY=['انتخاب کاشی تنها انتخاب یک طرح زیبا نیست؛ ابعاد، سطح، رنگ دوغاب و حتی جهت نور هم در نتیجه نهایی اثر دارند. تیم فنی مرمرین در سال‌های گذشته در صدها پروژه این تصمیم‌ها را کنار معماران گرفته است.','پیش از هر چیز، کاربری فضا را مشخص کنید. کف‌هایی که رفت‌وآمد زیاد دارند به مقاومت سایشی PEI 4 یا 5 نیاز دارند و دیوارها آزادی بیشتری در انتخاب سطح براق یا پولیش دارند.','سپس نمونه واقعی را در نور همان فضا ببینید. عکس‌ها و نمایشگرها رنگ و عمق رگه‌ها را دقیق نشان نمی‌دهند؛ به همین دلیل ارسال تا سه نمونه برای معماران رایگان است.'];
+R['blog']=()=>head('مقالات','راهنماهای فنی، ایده‌های طراحی و تجربه پروژه‌ها از تیم مرمرین.','مقالات')+`<section class="wrap"><div class="posts">${BL.map(b=>`<a class="post rv" href="#/article/${b.id}"><div class="im"><img src="${img(b.img)}" alt="" loading="lazy"></div><div class="bd"><small>${b.c} · ${b.r} مطالعه</small><h3>${b.t}</h3><p>${b.x}</p><span class="more">ادامه مطلب ${ARR}</span></div></a>`).join('')}</div></section>`;
+R['article']=(q,id)=>{const b=BL.find(x=>x.id==id);if(!b)return R['404']();return `<section class="wrap" style="padding-top:46px"><div class="art"><div class="crumb"><a href="#/">خانه</a> / <a href="#/blog">مقالات</a> / ${b.c}</div><h1 style="font-size:clamp(28px,4vw,46px);font-weight:700;margin:10px 0">${b.t}</h1><small style="color:var(--mu)">${b.d} · ${b.r} مطالعه</small><img src="${img(b.img)}" alt=""><p><b>${b.x}</b></p>${BODY.map((t,i)=>(i==1?'<h2>نکات کلیدی پیش از خرید</h2>':'')+`<p>${t}</p>`).join('')}<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:30px"><a class="btn" href="#/catalog">مشاهده کاتالوگ ${ARR}</a><a class="btn ghost" href="#/blog">همه مقالات</a></div></div></section>`};
+addEventListener('scroll',()=>$('header.top').classList.toggle('sc',scrollY>10),{passive:true});
 
 /* ---------- router ---------- */
 let hT;
 function route(){
  const h=location.hash.replace(/^#\/?/,''),[path,qs]=h.split('?'),[name,id]=path.split('/');
- clearInterval(hT);$('#app').innerHTML=(R[name]||R['404'])(new URLSearchParams(qs||'').get('q')||'',id&&decodeURIComponent(id));
- $$('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+name));
+ clearInterval(hT);const A=$('#app');A.classList.remove('pin');void A.offsetWidth;A.classList.add('pin');A.innerHTML=(Object.hasOwn(R,name)?R[name]:R['404'])(new URLSearchParams(qs||'').get('q')||'',id&&dec(id));
+ $$('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+(name=='article'?'blog':name)));
  ['dr','sh'].forEach(i=>$('#'+i).classList.remove('on'));window.scrollTo(0,0);
- document.title=(name?(($('h1')?.textContent||'')+' | '):'')+'مارمو | کاتالوگ کاشی، سرامیک و سنگ';
+ document.title=(name?(($('h1')?.textContent||'')+' | '):'')+'مرمرین | کاتالوگ کاشی، سرامیک و سنگ';
  bind(name,qs||'',id);sync()}
 function bind(name,qs,id){
+ $$('.rv').forEach(el=>{const p=el.parentElement;const sib=[...p.children].filter(c=>c.classList.contains('rv'));if(sib.length>1)el.style.setProperty('--d',(sib.indexOf(el)%6)*70+'ms')});
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});$$('.rv').forEach(el=>io.observe(el));
  if(name==''){homeBind()}
  if(name=='catalog')catBind(qs);
@@ -605,7 +858,8 @@ function bind(name,qs,id){
  if(name=='dealers')dlBind();
  if(name=='catalogue-pdf')$('#pdf').onclick=()=>{toast('در پنجره چاپ، «ذخیره به‌صورت PDF» را انتخاب کنید');setTimeout(()=>print(),500)};
  if(name=='search'){doSearch(new URLSearchParams(qs).get('q'));$('#sf').onsubmit=e=>{e.preventDefault();doSearch($('#si').value)};$('#sr').onclick=e=>{const b=e.target.closest('[data-sq]');if(b){$('#si').value=b.dataset.sq;doSearch(b.dataset.sq)}}}
- if(name=='contact'){const f=$('#ctf');f.onsubmit=e=>{e.preventDefault();let ok=true;[f.name,f.c,f.m].forEach(el=>{const c=el.value.trim();el.parentNode.classList.toggle('err',!c);if(!c)ok=false});if(ok){f.reset();toast('پیام شما ارسال شد')}}}
+ if(name=='contact')contactBind();
+ if(name=='projects')mapBind();
 }
 function homeBind(){
  const ims=$$('#him img'),caps=[['mc-101','حمام مستر — کالاکاتا وایت ۱۲۰×۲۴۰'],['ms-302','لابی — تراورتن روشن ۶۰×۱۲۰'],['ms-303','آشپزخانه — ترازو سالت ۶۰×۶۰']];let i=0;
@@ -621,9 +875,12 @@ document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q)
  const rc=e.target.closest('[data-rmc]');if(rc){toggleC(rc.dataset.rmc,false);route();return}});
 document.addEventListener('change',e=>{const c=e.target.closest('[data-cmp]');if(c)toggleC(c.dataset.cmp,c.checked)});
 $('#cmc').onclick=()=>{cmp=[];sync()};
-$('#bg').onclick=()=>{$('#dr').classList.add('on');$('#sh').classList.add('on')};
-$('#sh').onclick=()=>{['dr','sh'].forEach(i=>$('#'+i).classList.remove('on'));$('#fl')?.classList.remove('on')};
-$('#nlf').onsubmit=e=>{e.preventDefault();e.target.reset();toast('عضو خبرنامه معماران شدید')};
+let drOp=null;
+const drOpen=()=>{drOp=document.activeElement;$('#dr').classList.add('on');$('#sh').classList.add('on');$('#bg').setAttribute('aria-expanded','true');setTimeout(()=>$('#dr a')?.focus(),40)};
+const drClose=()=>{const was=$('#dr').classList.contains('on');['dr','sh'].forEach(i=>$('#'+i).classList.remove('on'));$('#fl')?.classList.remove('on');$('#bg').setAttribute('aria-expanded','false');if(was&&drOp){drOp.focus();drOp=null}};
+$('#bg').onclick=drOpen;$('#sh').onclick=drClose;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&($('#dr').classList.contains('on')||$('#fl')?.classList.contains('on')))drClose()});
+nlBind();
 addEventListener('hashchange',route);route();
 </script>
 </body>

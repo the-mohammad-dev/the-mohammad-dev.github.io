@@ -31,6 +31,11 @@ var get=function(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e)
 var cart=get('rg-cart',[]),wish=get('rg-wish',[]);
 var byId=function(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i]};
 RG.byId=byId;
+var own=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+cart=[].concat(cart).filter(function(x){return x&&byId(x.id)&&own(SIZES,x.s)&&own(FRAMES,x.f)&&x.q===Math.floor(x.q)&&x.q>0&&x.q<100&&(x.o===undefined||x.o==='p'||x.o==='l')}).map(function(x){x.o=x.o==='l'?'l':'p';return x});
+function sizeLabel(x){var n=SIZES[x.s].n;if(x.o!=='l')return n;var a=n.split('×');return a[1]+'×'+a[0]}
+RG.sizeLabel=sizeLabel;
+wish=[].concat(wish).filter(function(id){return !!byId(id)});
 function unitPrice(p,size,frame){var base=p.price*SIZES[size||'s'].m+FRAMES[frame||'oak'].p;return Math.max(base,190000)}
 RG.unitPrice=unitPrice;
 
@@ -46,8 +51,11 @@ window.addEventListener('pageshow',function(){document.body.classList.remove('le
 var hdr=$('.hdr');
 if(hdr){var onS=function(){hdr.classList.toggle('scr',scrollY>30)};addEventListener('scroll',onS,{passive:true});onS()}
 var mn=$('.mnav');
-$$('[data-menu]').forEach(function(b){b.addEventListener('click',function(){mn.classList.add('open');sfx.tap()})});
-if(mn)$$('.sc,.x',mn).forEach(function(b){b.addEventListener('click',function(){mn.classList.remove('open')})});
+var mnOp=null;
+function openMenu(){if(!mn)return;mnOp=document.activeElement;mn.classList.add('open');$$('[data-menu]').forEach(function(b){b.setAttribute('aria-expanded','true')});sfx.tap();setTimeout(function(){var a=$('.pn a',mn);a&&a.focus()},40)}
+function closeMenu(){if(!mn||!mn.classList.contains('open'))return;mn.classList.remove('open');$$('[data-menu]').forEach(function(b){b.setAttribute('aria-expanded','false')});if(mnOp&&mnOp.focus)mnOp.focus();mnOp=null}
+$$('[data-menu]').forEach(function(b){b.addEventListener('click',openMenu)});
+if(mn)$$('.sc,.x',mn).forEach(function(b){b.addEventListener('click',closeMenu)});
 
 /* ---------- reveal ---------- */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
@@ -100,7 +108,7 @@ function count(){return cart.reduce(function(s,x){return s+x.q},0)}
 function total(){return cart.reduce(function(s,x){var p=byId(x.id);return s+(p?unitPrice(p,x.s,x.f)*x.q:0)},0)}
 RG.cartTotal=total;RG.cart=function(){return cart};
 function badge(){var c=count(),w=wish.length;$$('[data-cc]').forEach(function(b){b.textContent=fa(c);b.classList.toggle('on',c>0)});$$('[data-wc]').forEach(function(b){b.textContent=fa(w);b.classList.toggle('on',w>0)})}
-function addCart(id,s,f,q){s=s||'s';f=f||'oak';q=q||1;var it=cart.filter(function(x){return x.id===id&&x.s===s&&x.f===f})[0];if(it)it.q+=q;else cart.push({id:id,s:s,f:f,q:q});put('rg-cart',cart);badge();renderCart();sfx.add();toast('به سبد خرید اضافه شد')}
+function addCart(id,s,f,q,o){s=s||'s';f=f||'oak';q=q||1;o=o==='l'?'l':'p';var it=cart.filter(function(x){return x.id===id&&x.s===s&&x.f===f&&x.o===o})[0];if(it)it.q+=q;else cart.push({id:id,s:s,f:f,q:q,o:o});put('rg-cart',cart);badge();renderCart();sfx.add();toast('به سبد خرید اضافه شد')}
 RG.addCart=addCart;
 function fly(src){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  var box=src.closest('.pc,.pdp,.wallx,article,section'),im=box&&box.querySelector('.fr img,#wArt img,img');if(!im)return;
@@ -116,7 +124,7 @@ function renderCart(){
  var ls=$('#drwList'),ft=$('#drwFt');if(!ls)return;
  if(!cart.length){ls.innerHTML='<div class="empty"><svg class="ill" viewBox="0 0 120 100" aria-hidden="true"><rect x="22" y="10" width="76" height="80" rx="6" fill="#f1ebe1" stroke="#c9a77a" stroke-width="4"/><rect x="34" y="22" width="52" height="56" fill="#dfe8e2"/><circle cx="50" cy="40" r="7" fill="#b4874c"/><path d="M34 78l18-20 12 12 8-8 14 16z" fill="#1f4a41"/></svg><h4>دیوارت هنوز خالیه!</h4><p>چند اثر رو انتخاب کن تا اینجا پر بشه.</p><a class="btn pri" href="shop.html">دیدن آثار '+I('arrow')+'</a></div>';ft.hidden=true;return}
  ft.hidden=false;
- ls.innerHTML=cart.map(function(x,i){var p=byId(x.id);if(!p)return'';return '<div class="ci2"><div class="th" style="--fc:'+FRAMES[x.f].c+'"><img src="'+p.img+'" alt=""></div><div class="tx"><b>'+p.name+'</b><small>'+SIZES[x.s].n+' · '+FRAMES[x.f].n+'</small><div class="row"><div class="qty"><button data-q="'+i+'" data-d="1" aria-label="بیشتر">'+I('plus')+'</button><span>'+fa(x.q)+'</span><button data-q="'+i+'" data-d="-1" aria-label="کمتر">'+I('minus')+'</button></div><span class="pr">'+money(unitPrice(p,x.s,x.f)*x.q)+'</span></div><button class="rm" data-rm="'+i+'">حذف</button></div></div>'}).join('');
+ ls.innerHTML=cart.map(function(x,i){var p=byId(x.id);if(!p)return'';return '<div class="ci2"><div class="th" style="--fc:'+FRAMES[x.f].c+'"><img src="'+p.img+'" alt=""></div><div class="tx"><b>'+p.name+'</b><small>'+sizeLabel(x)+' · '+FRAMES[x.f].n+'</small><div class="row"><div class="qty"><button data-q="'+i+'" data-d="1" aria-label="بیشتر">'+I('plus')+'</button><span>'+fa(x.q)+'</span><button data-q="'+i+'" data-d="-1" aria-label="کمتر">'+I('minus')+'</button></div><span class="pr">'+money(unitPrice(p,x.s,x.f)*x.q)+'</span></div><button class="rm" data-rm="'+i+'">حذف</button></div></div>'}).join('');
  var t=total(),left=FREE-t;
  $('#drwTot').textContent=money(t)+' تومان';
  $('#drwProg').style.width=Math.min(100,t/FREE*100)+'%';
@@ -124,10 +132,12 @@ function renderCart(){
 }
 RG.renderCart=renderCart;
 var drw=$('.drw');
-function openCart(){if(!drw)return;renderCart();drw.classList.add('open');sfx.tap()}
+var drOp=null;
+function openCart(){if(!drw)return;drOp=document.activeElement;renderCart();drw.classList.add('open');sfx.tap();setTimeout(function(){var a=$('.pn .x',drw);a&&a.focus()},40)}
+function closeCart(){if(!drw||!drw.classList.contains('open'))return;drw.classList.remove('open');if(drOp&&drOp.focus)drOp.focus();drOp=null}
 $$('[data-cart]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openCart()})});
-if(drw)$$('.sc,.x',drw).forEach(function(b){b.addEventListener('click',function(){drw.classList.remove('open')})});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){drw&&drw.classList.remove('open');mn&&mn.classList.remove('open')}});
+if(drw)$$('.sc,.x',drw).forEach(function(b){b.addEventListener('click',closeCart)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();closeMenu()}});
 
 /* global clicks */
 document.addEventListener('click',function(e){

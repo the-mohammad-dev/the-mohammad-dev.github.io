@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>کافه دانه | قهوه‌ی تازه‌برشته</title>
 <style>
 @font-face{font-family:V;src:url(trade-home-files/Vazirmatn-Regular.ttf);font-weight:400}
@@ -431,7 +432,8 @@ const P=[
 ];
 const CAT={all:'همه',hot:'نوشیدنی گرم',cold:'نوشیدنی سرد',cake:'کیک و شیرینی',bean:'دانه‌ی قهوه'};
 /* ---------- cart (localStorage, safe) ---------- */
-let cart={};try{cart=JSON.parse(localStorage.getItem('dane-cart')||'{}')}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cart={};try{const c=JSON.parse(localStorage.getItem('dane-cart')||'{}');if(c&&typeof c=='object')for(const k of Object.keys(c))if(P.some(p=>p.id==k)&&Number.isInteger(c[k])&&c[k]>0)cart[k]=c[k]}catch(e){}
 const save=()=>{try{localStorage.setItem('dane-cart',JSON.stringify(cart))}catch(e){}const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cc').textContent=n?fa(n):''};
 const addC=(id,q=1)=>{cart[id]=(cart[id]||0)+q;save();toast(`${P.find(p=>p.id==id).n} به سبد اضافه شد · <a href="#/cart">مشاهده سبد</a>`);$('#cc').animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400})};
 let tt;const toast=h=>{const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
@@ -528,10 +530,10 @@ R['done']=()=>`<div class="w"><div class="done pg"><div class="ck"><svg class="i
 
 R['search']=(q)=>{const t=(q.q||'').trim(),syn={'سرد':'cold','گرم':'hot','کیک':'cake','دانه':'bean'};
 const res=t?P.filter(p=>p.n.includes(t)||p.d.includes(t)||CAT[p.c].includes(t)||p.c==syn[t]):[];
-const hl=s=>t?s.split(t).join(`<mark>${t}</mark>`):s;
+const hl=s=>t?String(s).split(t).map(esc).join(`<mark>${esc(t)}</mark>`):esc(s);
 return `${crumb('جستجو')}<div class="w"><div class="ph"><h1>جستجو</h1></div>
-<form class="sbar" id="sPage"><input id="sQ" value="${t.replace(/"/g,'')}" placeholder="نام نوشیدنی یا شیرینی…" aria-label="جستجو"><button class="bt d" style="height:46px">جستجو</button></form>
-${t?`<p style="color:var(--mut);margin-bottom:22px">${fa(res.length)} نتیجه برای «${t}»</p>`:''}
+<form class="sbar" id="sPage"><input id="sQ" value="${esc(t)}" placeholder="نام نوشیدنی یا شیرینی…" aria-label="جستجو"><button class="bt d" style="height:46px">جستجو</button></form>
+${t?`<p style="color:var(--mut);margin-bottom:22px">${fa(res.length)} نتیجه برای «${esc(t)}»</p>`:''}
 ${t&&!res.length?`<div class="empty">${cup('#d9c3a6','#f5ecdd',0)}<h2>چیزی پیدا نشد</h2><p>یه کلمه‌ی دیگه امتحان کن یا کل منو رو ببین.</p><a href="#/menu" class="bt d">دیدن منو</a></div>`:''}
 <div class="grid">${(t?res:P.slice(0,4)).map(p=>card({...p,n:hl(p.n)})).join('')}</div></div>`};
 
@@ -567,7 +569,7 @@ R['404']=()=>`<div class="w"><div class="nf pg"><div class="big">۴${cup('#c79a6
 
 /* ---------- router ---------- */
 function route(){const h=location.hash.slice(2)||'',[path,qs]=h.split('?'),[name,id]=path.split('/'),q=Object.fromEntries(new URLSearchParams(qs||''));
- const fn=R[name]||R['404'];$('#app').innerHTML=`<div class="pg">${fn(q,id)}</div>`;
+ const fn=Object.hasOwn(R,name)?R[name]:R['404'];$('#app').innerHTML=`<div class="pg">${fn(q,id)}</div>`;
  $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+name));
  H.classList.remove('mo');$('#so').classList.remove('on');scrollTo(0,0);bind(name,q,id);
  document.title=({'' :'کافه دانه | قهوه‌ی تازه‌برشته',menu:'منو',item:'جزئیات',cart:'سبد خرید',checkout:'تکمیل سفارش',search:'جستجو',reserve:'رزرو میز',about:'داستان ما',contact:'تماس',account:'حساب کاربری',done:'سفارش ثبت شد'}[name]||'صفحه پیدا نشد')+(name?' | کافه دانه':'')}
