@@ -363,14 +363,14 @@ section{position:relative}
 .lq{position:relative;margin-top:6px;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-size:13px;font-weight:800;color:#fff;border-radius:24px;isolation:isolate;
  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 55%,rgba(139,92,255,.18));backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);
  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -6px 12px rgba(139,92,255,.35),inset 0 0 0 1px rgba(255,255,255,.22),0 10px 24px rgba(20,8,60,.45);
- transition:transform .6s var(--ease),box-shadow .6s,border-radius .8s var(--ease);animation:lqm 6s ease-in-out infinite}
+ transition:scale .6s var(--ease),translate .6s var(--ease),box-shadow .6s;animation:lqm 6s ease-in-out infinite}
 .lq::before{content:"";position:absolute;left:10%;right:10%;top:2px;height:45%;border-radius:20px 20px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));z-index:-1;pointer-events:none}
-.lq i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.35) 40%,rgba(170,140,255,.25) 70%);box-shadow:inset 0 -1px 2px rgba(80,40,160,.4),0 2px 4px rgba(0,0,0,.25);pointer-events:none;transition:transform .6s var(--ease)}
+.lq i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.35) 40%,rgba(170,140,255,.25) 70%);box-shadow:inset 0 -1px 2px rgba(80,40,160,.4),0 2px 4px rgba(0,0,0,.25);pointer-events:none;transition:scale .6s var(--ease)}
 .lq i:nth-of-type(1){width:8px;height:9px;inset-inline-end:12%;bottom:-3px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:drp 3.4s ease-in-out infinite}
 .lq i:nth-of-type(2){width:5px;height:5px;inset-inline-start:16%;top:-2px;animation:drp 4.2s ease-in-out infinite .8s}
 .lq svg.i{font-size:14px}
-.lq:hover{transform:scale(1.08);animation-duration:1.6s;box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -8px 16px rgba(255,79,184,.45),inset 0 0 0 1px rgba(255,255,255,.35),0 14px 34px rgba(217,70,239,.45)}
-.lq:hover i:nth-of-type(1){transform:translateY(6px) scale(1.35)}.lq:hover i:nth-of-type(2){transform:translate(-4px,-3px) scale(1.4)}
+.lq:hover{scale:1.07;translate:0 -2px;box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -8px 16px rgba(255,79,184,.45),inset 0 0 0 1px rgba(255,255,255,.35),0 14px 34px rgba(217,70,239,.45)}
+.lq:hover i{scale:1.25}
 .lq::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 30% -20%,rgba(255,255,255,.35),transparent 50%),radial-gradient(80% 80% at 80% 130%,rgba(62,231,255,.35),transparent 60%);opacity:0;transition:opacity .6s;z-index:-1}.lq:hover::after{opacity:1}
 @keyframes lqm{0%,100%{border-radius:24px}33%{border-radius:28px 17px 27px 19px}66%{border-radius:18px 28px 19px 27px}}
 @keyframes drp{0%,100%{transform:translateY(0)}50%{transform:translateY(2px) scaleY(1.12)}}
@@ -587,7 +587,7 @@ nav a.on svg.i{color:var(--c)}
  .bfr{inset:0 0 auto 0;height:300px}.mph{width:206px;max-width:none;min-width:0;bottom:16px;inset-inline-end:auto;left:50%;margin-left:-103px}.mhint{display:none}}
 
 /* ---------- footer, four columns ---------- */
-.fg{grid-template-columns:1.3fr .95fr 1.15fr 1.25fr;gap:18px;align-items:stretch}
+.fg{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
 .fg .fh::before{display:none}
 .fg .fh svg.i{font-size:20px;color:var(--c);filter:drop-shadow(0 0 8px rgba(62,231,255,.45))}
 .fl a{gap:10px;max-width:calc(100% + 12px)}
@@ -630,8 +630,44 @@ html.en .ar .xleft{scale:-1 1}
 .xb:active kbd,.xb.hit kbd{transform:translateY(1.5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(62,231,255,.6),0 0 0 #1a1038,0 0 14px rgba(62,231,255,.55)}
 @media (hover:none){.xb{padding:0 16px}.xb kbd{display:none}}
 .xb:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+
+/* ---------- footer rows fill their column ---------- */
+.fl{flex:1;gap:4px}
+.fl a{display:flex;flex:1 1 44px;max-height:56px;width:calc(100% + 14px);max-width:none;margin:0 -7px;padding:5px 7px;gap:12px;border-radius:16px;transform:none}
+.fl a svg.i{flex:none;width:34px;height:34px;padding:8px;border-radius:11px;color:#cdbcff;background:linear-gradient(140deg,rgba(139,92,255,.34),rgba(255,79,184,.2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.18);transition:color .4s,scale .5s var(--ease)}
+.fl a:hover,.fl a:focus-visible{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(255,79,184,.3)}
+.fl a:hover svg.i{scale:1.08}
+
+/* ---------- launch button ---------- */
+#top svg.i{font-size:28px;transition:none}#top:hover svg.i{transform:none}
+svg.i .xstar{stroke-width:1.4;opacity:0;animation:xstar 1.3s linear infinite}
+svg.i .xhover{animation:xhover 2.4s ease-in-out infinite}
+svg.i .xflm{fill:#ff7fcf;stroke:none;transform-box:fill-box;transform-origin:50% 0;animation:xflm .34s ease-in-out infinite alternate}
+@keyframes xstar{0%{transform:translateY(-3px);opacity:0}30%{opacity:.75}100%{transform:translateY(11px);opacity:0}}
+@keyframes xhover{0%,100%{transform:translateY(.6px)}50%{transform:translateY(-1.2px)}}
+@keyframes xflm{from{transform:scaleY(.6)}to{transform:scale(1.08,1.12)}}
+#top.go{opacity:1;transform:none;pointer-events:none}
+#top.go svg.i{overflow:visible;will-change:transform;transform-origin:50% 90%;animation:lnc 1.45s linear both}
+#top.go .xflm{fill:#ffd166;scale:1.25 1.9}
+@keyframes lnc{0%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.3,0,.4,1)}16%{transform:translateY(5px) scale(1.16,.72);animation-timing-function:ease-in-out}23%{transform:translateY(5px) scale(1.16,.72);animation-timing-function:cubic-bezier(.55,0,.85,.45)}62%{transform:translateY(-104vh) scale(.92,1.3);opacity:1}62.01%{transform:translateY(-104vh);opacity:0}62.02%{transform:translateY(26px) scale(.8);opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}100%{transform:none;opacity:1}}
+#top.go{animation:tpress .34s ease-out}
+@keyframes tpress{45%{transform:scale(.88)}100%{transform:none}}
+#top.go::before{opacity:1}
+
+/* ---------- own scrollbar (mouse only) ---------- */
+#sbar{display:none}
+html.sb{scrollbar-width:none}html.sb::-webkit-scrollbar{display:none}
+html.sb #sbar{display:block;position:fixed;z-index:95;right:0;top:8px;bottom:8px;width:16px;transition:opacity .4s}
+#sbar::before{content:"";position:absolute;top:0;bottom:0;right:7px;width:2px;border-radius:2px;background:linear-gradient(180deg,transparent,rgba(139,92,255,.3) 12% 88%,transparent)}
+#sbt{touch-action:none;position:absolute;right:4px;top:0;width:8px;will-change:transform}
+#sbt i{position:absolute;inset:0;border-radius:8px;background:linear-gradient(180deg,#3ee7ff,#8b5cff,#ff4fb8,#8b5cff,#3ee7ff) 0 0/100% 240px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 10px rgba(139,92,255,.5);transform-origin:100% 50%;transition:transform .35s var(--ease)}
+#sbar.mv #sbt i,#sbar:hover #sbt i,#sbar.drag #sbt i{animation:sbf 2.2s linear infinite}
+#sbar:hover #sbt i,#sbar.drag #sbt i{transform:scaleX(1.45)}
+@keyframes sbf{to{background-position:0 240px}}
+#sbar.none,body.lock #sbar,body.mopen #sbar{opacity:0;pointer-events:none}
+.fct{flex:1;justify-content:space-between}
 </style>
-<script src="js/app.dc90f063fb.js" defer></script></head>
+<script src="js/app.492b09e94b.js" defer></script></head>
 <body class="lock">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="rch"><feColorMatrix values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/></filter>
@@ -679,6 +715,7 @@ html.en .ar .xleft{scale:-1 1}
 <symbol id="i-mail" viewBox="0 0 24 24"><rect class="xd" x="2.5" y="5" width="19" height="15" rx="3"/><rect x="2.5" y="5" width="19" height="15" rx="3"/><path class="xa xflap" d="m3.3 7 8.7 6.5L20.7 7"/></symbol>
 <symbol id="i-gh" viewBox="0 0 24 24"><path class="xd" d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4Z"/><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path class="xa xtail" d="M9 18c-4.51 2-5-2-7-2"/></symbol>
 <symbol id="i-mouse" viewBox="0 0 24 24"><rect class="xd" x="6.5" y="2.5" width="11" height="19" rx="5.5"/><rect x="6.5" y="2.5" width="11" height="19" rx="5.5"/><path class="xa xdown" stroke-width="2.2" d="M12 7v3"/></symbol>
+<symbol id="i-launch" viewBox="0 0 24 24"><path class="xa xstar" d="M3.5 4v3.5"/><path class="xa xstar" style="animation-delay:-.5s" d="M20.5 3v3.5"/><path class="xa xstar" style="animation-delay:-.9s" d="M2.5 12v2.5"/><path class="xa xstar" style="animation-delay:-.25s" d="M21.5 11v2.5"/><g class="lnc"><g class="xa xhover"><path class="xflm" d="M9.7 17.2c-.3 2.2 1 3.3 2.3 5.3 1.3-2 2.600-3.100 2.3-5.3Z"/><path class="xd" d="M12 1.800c3 2.2 4.3 5.2 4.3 8.600v5.100H7.7v-5.100c0-3.400 1.3-6.400 4.3-8.600Z"/><path d="M12 1.800c3 2.2 4.3 5.2 4.3 8.600v5.100H7.7v-5.100c0-3.400 1.3-6.400 4.3-8.600ZM7.7 11 5 14v3.3l2.7-1.800M16.3 11 19 14v3.3l-2.7-1.800"/><circle cx="12" cy="8.800" r="1.7"/></g></g></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path class="xa xdraw" pathLength="1" d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/></symbol>
 </defs></svg>
@@ -834,7 +871,8 @@ html.en .ar .xleft{scale:-1 1}
  </div>
 </footer>
 
-<button id="top" aria-label="top"><svg class="pg2" viewBox="0 0 54 54"><rect x="1.25" y="1.25" width="51.5" height="51.5" rx="17" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" id="tpr"/></svg><svg class="i"><use href="#i-up"/></svg></button>
+<div id="sbar" aria-hidden="true"><div id="sbt"><i></i></div></div>
+<button id="top" aria-label="top"><svg class="pg2" viewBox="0 0 54 54"><rect x="1.25" y="1.25" width="51.5" height="51.5" rx="17" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" id="tpr"/></svg><svg class="i"><use href="#i-launch"/></svg></button>
 
 <div id="md" aria-hidden="true" inert>
  <div class="bk" id="mbk"></div>
