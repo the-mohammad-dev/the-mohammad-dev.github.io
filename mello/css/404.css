@@ -1,0 +1,1 @@
+.nf{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px 40px;background:radial-gradient(circle at 50% 40%,#ffd1e3,#ffb3d1 60%,#f9a8cb)}body{background:#f9a8cb}.nf h1{font-size:clamp(120px,26vw,280px)}.melt{width:200px;margin:-30px auto 0;animation:mt 3s ease-in-out infinite alternate}@keyframes mt{to{transform:scaleY(.9) translateY(10px)}}

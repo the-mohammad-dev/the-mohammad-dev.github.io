@@ -1,0 +1,1 @@
+.wla{display:flex;gap:12px;align-items:center;margin-bottom:20px}.wla:empty{display:none}.wla b{margin-inline-end:auto}@media(max-width:560px){.wla{display:grid;grid-template-columns:1fr 1fr}.wla b{grid-column:1/-1}}

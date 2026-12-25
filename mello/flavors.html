@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" data-t="همه‌ی طعم‌ها — بستنی ملو">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>All Flavors — Mello Ice Cream</title>
@@ -14,8 +14,8 @@
 <script src="js/boot.js?v=d2e8423b"></script>
 <link rel="preload" href="fonts/mello-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/ph/x-cone.webp" imagesrcset="img/ph/x-cone-480.webp 480w, img/ph/x-cone.webp 1200w" imagesizes="(max-width:860px) 170px, 450px" fetchpriority="high">
-<link rel="stylesheet" href="mello.css?v=8871fabf"><style>.bar{position:sticky;top:14px;z-index:20;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff6eae0;backdrop-filter:blur(12px);padding:14px;border-radius:26px;margin:0 0 30px;box-shadow:0 10px 30px -20px #78284666}.bar .sfield{flex:1 1 220px;min-width:0}.bar .sfield input{width:100%;height:44px;border-radius:99px;border:2px solid #f3dccf;background:#fff;padding:0 18px;font-weight:600;outline:none}.bar .sfield input:focus{border-color:var(--pink)}.bar select{height:44px;border-radius:99px;border:2px solid #f3dccf;background:#fff;padding:0 16px;font-weight:700}.cnt{font-weight:700;color:var(--mut);margin-bottom:14px}@media(max-width:700px){.bar{position:relative;top:0}.bar .chips{overflow-x:auto;flex-wrap:nowrap;width:100%;padding:2px 2px 8px}.bar select{width:100%}}</style>
-<script src="mello.js?v=aead0ae4" defer></script><script src="js/flavors.js?v=56c7cade" defer></script>
+<link rel="stylesheet" href="mello.css?v=3db49c03"><link rel="stylesheet" href="css/flavors.css?v=fb11a9a9">
+<script src="mello.js?v=51aa9ff5" defer></script><script src="js/flavors.js?v=475cb572" defer></script>
 </head>
 <body>
 <div class="load" aria-hidden="true"><svg viewBox="0 0 120 170"><path d="M28 76 60 164 92 76Z" fill="#e7a356"/><path d="m38 84 34 40M52 78l30 36M82 84 48 124M68 78 38 114" stroke="#b9762c" stroke-width="3" opacity=".5"/><g class="ls"><path d="M18 74C14 34 34 10 60 10s46 24 42 64c-3 14-12 6-18 14s-13-3-20 5-14-4-22 2-20-4-24-21Z" fill="#ff8fb8"/><ellipse cx="42" cy="36" rx="12" ry="7" fill="#fff" opacity=".7" transform="rotate(-32 42 36)"/><path d="M62 12c2-8 8-11 14-12" stroke="#3a6b22" stroke-width="3" fill="none"/><circle cx="61" cy="12" r="8" fill="#ff3d5a"/></g></svg><span><span class="en">Scooping…</span><span class="fa" lang="fa">یک لحظه، داریم اسکوپ می‌زنیم…</span></span></div>
@@ -26,7 +26,7 @@
 <main id="main" tabindex="-1">
 <section class="phero "><div class="wrap"><div class="txt"><p class="crumb"><a href="index.html"><span class="en">Home</span><span class="fa" lang="fa">خانه</span></a><span aria-hidden="true">/</span><span><span class="en">Flavors</span><span class="fa" lang="fa">طعم‌ها</span></span></p><h1 class="puff hin"><span class="en">All Flavors</span><span class="fa" lang="fa">همه‌ی طعم‌ها</span></h1><p class="lead"><span class="en">Twelve scoops, zero compromises. Filter by type, or search for your favourite.</span><span class="fa" lang="fa">دوازده اسکوپ، بدون هیچ کوتاهی. بر اساس نوع فیلتر کن یا طعم محبوبت را جستجو کن.</span></p></div></div><div class="deco"><img src="img/ph/x-cone.webp" srcset="img/ph/x-cone-480.webp 480w, img/ph/x-cone.webp 1200w" sizes="(max-width:860px) 170px, 450px" alt="" width="1200" height="800" fetchpriority="high" decoding="async"></div></section>
 <div class="seam"><svg class="wv" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff6ea" d="M0 120 V70 C120 10 240 20 360 60 S600 120 720 70 960 0 1080 50 1320 110 1440 60 V120Z"/></svg></div>
-<section style="padding:20px 0 60px"><div class="wrap">
+<section class="u23"><div class="wrap">
 <div class="bar"><div class="chips" id="cats" role="group" aria-label="Filter" data-fa="دسته‌بندی"></div>
 <div class="sfield"><label class="sr" for="fq"><span class="en">Search flavors</span><span class="fa" lang="fa">جستجوی طعم</span></label><input id="fq" type="search" maxlength="40" data-ph-en="Search flavors…" data-ph-fa="جستجوی طعم…"></div>
 <label class="sr" for="sort"><span class="en">Sort</span><span class="fa" lang="fa">مرتب‌سازی</span></label><select id="sort" class="i18n-sel"><option value="pop" data-en="Most popular" data-fa="محبوب‌ترین">Most popular</option><option value="lo" data-en="Price: low to high" data-fa="ارزان‌ترین">Price: low to high</option><option value="hi" data-en="Price: high to low" data-fa="گران‌ترین">Price: high to low</option><option value="az" data-en="Name A–Z" data-fa="بر اساس نام">Name A–Z</option></select></div>
