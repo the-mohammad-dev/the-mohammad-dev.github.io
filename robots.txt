@@ -3,3 +3,11 @@ Allow: /
 Disallow: /ava-clinic/clinic-admin.html
 
 Sitemap: https://the-mohammad-dev.github.io/sitemap.xml
+Sitemap: https://the-mohammad-dev.github.io/ava-clinic/sitemap.xml
+Sitemap: https://the-mohammad-dev.github.io/lino/sitemap.xml
+Sitemap: https://the-mohammad-dev.github.io/marmo/sitemap.xml
+Sitemap: https://the-mohammad-dev.github.io/mello/sitemap.xml
+Sitemap: https://the-mohammad-dev.github.io/nova-trade/sitemap.xml
+Sitemap: https://the-mohammad-dev.github.io/rangaviz/sitemap.xml
+Sitemap: https://the-mohammad-dev.github.io/rozlin/sitemap.xml
+Sitemap: https://the-mohammad-dev.github.io/toranj/sitemap.xml
