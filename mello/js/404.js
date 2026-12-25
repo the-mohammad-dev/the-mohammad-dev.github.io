@@ -1,0 +1,1 @@
+Mello.page=function(){document.getElementById("melt").innerHTML=Mello.scoop(Mello.products[0],{cone:!1})};

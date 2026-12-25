@@ -57,6 +57,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 /* ---------- loader ---------- */
 #ld{position:fixed;inset:0;z-index:300;background:#05031a;display:grid;place-items:center;transition:clip-path 1.1s var(--ease)}
 #ld.out{clip-path:inset(0 0 100% 0)}
+#ld canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .lbox{width:min(460px,86vw);display:flex;flex-direction:column;align-items:center;gap:26px}
 .lbox svg.lg{width:70px;height:70px;filter:drop-shadow(0 0 24px rgba(139,92,255,.6))}
 .term{width:100%;direction:ltr;text-align:left;font:13px/1.9 Consolas,"Cascadia Code",monospace;color:#b9b2dd;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:168px}
@@ -667,7 +668,7 @@ html.sb #sbar{display:block;position:fixed;z-index:95;right:0;top:8px;bottom:8px
 #sbar.none,body.lock #sbar,body.mopen #sbar{opacity:0;pointer-events:none}
 .fct{flex:1;justify-content:space-between}
 </style>
-<script src="js/app.492b09e94b.js" defer></script></head>
+<script src="js/app.6b119357e6.js" defer></script></head>
 <body class="lock">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="rch"><feColorMatrix values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/></filter>

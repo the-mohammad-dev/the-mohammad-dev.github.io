@@ -1,0 +1,1 @@
+(function(){var t=document.documentElement;if(window.top!==window.self){var e=!1;try{e=window.top.location.origin===location.origin}catch{e=!1}if(!e){t.style.display="none";try{window.top.location=location.href}catch{}}}t.classList.add("ly-js");try{sessionStorage.getItem("lino.seen")||(sessionStorage.setItem("lino.seen","1"),t.classList.add("ly-first"))}catch{}})();
